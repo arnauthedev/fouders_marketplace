@@ -1,7 +1,9 @@
 import { z } from "zod";
+import { after } from "next/server";
 import { route, apiUser, body, json, HttpError } from "@/lib/http";
 import { q, tx } from "@/lib/db";
 import { rateLimit } from "@/lib/ratelimit";
+import { tagDomains, scoreSample } from "@/lib/ai/onboarding";
 import { ensureOnboarding, Schemas, stepRank, nameOk, type Step } from "@/lib/onboarding";
 
 const Body = z.object({ step: z.enum(["profile", "confirm", "tools", "prefs", "consent", "sample"]), data: z.unknown() });
@@ -33,6 +35,11 @@ export const POST = route(async (req) => {
         await q("UPDATE tester_onboarding SET status = 'waitlisted', updated_at = now() WHERE user_id = $1", [user.id]);
         return json({ redirect: "/waitlist" });
       }
+      // Domain tag runs after the response; a failure leaves domains empty and never blocks.
+      after(async () => {
+        const domains = await tagDomains({ role: d.role, company: d.company, skills: d.skills, focus: "" });
+        if (domains?.length) await q("UPDATE tester_onboarding SET domains = $2 WHERE user_id = $1", [user.id, domains]);
+      });
       await advance("confirm");
       return json({ next: "confirm" });
     }
@@ -74,6 +81,10 @@ export const POST = route(async (req) => {
         [user.id, d.response],
       );
       await finishOnboarding(user.id);
+      after(async () => {
+        const r = await scoreSample(d.response);
+        if (r) await q("UPDATE tester_sample_tasks SET score = $2, score_reason = $3 WHERE user_id = $1", [user.id, r.score, r.reason]);
+      });
       return json({ redirect: "/done" });
     }
   }
