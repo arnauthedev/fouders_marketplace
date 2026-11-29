@@ -31,8 +31,8 @@ export const env = {
 };
 
 export const MODELS = {
-  get fast() { return opt("GEMINI_MODEL_FAST", "gemini-2.5-flash-lite"); },
-  get main() { return opt("GEMINI_MODEL", "gemini-2.5-flash"); },
-  get deep() { return opt("GEMINI_MODEL_DEEP", "gemini-2.5-pro"); },
+  get fast() { return opt("GEMINI_MODEL_FAST", "gemini-3.5-flash-lite"); },
+  get main() { return opt("GEMINI_MODEL", "gemini-3.8-flash"); },
+  get deep() { return opt("GEMINI_MODEL_DEEP", "gemini-3.1-pro-preview"); },
   get embed() { return opt("GEMINI_MODEL_EMBED", "gemini-embedding-001"); },
 };
