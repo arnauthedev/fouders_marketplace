@@ -29,6 +29,7 @@ export async function FounderShell({ user, title, actions, children }: { user: S
           <Link href="/f/tests/new" className="mx-1 mb-2 flex h-[38px] items-center justify-center gap-1.5 rounded-[11px] bg-ink text-[13px] font-bold text-white no-underline hover:bg-ink-2">+ New stage test</Link>
           <div className="px-2.5 pb-1 pt-1 text-[11px] font-bold uppercase tracking-[0.08em] text-mute">Testing</div>
           <SideLink href={overviewHref} match="^/f(/tests/(?!new)[^/]+)?$">Stage tests</SideLink>
+          <SideLink href="/f/briefs" match="^/f/briefs">Match &amp; invite</SideLink>
           <SideLink href="/f/ab" match="^/f/ab" badge={counts?.ab}>A/B tests</SideLink>
           <SideLink href="/f/improve" match="^/f/improve" badge={counts?.improve}>Auto-improve</SideLink>
           <div className="px-2.5 pb-1 pt-3.5 text-[11px] font-bold uppercase tracking-[0.08em] text-mute">People</div>

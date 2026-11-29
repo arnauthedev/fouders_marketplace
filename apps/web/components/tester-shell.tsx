@@ -22,6 +22,7 @@ export async function TesterShell({ user, children, wide = false }: { user: Sess
           <nav aria-label="Tester" className="order-3 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
             <PillLink href="/t/discover" match="^/t/(discover|tests)">Discover</PillLink>
             <PillLink href="/t" match="^/t$">Home</PillLink>
+            <PillLink href="/t/invites" match="^/t/invites">Invites</PillLink>
             <PillLink href="/t/rewards">Rewards</PillLink>
             <PillLink href="/t/start">Profile</PillLink>
           </nav>

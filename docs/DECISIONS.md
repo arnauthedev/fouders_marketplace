@@ -2,6 +2,16 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D34 · Founder voice brief, push matching engine, invites, ratings
+Status: Built (not deployed) · 2026-11-29 · source: user brief, architecture confirmed in chat
+- **Extends the existing tables instead of a parallel set.** A brief lives in `test_briefs` (not `tests`, whose NOT NULL columns need a product and steps). At launch the real `tests` row is created (`matching_mode = 'invite'`, hidden from the discovery feed, join route refuses it) with 3 generic steps and the reward split 60% steps / 40% feedback pool. An accepted match creates the existing `sessions` row, so recording, Gemini feedback scoring, credits and the founder session views keep working. New: `test_briefs`, `test_matches`, `tester_ratings`, `engine_runs`, plus `quality`, `paused`, `embedding` on `tester_onboarding`.
+- **Engine** (`lib/engine/`): pure, unit-tested filters, scoring, cohort and budget (`pnpm --filter web test`, 24 tests); weights, caps and cohort mix in `config.ts` (40 semantic / 25 behaviour / 20 quality / 10 availability / 5 responsiveness). Gemini embeddings with keyword fallback per tester; Gemini rerank of the top 20 with a numeric fallback; minimum fit score 45 (below that nobody is shortlisted, so thin pools are reported honestly); 15% slots for unproven testers, 15% adjacent, 50% extra backups. Every run is logged (`engine_runs`, `/admin/engine`).
+- **Voice:** browser PCM -> `/api/f/briefs/transcribe` -> Gradium STT. Gradium returns nothing for raw `audio/pcm`, so the server wraps it in a WAV header. Any failure falls back to typing. Exactly one follow-up question, then the founder edits the spec; the engine never runs on missing budget, persona or goal.
+- **Budget:** count = budget / reward (default about €0.20 per minute). If it doesn't cover the ask, alternatives (fewer testers, lower reward, shorter test) are offered; nothing shrinks silently. No money moves; rewards are credits (D3).
+- **Refill and timeouts:** a decline or timeout invites the next best backup; hourly job (`CRON_SECRET`) times out late invites, nudges once 24 h before the deadline. Demo founders only match demo testers (`is_sample`).
+- **Thin pool:** "Find more testers" runs the D33 Tavily sourcing for the brief and queues people for admin review; nobody is emailed automatically.
+- **Not built / stubbed:** structured founder-defined feedback questions (the test uses the existing feedback flow), email only if `SMTP_URL` is set (the in-app inbox is always the channel), Playwright tests, ClickHouse events for matches, per-test deadline editing, live deploy (D15 still open).
+
 ## D33 · Tester onboarding (/join, /invite), outbound sourcing, source attribution
 Status: Built (not deployed) · 2026-11-29 · source: user brief ("Betabase" onboarding), choices confirmed in chat
 - **Name stays Alpha** (D17 open); the brief's "Betabase" is not used. Extends the existing tester model: finishing onboarding fills `tester_profiles`, so testers enter the existing matching pool.

@@ -55,7 +55,7 @@ export function Console({ initial, defaultOffer }: { initial: Initial; defaultOf
   return (
     <div className="min-h-dvh bg-page px-4 py-6">
       <div className="mx-auto flex max-w-[1100px] flex-col gap-5">
-        <header className="flex items-center justify-between"><h1 className="m-0 text-[24px] font-extrabold tracking-tight">Sourcing</h1><a href="/admin/stats" className="link text-[14px] font-semibold">Stats</a></header>
+        <header className="flex items-center justify-between"><h1 className="m-0 text-[24px] font-extrabold tracking-tight">Sourcing</h1><nav className="flex gap-4 text-[14px] font-semibold"><a href="/admin/engine" className="link">Engine</a><a href="/admin/stats" className="link">Stats</a></nav></header>
 
         <section className="flex flex-col gap-4 rounded-[18px] bg-white p-5 shadow-card">
           <TextField value={product} onChange={setProduct}><Label>Product name</Label><Input placeholder="Noteflow" maxLength={100} /></TextField>

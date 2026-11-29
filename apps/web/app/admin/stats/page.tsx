@@ -21,7 +21,7 @@ export default async function StatsPage() {
   return (
     <div className="min-h-dvh bg-page px-4 py-6">
       <div className="mx-auto flex max-w-[900px] flex-col gap-5">
-        <header className="flex items-center justify-between"><h1 className="m-0 text-[24px] font-extrabold tracking-tight">Onboarding by source</h1><a href="/admin/sourcing" className="link text-[14px] font-semibold">Sourcing</a></header>
+        <header className="flex items-center justify-between"><h1 className="m-0 text-[24px] font-extrabold tracking-tight">Onboarding by source</h1><nav className="flex gap-4 text-[14px] font-semibold"><a href="/admin/sourcing" className="link">Sourcing</a><a href="/admin/engine" className="link">Engine</a></nav></header>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Kpi label="Signups" value={t.signups} />
           <Kpi label="Completed onboarding" value={t.completed} tone="cobalt" />

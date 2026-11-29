@@ -24,7 +24,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace
 /** Terms that mean "works at a competitor or the founder's own company": exclusions from the spec plus the product and company names. */
 export function blockedTermsFor(spec: Spec, founderCompany = ""): string[] {
   const split = (xs: string[]) => xs.flatMap((x) => x.split(/,|;|\/|\bor\b|\band\b/i));
-  const lead = /^(no one from|nobody from|anyone from|people from|staff of|staff from|employees of|employees from|no|not|nor|exclude|avoid)\s+/;
+  const lead = /^(?:.*\b(?:works? at|working at|works? for|employees? (?:of|from)|staff (?:of|from)|people (?:from|at)|anyone (?:from|at)|no one from|nobody from)\s+|(?:no|not|nor|exclude|avoid)\s+)/;
   return [...split(spec.target.exclusions), spec.product.name, founderCompany].map(norm).map((t) => t.replace(lead, "")).filter((t) => t.length >= 3);
 }
 

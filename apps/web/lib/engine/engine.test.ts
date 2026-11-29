@@ -37,6 +37,10 @@ test("filters: strips lead-in phrases like 'no one from'", () => {
   const sp = { ...spec, target: { ...spec.target, exclusions: ["no one from Wise or Revolut"] } };
   assert.match(reason(cand({ company: "Wise Ltd" }), { spec: sp, blockedTerms: blockedTermsFor(sp) })!, /competitor/);
 });
+test("filters: 'anyone who works at X or Y' reduces to X and Y", () => {
+  const sp = { ...spec, target: { ...spec.target, exclusions: ["anyone who works at Wise or Revolut"] } };
+  assert.deepEqual(blockedTermsFor(sp).filter((t) => t !== "payhop"), ["wise", "revolut"]);
+});
 test("filters: exclusions match whole words only", () => {
   assert.equal(reason(cand({ company: "Otherwise Studio" })), null);
 });

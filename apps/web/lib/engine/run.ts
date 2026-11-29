@@ -2,7 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { one, q, tx } from "../db";
 import { embed, cosine } from "../ai/gemini";
-import { WEIGHTS, REQUIRED_CONSENTS, CONCURRENCY_CAP, MAX_TZ_GAP_HOURS, EXCLUDE_PREVIOUSLY_MATCHED, RERANK_TOP, COHORT, MAX_SHORTLIST } from "./config.ts";
+import { WEIGHTS, MIN_FIT_SCORE, REQUIRED_CONSENTS, CONCURRENCY_CAP, MAX_TZ_GAP_HOURS, EXCLUDE_PREVIOUSLY_MATCHED, RERANK_TOP, COHORT, MAX_SHORTLIST } from "./config.ts";
 import { applyFilters, blockedTermsFor } from "./filters.ts";
 import { candText, specText, scoreCandidate, semanticFromCosine, keywordSimilarity, templateReason, pickCohort, domainOverlap } from "./scoring.ts";
 import { budgetPlan } from "./budget.ts";
@@ -87,9 +87,10 @@ export async function runMatching(briefId: string) {
   }).sort((a, b) => b.score - a.score);
 
   // Stage 4: cohort mix, then 5: store the shortlist.
-  const picks = pickCohort(items.map((i) => ({ id: i.c.id, score: i.score, proven: i.c.proven, domainOverlap: domainOverlap(i.c, spec) })), target, COHORT, MAX_SHORTLIST);
+  const qualified = items.filter((i) => i.score >= MIN_FIT_SCORE);
+  const picks = pickCohort(qualified.map((i) => ({ id: i.c.id, score: i.score, proven: i.c.proven, domainOverlap: domainOverlap(i.c, spec) })), target, COHORT, MAX_SHORTLIST);
   const pickMap = new Map(picks.map((p) => [p.id, p]));
-  const thin = passed.length < target;
+  const thin = qualified.length < target;
 
   await tx(async (c) => {
     await c.query("DELETE FROM test_matches WHERE brief_id = $1 AND status = 'shortlisted'", [briefId]);
@@ -109,9 +110,9 @@ export async function runMatching(briefId: string) {
       [
         briefId,
         JSON.stringify({ spec, weights: WEIGHTS, cohort: COHORT, concurrencyCap: CONCURRENCY_CAP, target, rewardEur: plan.reward_eur }),
-        JSON.stringify({ pool: rows.length, excluded: excluded.length, excludedByReason: reasons, passed: passed.length, embedded: embeddedOk, embeddingFallbacks: fallbacks, rerank: rr ? "gemini" : "numeric fallback", thinPool: thin, target }),
+        JSON.stringify({ pool: rows.length, excluded: excluded.length, excludedByReason: reasons, passed: passed.length, qualified: qualified.length, minFit: MIN_FIT_SCORE, embedded: embeddedOk, embeddingFallbacks: fallbacks, rerank: rr ? "gemini" : "numeric fallback", thinPool: thin, target }),
         JSON.stringify([
-          ...items.map((i) => ({ tester_id: i.c.id, name: i.c.first_name, role: i.c.role, score: i.score, parts: i.parts, reason: i.reason, risk: i.risk, picked: pickMap.has(i.c.id) ? (pickMap.get(i.c.id)!.primary ? "primary" : "reserve") : "no", slot: pickMap.get(i.c.id)?.slot ?? null })),
+          ...items.map((i) => ({ tester_id: i.c.id, name: i.c.first_name, role: i.c.role, score: i.score, parts: i.parts, reason: i.reason, risk: i.risk, picked: pickMap.has(i.c.id) ? (pickMap.get(i.c.id)!.primary ? "primary" : "reserve") : i.score < MIN_FIT_SCORE ? "below minimum fit" : "no", slot: pickMap.get(i.c.id)?.slot ?? null })),
           ...excluded.map((e) => ({ tester_id: e.id, name: byId.get(e.id)?.c.first_name, role: byId.get(e.id)?.c.role, excluded: e.reason })),
         ]),
       ],
