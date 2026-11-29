@@ -267,3 +267,18 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count       int NOT NULL,
   window_end  timestamptz NOT NULL
 );
+
+-- [fork B] live session: recording parts (a page reload starts a new webm part), screenshots fallback, analysis error.
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS recording_parts jsonb NOT NULL DEFAULT '[]';   -- [{key, bytes, mime}]
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS recording_mode text NOT NULL DEFAULT 'screen';  -- screen | voice
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS analysis_error text NOT NULL DEFAULT '';
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS coach jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE feedback ADD COLUMN IF NOT EXISTS mode text NOT NULL DEFAULT 'text';             -- voice | text
+
+-- [fork D2] HImprove refs, sample flag on changelog
+ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS ref bigserial;
+ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS impact text NOT NULL DEFAULT '';
+ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS why text NOT NULL DEFAULT '';
+ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS pr_url text;
+ALTER TABLE changelog ADD COLUMN IF NOT EXISTS is_sample boolean NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS improve_stage ON improve_issues (product_id, stage);

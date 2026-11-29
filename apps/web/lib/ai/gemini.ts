@@ -38,7 +38,7 @@ async function call(opts: GenOpts, json: boolean): Promise<string> {
     maxOutputTokens: opts.maxOutputTokens ?? 4096,
   };
   if (json) generationConfig.responseMimeType = "application/json";
-  if (opts.thinkingBudget !== undefined && /2\.5/.test(model)) generationConfig.thinkingConfig = { thinkingBudget: opts.thinkingBudget };
+  if (opts.thinkingBudget !== undefined && /gemini-(2\.5|3)/.test(model)) generationConfig.thinkingConfig = { thinkingBudget: opts.thinkingBudget };
   const r = await fetch(`${BASE}/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": env.geminiKey },

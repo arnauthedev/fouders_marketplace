@@ -8,7 +8,9 @@
     "start": "NODE_ENV=production PORT=3300 APP_URL=http://127.0.0.1:3300 node --env-file=../../.env.local server.mjs",
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --env-file=../../.env.local scripts/migrate.mjs",
-    "seed": "node --env-file=../../.env.local scripts/seed.mjs"
+    "seed": "node --env-file=../../.env.local scripts/seed.mjs",
+    "seed:clear": "node --env-file=../../.env.local scripts/seed.mjs --clear",
+    "changelog:add": "node --env-file=../../.env.local scripts/changelog-add.mjs"
   },
   "dependencies": {
     "@clickhouse/client": "1.12.1",
