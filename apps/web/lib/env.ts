@@ -9,7 +9,8 @@ function req(name: string): string {
 }
 
 export const env = {
-  get appUrl() { return opt("APP_URL", "http://127.0.0.1:3000").replace(/\/$/, ""); },
+  // Render sets RENDER_EXTERNAL_URL (https://<service>.onrender.com), so APP_URL is optional there.
+  get appUrl() { return (opt("APP_URL") || opt("RENDER_EXTERNAL_URL") || "http://127.0.0.1:3000").replace(/\/$/, ""); },
   get sessionSecret() { return req("SESSION_SECRET"); },
   get databaseUrl() { return req("DATABASE_URL"); },
   get geminiKey() { return req("GEMINI_API_KEY"); },
@@ -26,6 +27,10 @@ export const env = {
   },
   get storageDriver() { return opt("STORAGE_DRIVER", "local"); },
   get smtpUrl() { return opt("SMTP_URL"); },
+  /** Sender for login emails, e.g. "Alpha <you@gmail.com>" (must be allowed by the SMTP provider). */
+  get mailFrom() { return opt("MAIL_FROM"); },
+  /** Escape hatch: show sign-in links on screen for every email even in production. Off unless set to "1". */
+  get allowScreenLogin() { return opt("ALLOW_SCREEN_LOGIN") === "1"; },
   get githubToken() { return opt("GITHUB_TOKEN") || opt("GITHUB_APP_ID"); },
   get isProd() { return process.env.NODE_ENV === "production"; },
 };

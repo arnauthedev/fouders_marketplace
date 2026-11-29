@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "PORT=3300 APP_URL=http://127.0.0.1:3300 node --env-file=../../.env.local server.mjs",
+    "dev": "PORT=3300 APP_URL=http://127.0.0.1:3300 STORAGE_DRIVER=postgres node --env-file=../../.env.local server.mjs",
     "build": "next build",
     "start": "NODE_ENV=production PORT=3300 APP_URL=http://127.0.0.1:3300 node --env-file=../../.env.local server.mjs",
     "typecheck": "tsc --noEmit",
@@ -23,6 +23,7 @@
     "@react-aria/utils": "3.34.1",
     "@svg-maps/world": "2.0.0",
     "next": "16.4.6",
+    "nodemailer": "10.6.1",
     "pg": "8.16.3",
     "react": "19.3.1",
     "react-aria": "3.53.1",
@@ -35,6 +36,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.15.30",
+    "@types/nodemailer": "8.0.2",
     "@types/pg": "8.15.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

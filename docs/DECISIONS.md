@@ -2,6 +2,14 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D33 · Hosting on Render (free) with recordings in Postgres
+Status: Built · COMMIT · 2026-11-29 · source: user (decides D15/D16)
+- **Render free web service** (Frankfurt, next to the ClickHouse Cloud databases) from `render.yaml`; code on GitHub (private repo). Chosen over Tailscale Funnel so the demo doesn't depend on the laptop. Trade-off: the free service sleeps after 15 min idle (first visit waits ~1 min).
+- **Recordings in Postgres** (`STORAGE_DRIVER=postgres`, table `blob_chunks`, 1 MB chunks; range reads fetch only the chunks needed), because Render's free disk is wiped on restart. Dev uses the same driver so local and hosted see the same clips. Rejected for now: Cloudflare R2 (another account) and Render disks (paid).
+- **Login when hosted:** with `SMTP_URL` + `MAIL_FROM` the sign-in link is emailed (nodemailer; Brevo or a Gmail app password work without owning a domain). Without them, only the sample demo accounts get an on-screen link; everyone else gets "email sign-in isn't switched on yet". `ALLOW_SCREEN_LOGIN=1` is an explicit, unsafe escape hatch. The login page has one-click founder/tester demo buttons.
+- `APP_URL` falls back to Render's `RENDER_EXTERNAL_URL`, which also joins the WebSocket origin allowlist. `SESSION_SECRET` must equal the local one (it also derives the key that encrypts payout details in the shared database).
+- Open: Noteflow (sample product) still points to 127.0.0.1:3100; host it too or accept that testers can't open it from the hosted site.
+
 ## D32 · Stages and A/B tests come from the SDK; setup page with sections; maximum budget
 Status: Built · 646853e · 2026-11-29 · source: user
 - **SDK first, like analytics.** The founder adds the script tag and calls `alpha.step('name')` at each milestone and `alpha.variant('key', ['A','B'], { goal })` for experiments. Alpha detects both on its own: the setup page shows "Waiting for the first event…", then each stage pops in (ordered by the average time since a user's first step, from ClickHouse) and is added with one click; each `alpha.variant()` appears as an A/B test with its analysis. A "Copy AI prompt" button lets Claude Code / Cursor add the SDK. Link-only founders keep AI-drafted stages verified on the recording.

@@ -230,7 +230,7 @@ async function AiTab({ test, joined }: { test: TestRow; joined: number }) {
         <Panel title="What to fix first" action={<span className="text-[12.5px] text-mute">merged from all feedback · ranked by testers × severity</span>}>
           {items.length ? <IssueList items={items} testers={joined} /> : <Empty title="No problems reported yet">Testers’ feedback is merged into ranked problems here.</Empty>}
         </Panel>
-        <Panel title="Fix pipeline" action={<Link className="link text-[13px] font-semibold" href="/f/improve">Open Improve →</Link>}>
+        <Panel title="Fix pipeline" action={<Link className="link text-[13px] font-semibold" href="/f/improve">Open Auto-improve →</Link>}>
           <div className="mb-3 flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-page" aria-hidden>
             {STAGES.map(([key, , color]) => stageTotal && stageCount.get(key) ? <span key={key} className={color} style={{ width: `${((stageCount.get(key) ?? 0) / stageTotal) * 100}%` }} /> : null)}
           </div>

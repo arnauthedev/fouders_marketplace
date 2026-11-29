@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { cookies } from "next/headers";
-import { route, json, body, assertSameOrigin } from "@/lib/http";
+import { route, json, body, assertSameOrigin, HttpError } from "@/lib/http";
+import { sendLoginEmail } from "@/lib/mail";
 import { createLoginToken, safeNext } from "@/lib/auth";
 import { rateLimit, clientIp } from "@/lib/ratelimit";
 import { env } from "@/lib/env";
@@ -20,9 +21,16 @@ export const POST = route(async (req) => {
   const fallback = role === "founder" ? "/f" : "/t";
   const link = await createLoginToken(email, role, channel, safeNext(next, fallback));
   if (env.smtpUrl) {
-    // Mail provider not configured tonight (D27). When SMTP_URL is set, send `link` by email here.
+    try {
+      await sendLoginEmail(email, link, role);
+    } catch (e) {
+      console.error("[login] mail failed:", e instanceof Error ? e.message.slice(0, 160) : e);
+      throw new HttpError(502, "We couldn't send the email. Try again in a minute.");
+    }
     return json({ sent: true });
   }
-  // Local development without a mail provider: hand the link back so the user can click it (D27).
-  return json({ sent: false, devLink: link });
+  // No mail provider. Locally (or with ALLOW_SCREEN_LOGIN=1) the link is shown on screen (D27).
+  // When hosted, only the sample demo accounts get an on-screen link, so nobody can sign in as someone else.
+  if (!env.isProd || env.allowScreenLogin || email.endsWith("@sample.alpha-demo.dev")) return json({ sent: false, devLink: link });
+  throw new HttpError(503, "Email sign-in isn't switched on yet. Try the demo accounts, or come back soon.");
 });

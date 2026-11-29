@@ -9,13 +9,17 @@ export function LoginForm({ role: initialRole, next }: { role: "founder" | "test
   const [state, setState] = useState<{ status: "idle" | "sending" | "sent" | "error"; link?: string; error?: string }>({ status: "idle" });
   const router = useRouter();
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  async function send(addr: string, as: "founder" | "tester", go = false) {
     setState({ status: "sending" });
-    const r = await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, role, next: next || undefined }) });
+    const r = await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: addr, role: as, next: next || undefined }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return setState({ status: "error", error: j.error ?? "Could not send the link" });
+    if (go && j.devLink) { window.location.href = j.devLink; return; }
     setState({ status: "sent", link: j.devLink });
+  }
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    await send(email, role);
   }
 
   return (
@@ -38,7 +42,7 @@ export function LoginForm({ role: initialRole, next }: { role: "founder" | "test
         <div className="rounded-xl bg-cobalt-tint p-3 text-[13px] text-ink">
           {state.link ? (
             <>
-              <div className="font-semibold">No mail provider is set up on this machine yet, so here is your link:</div>
+              <div className="font-semibold">No email needed here, so here is your link:</div>
               <a className="link mt-1 block break-all font-semibold" href={state.link}>Sign in as {email}</a>
             </>
           ) : (
@@ -46,6 +50,13 @@ export function LoginForm({ role: initialRole, next }: { role: "founder" | "test
           )}
         </div>
       )}
+      <div className="mt-2 rounded-xl border border-line p-3">
+        <div className="mb-2 text-[12.5px] font-semibold text-mute">Just looking? Try a demo account (sample data)</div>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="outline" isDisabled={state.status === "sending"} onPress={() => send("maya@sample.alpha-demo.dev", "founder", true)}>Founder demo (Maya)</Button>
+          <Button size="sm" variant="outline" isDisabled={state.status === "sending"} onPress={() => send("sam@sample.alpha-demo.dev", "tester", true)}>Tester demo (Sam)</Button>
+        </div>
+      </div>
     </form>
   );
 }

@@ -1,5 +1,5 @@
 // Alpha web server: Next.js + a WebSocket bridge for realtime voice (Gradium STT/TTS).
-// Binds to 127.0.0.1 only (AGENTS rule 3). Run: pnpm dev  (loads ../../.env.local)
+// Binds to 127.0.0.1 locally (AGENTS rule 3); the hosted deploy sets HOST=0.0.0.0 (D16). Run: pnpm dev  (loads ../../.env.local)
 import { createServer } from "node:http";
 import { stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -24,7 +24,7 @@ async function loadHandler() {
   return import(`${handlerUrl.href}?v=${v}`);
 }
 
-const allowedOrigins = new Set([process.env.APP_URL?.replace(/\/$/, ""), `http://${hostname}:${port}`, `http://localhost:${port}`].filter(Boolean));
+const allowedOrigins = new Set([process.env.APP_URL, process.env.RENDER_EXTERNAL_URL, `http://${hostname}:${port}`, `http://localhost:${port}`].filter(Boolean).map((o) => o.replace(/\/$/, "")));
 
 const server = createServer((req, res) => handle(req, res));
 server.on("upgrade", async (req, socket, head) => {

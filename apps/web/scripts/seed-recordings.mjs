@@ -5,7 +5,7 @@
 //
 // Needs: the Noteflow demo running (node demo/noteflow/server.mjs) and the sample seed (pnpm --filter web seed).
 // Run:   pnpm --filter web seed:recordings          Re-record: add --force
-// The SDK is stubbed during recording, so no events reach ClickHouse. Files are private (recordings/, gitignored).
+// The SDK is stubbed during recording, so no events reach ClickHouse. Clips are private: recordings/ (gitignored) and Postgres blob_chunks.
 import pg from "pg";
 import { chromium } from "playwright-core";
 import { createHash } from "node:crypto";
@@ -236,6 +236,12 @@ try {
     };
     const bytes = statSync(file).size;
     const key = `sessions/${sid}.webm`;
+    // Also store the clip in Postgres (STORAGE_DRIVER=postgres, used when hosted, D33): 1 MB chunks.
+    const buf = readFileSync(file);
+    await db.query("DELETE FROM blob_chunks WHERE key = $1", [key]);
+    for (let i = 0, seq = 0; i < buf.length; i += 1024 * 1024, seq++) {
+      await db.query("INSERT INTO blob_chunks (key, seq, data) VALUES ($1, $2, $3)", [key, seq, buf.subarray(i, i + 1024 * 1024)]);
+    }
     await db.query(
       `UPDATE sessions SET recording_key = $2, recording_mime = 'video/webm', recording_deleted = false, recording_mode = 'screen',
          recording_parts = $3, transcript = $4, analysis = $5 WHERE id = $1`,

@@ -282,3 +282,12 @@ ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS why text NOT NULL DEFAULT ''
 ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS pr_url text;
 ALTER TABLE changelog ADD COLUMN IF NOT EXISTS is_sample boolean NOT NULL DEFAULT false;
 CREATE INDEX IF NOT EXISTS improve_stage ON improve_issues (product_id, stage);
+
+-- D33: recordings in Postgres when hosted (Render's disk is wiped on restart). Chunked so uploads append cheaply
+-- and video range requests read only the chunks they need. Same access checks as before (app routes only).
+CREATE TABLE IF NOT EXISTS blob_chunks (
+  key   text NOT NULL,
+  seq   int  NOT NULL,
+  data  bytea NOT NULL,
+  PRIMARY KEY (key, seq)
+);

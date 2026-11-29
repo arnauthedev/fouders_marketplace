@@ -1,0 +1,48 @@
+# Render blueprint (D33). Free web service in Frankfurt, next to the ClickHouse Cloud databases (eu-central-1).
+# Secrets are NOT in this file: Render asks for every "sync: false" value when you create the Blueprint.
+services:
+  - type: web
+    name: alpha-marketplace
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    buildCommand: npx --yes pnpm@10.15.0 install --frozen-lockfile && npx --yes pnpm@10.15.0 --filter web build
+    # Custom server (Next + WebSocket bridge for live voice). 0.0.0.0 so Render can route to it; NODE_ENV only at runtime
+    # so the build still installs dev dependencies (TypeScript, Tailwind).
+    startCommand: cd apps/web && NODE_ENV=production NODE_OPTIONS=--max-old-space-size=420 node server.mjs
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: 22.17.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: STORAGE_DRIVER
+        value: postgres
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # Same values as your local .env.local (SESSION_SECRET must match: it also encrypts tester payout details).
+      - key: DATABASE_URL
+        sync: false
+      - key: CLICKHOUSE_URL
+        sync: false
+      - key: CLICKHOUSE_USER
+        sync: false
+      - key: CLICKHOUSE_PASSWORD
+        sync: false
+      - key: CLICKHOUSE_DATABASE
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GRADIUM_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      # Login emails (optional until set; without them only the demo accounts can sign in when hosted).
+      - key: SMTP_URL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
