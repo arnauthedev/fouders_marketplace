@@ -91,12 +91,17 @@ body {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
-a {
-  color: inherit;
+/* In a layer so Tailwind text-* utilities on links still win (unlayered rules beat all layers). */
+@layer base {
+  a {
+    color: inherit;
+  }
 }
-.link {
-  color: #2d5bff;
-}
-.link:hover {
-  color: #18181b;
+@layer components {
+  .link {
+    color: #2d5bff;
+  }
+  .link:hover {
+    color: #18181b;
+  }
 }

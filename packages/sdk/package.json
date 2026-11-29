@@ -1,0 +1,9 @@
+{
+  "name": "@alpha/sdk",
+  "version": "1.0.0",
+  "description": "Alpha SDK: verify test steps, run A/B tests and see real usage. Dependency-free.",
+  "main": "alpha.js",
+  "files": ["alpha.js", "README.md"],
+  "license": "UNLICENSED",
+  "private": true
+}
