@@ -15,12 +15,15 @@ const Body = z.object({
 export const POST = route(async (req) => {
   assertSameOrigin(req);
   const { email, role, next } = await body(req, Body, 4000);
-  await rateLimit(`login:ip:${clientIp(req.headers)}`, 20, 600);
-  await rateLimit(`login:email:${email}`, 5, 600);
+  // Shared demo accounts (sample data) are used by many visitors: no per-email limit and never emailed.
+  const demo = email.endsWith("@sample.alpha-demo.dev");
+  await rateLimit(`login:ip:${clientIp(req.headers)}`, 30, 600);
+  if (!demo) await rateLimit(`login:email:${email}`, 5, 600);
   const channel = (await cookies()).get("alpha_ch")?.value ?? "direct";
   const fallback = role === "founder" ? "/f" : "/t";
   const link = await createLoginToken(email, role, channel, safeNext(next, fallback));
-  if (env.smtpUrl) {
+  if (demo) return json({ sent: false, devLink: link });
+  if (env.mailConfigured) {
     try {
       await sendLoginEmail(email, link, role);
     } catch (e) {
@@ -31,6 +34,6 @@ export const POST = route(async (req) => {
   }
   // No mail provider. Locally (or with ALLOW_SCREEN_LOGIN=1) the link is shown on screen (D27).
   // When hosted, only the sample demo accounts get an on-screen link, so nobody can sign in as someone else.
-  if (!env.isProd || env.allowScreenLogin || email.endsWith("@sample.alpha-demo.dev")) return json({ sent: false, devLink: link });
+  if (!env.isProd || env.allowScreenLogin) return json({ sent: false, devLink: link });
   throw new HttpError(503, "Email sign-in isn't switched on yet. Try the demo accounts, or come back soon.");
 });

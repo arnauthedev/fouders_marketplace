@@ -41,7 +41,10 @@ services:
         sync: false
       - key: SESSION_SECRET
         sync: false
-      # Login emails (optional until set; without them only the demo accounts can sign in when hosted).
+      # Login emails (optional; without them only the demo accounts can sign in when hosted).
+      # Render's free plan blocks SMTP ports 25/465/587: use BREVO_API_KEY (HTTPS), or SMTP_URL on port 2525.
+      - key: BREVO_API_KEY
+        sync: false
       - key: SMTP_URL
         sync: false
       - key: MAIL_FROM

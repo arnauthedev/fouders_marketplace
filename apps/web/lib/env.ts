@@ -27,6 +27,9 @@ export const env = {
   },
   get storageDriver() { return opt("STORAGE_DRIVER", "local"); },
   get smtpUrl() { return opt("SMTP_URL"); },
+  /** Brevo HTTP API key (xkeysib-…). Preferred on Render's free plan, which blocks SMTP ports 25/465/587. */
+  get brevoApiKey() { return opt("BREVO_API_KEY"); },
+  get mailConfigured() { return !!(opt("BREVO_API_KEY") || opt("SMTP_URL")); },
   /** Sender for login emails, e.g. "Alpha <you@gmail.com>" (must be allowed by the SMTP provider). */
   get mailFrom() { return opt("MAIL_FROM"); },
   /** Escape hatch: show sign-in links on screen for every email even in production. Off unless set to "1". */
