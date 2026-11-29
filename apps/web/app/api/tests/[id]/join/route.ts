@@ -24,6 +24,8 @@ export const POST = route<Ctx>(async (req, { params }) => {
     if (!already) throw new HttpError(409, m.excluded);
   }
 
+  const invOnly = await one<{ matching_mode: string }>("SELECT matching_mode FROM tests WHERE id = $1", [testId]);
+  if (invOnly?.matching_mode === "invite") throw new HttpError(409, "This test is by invitation. Open it from your invites.");
   const out = await tx(async (c) => {
     const t = (
       await c.query<{ id: string; status: string; spots: number; founder_id: string; category: string; is_sample: boolean; join_options: { kind: string }[] }>(

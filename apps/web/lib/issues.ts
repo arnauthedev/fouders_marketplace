@@ -82,6 +82,7 @@ export async function submitFeedback(opts: { sessionId: string; testerId: string
         issueIds, fs.aiText, JSON.stringify(fs.tips), opts.mode],
     );
     await c.query("UPDATE sessions SET status = 'done', finished_at = now() WHERE id = $1", [s.id]);
+    await c.query("UPDATE test_matches SET status = 'completed', responded_at = COALESCE(responded_at, now()) WHERE session_id = $1 AND status = 'accepted'", [s.id]);
     return { firstFinder, ffCredits };
   });
 

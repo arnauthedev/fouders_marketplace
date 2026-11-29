@@ -338,7 +338,7 @@ export async function rankTestsForTester(userId: string): Promise<RankedTest[]> 
     one<Profile>(PROFILE_SELECT, [userId]),
     q<TestRow>(
       `${TEST_SELECT}
-       WHERE t.status = 'live' AND t.founder_id <> $1
+       WHERE t.status = 'live' AND t.matching_mode = 'open' AND t.founder_id <> $1
          AND NOT EXISTS (SELECT 1 FROM sessions s WHERE s.test_id = t.id AND s.tester_id = $1)
        ORDER BY t.published_at DESC NULLS LAST LIMIT 100`,
       [userId],

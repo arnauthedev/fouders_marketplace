@@ -358,3 +358,78 @@ CREATE TABLE IF NOT EXISTS sourcing_candidates (
 );
 CREATE INDEX IF NOT EXISTS sourcing_candidates_status ON sourcing_candidates (status, emailed_at);
 CREATE INDEX IF NOT EXISTS sourcing_candidates_email_hash ON sourcing_candidates (email_hash);
+
+-- ===== Founder voice brief, push matching, invites, ratings (D34) =====
+ALTER TABLE tests ADD COLUMN IF NOT EXISTS matching_mode text NOT NULL DEFAULT 'open' CHECK (matching_mode IN ('open', 'invite'));  -- invite = only matched testers, hidden from the feed
+ALTER TABLE tester_onboarding ADD COLUMN IF NOT EXISTS paused boolean NOT NULL DEFAULT false;
+ALTER TABLE tester_onboarding ADD COLUMN IF NOT EXISTS quality int;                  -- 0..100, NULL until there is something to base it on; updated by ratings
+ALTER TABLE tester_onboarding ADD COLUMN IF NOT EXISTS embedding real[];
+ALTER TABLE tester_onboarding ADD COLUMN IF NOT EXISTS embedding_hash text NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS test_briefs (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  founder_id    uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  transcript    text NOT NULL DEFAULT '',            -- what the founder said or typed (+ the one follow-up answer)
+  followup      text NOT NULL DEFAULT '',            -- the single follow-up question, if one was needed
+  followup_answer text NOT NULL DEFAULT '',
+  spec          jsonb NOT NULL DEFAULT '{}',         -- editable target spec (see lib/engine/spec.ts)
+  status        text NOT NULL DEFAULT 'drafting' CHECK (status IN ('drafting', 'confirmed', 'matching', 'shortlist', 'launched', 'closed')),
+  thin_pool     boolean NOT NULL DEFAULT false,
+  test_id       uuid REFERENCES tests(id) ON DELETE SET NULL,
+  match_error   text NOT NULL DEFAULT '',
+  is_sample     boolean NOT NULL DEFAULT false,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  updated_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS test_briefs_founder ON test_briefs (founder_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS test_matches (
+  id             uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  brief_id       uuid NOT NULL REFERENCES test_briefs(id) ON DELETE CASCADE,
+  test_id        uuid REFERENCES tests(id) ON DELETE SET NULL,
+  tester_id      uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  score          int NOT NULL,
+  breakdown      jsonb NOT NULL DEFAULT '{}',
+  reason         text NOT NULL DEFAULT '',
+  risk           text NOT NULL DEFAULT '',
+  slot           text NOT NULL DEFAULT 'core' CHECK (slot IN ('core', 'adjacent', 'new')),
+  approved       boolean NOT NULL DEFAULT false,      -- founder ticked this person (primary picks start ticked, reserves do not)
+  status         text NOT NULL DEFAULT 'shortlisted' CHECK (status IN ('shortlisted', 'invited', 'accepted', 'declined', 'timed_out', 'completed', 'rated')),
+  decline_reason text NOT NULL DEFAULT '',
+  invited_at     timestamptz,
+  responded_at   timestamptz,
+  deadline_at    timestamptz,
+  nudged_at      timestamptz,
+  session_id     uuid REFERENCES sessions(id) ON DELETE SET NULL,
+  is_sample      boolean NOT NULL DEFAULT false,
+  created_at     timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (brief_id, tester_id)
+);
+CREATE INDEX IF NOT EXISTS test_matches_tester ON test_matches (tester_id, status);
+CREATE INDEX IF NOT EXISTS test_matches_brief ON test_matches (brief_id, status);
+
+CREATE TABLE IF NOT EXISTS tester_ratings (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  match_id      uuid NOT NULL UNIQUE REFERENCES test_matches(id) ON DELETE CASCADE,
+  founder_id    uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  tester_id     uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  rating        int NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  tags          text[] NOT NULL DEFAULT '{}',
+  note          text NOT NULL DEFAULT '',
+  pilot_status  text NOT NULL DEFAULT 'none' CHECK (pilot_status IN ('none', 'offered', 'accepted', 'declined')),
+  pilot_offered_at timestamptz,
+  is_sample     boolean NOT NULL DEFAULT false,
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS tester_ratings_tester ON tester_ratings (tester_id);
+
+CREATE TABLE IF NOT EXISTS engine_runs (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  brief_id    uuid NOT NULL REFERENCES test_briefs(id) ON DELETE CASCADE,
+  kind        text NOT NULL DEFAULT 'match',        -- match | refill
+  inputs      jsonb NOT NULL DEFAULT '{}',          -- spec, weights, caps
+  stats       jsonb NOT NULL DEFAULT '{}',          -- pool size, excluded per reason, rerank/embedding fallbacks
+  results     jsonb NOT NULL DEFAULT '[]',          -- every scored tester: id, score, parts, reason, picked
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS engine_runs_brief ON engine_runs (brief_id, created_at DESC);
