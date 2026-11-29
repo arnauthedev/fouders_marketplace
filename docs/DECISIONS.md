@@ -2,46 +2,60 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D30 · Choices made while building (code-agent, 2026-11-29)
+Status: Built · 71b6205…68b9e6a
+- Founder audience filters are enforced on the server when a tester joins, not only in the feed (D13).
+- Test pages are public so testers can share links (channel growth); joining requires sign-in.
+- The first-finder bonus is paid only when the issue is new among testers and not already public (Tavily check, D11).
+- Founder score adjustments are limited to ±2 points with a reason the tester sees (D11).
+- A verified SDK step is written to ClickHouse by both ingest and verification; funnels count distinct sessions/users per step.
+- Nightly continuous analysis has no scheduler yet: it runs when HImprove loads and the last run is over 24 h old (revisit with hosting, D15).
+- Bot-like SDK events (bot score) do not verify steps.
+
+## D29 · Gemini models: 3.x defaults
+Status: Built · dcd443f, db12ca2 · 2026-11-29 · source: code-agent
+Why: this API key gets 404 on every Gemini 2.5 model ("no longer available to new users"). Defaults: fast `gemini-3.5-flash-lite`, main `gemini-3.8-flash`, deep `gemini-3.1-pro-preview`, embeddings `gemini-embedding-001` (256 dims); overridable with GEMINI_MODEL_* env vars. Gemini 3 thinking counts against the output budget, so calls set a thinking budget and large output limits.
+
 ## D28 · Dev server on port 3300
-Status: Accepted · 2026-11-29 · source: code-agent
+Status: Built · d4535d8 · was Accepted · 2026-11-29 · source: code-agent
 Why: port 3000 on this Mac is held by another project's Next server (outside this folder, left untouched). `pnpm dev` runs Alpha on 127.0.0.1:3300 and overrides APP_URL for that port; `.env.local` keeps its own value. Revisit when hosting is chosen (D15).
 
 ## D27 · Login: email magic link, link shown on screen until a mail provider is set
-Status: Accepted · 2026-11-29 · source: code-agent (safe default)
+Status: Built · a218bb7 · was Accepted · 2026-11-29 · source: code-agent (safe default)
 Why: FLOWS.md asks for email magic links, but there is no mail provider key. The server creates a single-use, 15-minute token (stored hashed). If `SMTP_URL` is set the link is emailed; otherwise (local tonight) the link is shown on screen after "Send link". Sessions are HttpOnly, SameSite=Lax cookies signed with `SESSION_SECRET`. Vonage 2FA is added on top later (D18).
 Alternatives: passwords (discarded: more to secure, slower sign-up); OAuth (discarded: needs app registration tonight).
 
 ## D26 · Tester payout details, no card numbers
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · 71b6205 (encrypted payout details), HPayouts db12ca2 · was Accepted · 2026-11-29 · source: chat
 Why: Alpha never holds money (D3) and must never collect card numbers. The tester profile holds payout details (PayPal or Revolut handle, IBAN, shipping address for merch, email for perk codes) and a preferred method per reward type. The founder sees the chosen method in HPayouts, pays outside Alpha and marks as paid; the tester sees waiting → received. Details are visible only to founders the tester has an owed reward with, encrypted at rest (AES-256-GCM, key derived from `SESSION_SECRET`) and never logged.
 
 ## D25 · Demo founder product: Noteflow
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · eec49aa (demo/noteflow, own repo), seed 68b9e6a · was Accepted · 2026-11-29 · source: chat
 Why: the demo needs a real product with real, findable problems. `demo/noteflow/` is a small web app that uses the SDK for 5 steps (signed_up, imported_note, made_flashcards, reviewed_day2, interview_done) and one A/B test (`share_button`: A = Share in menu, B = Share next to title). It contains two real problems: scanned-PDF import that spins forever (swallowed timeout error) and the Share button hidden in the menu (variant A). The continuous analysis reads its code locally to draft fixes. Kept as its own nested git repo (ignored by the outer repo via `demo/*/`), see `demo/README.md`. Seeded demo data is marked as sample everywhere.
 
 ## D24 · Matching engine
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · 71b6205 (lib/matching.ts, scores in ClickHouse) · was Accepted · 2026-11-29 · source: chat
 Why: explainable matching. Hard filters (device, platform, language, country, time available, spots left), then a fit score with weights in config: skill/interest similarity (Gemini embeddings of tester profile vs product brief) + past insight scores + reliability (finished tests) + fresh-eyes bonus (new to the category) + diversity bonus. Testers see "why you're matched" (HTFeed/HTTest); founders see their tester mix (HOverview). Scores and reasons go to ClickHouse `match_scores` so HStats shows matching live.
 
 ## D23 · Continuous improvement subscription (business model)
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · 68b9e6a (continuous analysis, fix pipeline, diffs from demo repo), billing db12ca2 · was Accepted · 2026-11-29 · source: chat
 Why: recurring revenue tied to the value founders want (keep improving). Free: one AI analysis per test. Subscription (€49/month per product, sample price): continuous analysis after every N new sessions (default 5), nightly, and after each deploy (SDK `release`). Gemini combines recordings, transcripts, SDK funnels, A/B results and the code (read-only) into UI, UX and code suggestions with evidence; each becomes an issue in the HImprove pipeline with a fix plan and diff. Alpha never pushes or merges. Code access: a local repo path (the demo app) now, GitHub later. Replaces the "€29–49 Pro" range in D5.
 
 ## D22 · A/B testing through the SDK
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · eec49aa (alpha.variant, Bayesian results), shown in HImprove 68b9e6a · was Accepted · 2026-11-29 · source: chat
 Why: `const v = await alpha.variant('share_button', ['A','B'])`; the founder renders each version; goal = a step id. Server-side 50/50 assignment, sticky per user (hash of user id + experiment key). Exposure and conversion events go to ClickHouse. Applies to testers and the founder's real users (shown separately). Evaluation: Bayesian beta-binomial, "probability B is better" + expected lift; winner at P ≥ 95%, else "keep running" with the sample needed. Shown in HImprove. Supersedes the two-URL split in D10.
 
 ## D21 · Two ways to verify steps
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · dcd443f, eec49aa (Gemini video verification; SDK auto-verification) · was Accepted · 2026-11-29 · source: chat
 Why: link only → steps verified from the tester's screen + voice recording by Gemini video understanding. SDK → `alpha.step('step_id', props?)` verifies automatically; the recording is fallback and evidence. Steps defined in HCreate are matched to SDK event names. Founders get live ClickHouse analytics (funnel, drop-off, geography, time of day), AI insights and recordings (HOverview, HSession). Refines D7.
 
 ## D20 · Design: v4 HeroUI
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · a218bb7…68b9e6a (all 15 screens on HeroUI v3) · was Accepted · 2026-11-29 · source: chat
 Why: professional, consistent, real components with theme override. Screens and flows in `docs/FLOWS.md`, exports in `docs/design/v4-heroui/`.
 Alternatives: v3 custom (replaced by D20); dark multi-colour v2 (discarded: too many colours); Linear-style dark (discarded: user chose light).
 
 ## D19 · Recordings are stored on local disk behind a storage module
-Status: Accepted · 2026-11-29 · source: chat
+Status: Built · dcd443f (storage module, local driver; Gemini Files API analysis) · was Accepted · 2026-11-29 · source: chat
 Why: no cloud bucket tonight. Recordings go to the gitignored `recordings/` folder through one storage interface (`put`, `getStream`, `signedUrl`, `delete`) with a local driver now and an S3-compatible driver later, chosen by env var. Nothing else touches file paths. Served only to the test's founder and the tester who made them, never by a public static path. Small: low resolution, ~1 fps screen plus audio. For analysis the file is uploaded to the Gemini Files API (temporary) and Gemini's results are stored in Postgres. `RECORDINGS_BUCKET` and `AWS_*` stay empty until a cloud driver is needed.
 
 ## D18 · Vonage verification is built last

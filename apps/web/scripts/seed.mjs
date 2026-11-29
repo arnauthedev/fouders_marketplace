@@ -323,6 +323,13 @@ const ISSUES = {
   remind: { title: "No reminder to come back on day 2", detail: "Nothing brings testers back for the spaced-repetition review on day 2.", severity: 2, fix: "Send an email or push reminder at the tester's usual study time." },
   long: { title: "Flashcard answers too long on mobile", detail: "Generated answers overflow the card on small screens.", severity: 2, fix: "Cap answers at two lines and add a 'shorter' action." },
 };
+// Quote only feedback that talks about this issue (a tester's text can cover several issues).
+const ISSUE_WORDS = { pdf: /pdf|scan/i, share: /share/i, remind: /remind|day 2|come back/i, long: /long|answer/i };
+function quotesFor(k, reporters) {
+  const withText = reporters.filter((s) => s.fb);
+  const relevant = withText.filter((s) => ISSUE_WORDS[k].test(s.fb.text));
+  return relevant.map((s) => ({ session_id: sessionIds[s.who], text: s.fb.text }));
+}
 const issueIds = {};
 for (const [k, v] of Object.entries(ISSUES)) {
   const reporters = NF_SESSIONS.filter((s) => s.fb?.issues?.includes(k) || s.struggles.some(([, l]) => (k === "pdf" && /spinner/i.test(l)) || (k === "share" && /share/i.test(l)) || (k === "long" && /long/i.test(l))));
@@ -333,7 +340,7 @@ for (const [k, v] of Object.entries(ISSUES)) {
     `INSERT INTO issues (id, test_id, title, detail, severity, count, quotes, moments, first_finder_session_id, public_known, suggested_fix, is_sample, created_at)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,false,$10,true, now() - interval '5 days')`,
     [id, NF.id, v.title, v.detail, v.severity, Math.max(1, reporters.length),
-      JSON.stringify(reporters.filter((s) => s.fb).map((s) => ({ session_id: sessionIds[s.who], text: s.fb.text }))),
+      JSON.stringify(quotesFor(k, reporters)),
       JSON.stringify(reporters.flatMap((s) => s.struggles.filter(([, l]) => (k === "pdf" ? /spinner/i : k === "share" ? /share/i : /long/i).test(l)).map(([t, label]) => ({ session_id: sessionIds[s.who], t, label })))),
       first ? sessionIds[first.who] : null, v.fix],
   );

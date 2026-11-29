@@ -28,8 +28,14 @@ if (email) {
   if (!j.devLink) throw new Error("no dev link: " + JSON.stringify(j));
   await page.goto(j.devLink);
 }
-await page.goto(`${base}${path}`, { waitUntil: "networkidle", timeout: 60000 }).catch((e) => console.log("[goto]", e.message));
-await page.waitForTimeout(Number(opt("wait", 800)));
-await page.screenshot({ path: out, fullPage: args.includes("--full") });
-console.log("saved", out, "url:", page.url());
+// Several paths in one signed-in session: "/a,/b" with out "dir/prefix" → dir/prefix-1.png, -2.png …
+const paths = path.split(",");
+for (const [i, p] of paths.entries()) {
+  const file = paths.length > 1 ? out.replace(/(\.png)?$/, `-${i + 1}.png`) : out;
+  console.log("---", p);
+  await page.goto(`${base}${p}`, { waitUntil: "networkidle", timeout: 60000 }).catch((e) => console.log("[goto]", e.message));
+  await page.waitForTimeout(Number(opt("wait", 800)));
+  await page.screenshot({ path: file, fullPage: args.includes("--full") });
+  console.log("saved", file, "url:", page.url());
+}
 await browser.close();
