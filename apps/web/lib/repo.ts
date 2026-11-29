@@ -16,7 +16,7 @@ export function workspaceRoot(): string {
     if (existsSync(join(d, "pnpm-workspace.yaml"))) return d;
     d = dirname(d);
   }
-  return resolve(process.cwd(), "../..");
+  return resolve(/*turbopackIgnore: true*/ process.cwd(), "../..");
 }
 
 /** Resolve a product's repo_path to an absolute, allowed directory (or null). Blocks symlink escapes. */
@@ -25,10 +25,10 @@ export function resolveRepo(repoPath: string | null | undefined): string | null 
   const root = workspaceRoot();
   const allowed = resolve(root, "demo");
   const abs = resolve(root, repoPath);
-  if (!existsSync(abs)) return null;
+  if (!existsSync(/*turbopackIgnore: true*/ abs)) return null;
   let real: string;
   try {
-    real = realpathSync(abs);
+    real = realpathSync(/*turbopackIgnore: true*/ abs);
   } catch {
     return null;
   }
@@ -62,8 +62,8 @@ export async function listFiles(repo: string): Promise<RepoFile[]> {
 export async function readRepoFile(repo: string, rel: string): Promise<string | null> {
   if (!rel || rel.includes("\0") || rel.startsWith("/")) return null;
   const abs = resolve(repo, rel);
-  if (!abs.startsWith(repo + sep) || !existsSync(abs)) return null;
-  const real = realpathSync(abs);
+  if (!abs.startsWith(repo + sep) || !existsSync(/*turbopackIgnore: true*/ abs)) return null;
+  const real = realpathSync(/*turbopackIgnore: true*/ abs);
   if (!real.startsWith(repo + sep) || !TEXT_EXT.test(real)) return null;
   const s = await stat(real);
   if (!s.isFile() || s.size > MAX_FILE) return null;

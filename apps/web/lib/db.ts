@@ -1,12 +1,11 @@
 import "server-only";
 import pg from "pg";
-import { env } from "./env";
 
 // One pool per process (survives Next dev hot reloads).
 const g = globalThis as unknown as { __alphaPool?: pg.Pool };
 export const pool: pg.Pool =
   g.__alphaPool ??
-  (g.__alphaPool = new pg.Pool({ connectionString: env.databaseUrl, max: 8, idleTimeoutMillis: 30_000 }));
+  (g.__alphaPool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 8, idleTimeoutMillis: 30_000 })); // connects on first query, so builds need no secrets
 
 /** Parameterized query only. Never interpolate values into `text`. */
 export async function q<T = Record<string, unknown>>(text: string, params: unknown[] = []): Promise<T[]> {

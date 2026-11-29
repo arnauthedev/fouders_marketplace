@@ -20,7 +20,7 @@ export interface Storage {
 const KEY_RE = /^[a-z0-9][a-z0-9/_.-]{0,200}$/i;
 
 class LocalStorage implements Storage {
-  private root = resolve(process.cwd(), process.env.RECORDINGS_DIR ?? "../../recordings");
+  private root = resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.RECORDINGS_DIR ?? "../../recordings");
   private path(key: string) {
     if (!KEY_RE.test(key) || key.includes("..")) throw new Error("Invalid storage key");
     const p = resolve(join(this.root, key));
