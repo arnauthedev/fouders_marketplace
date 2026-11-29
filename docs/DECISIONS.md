@@ -3,7 +3,7 @@
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
 ## D33 · Hosting on Render (free) with recordings in Postgres
-Status: Built · COMMIT · 2026-11-29 · source: user (decides D15/D16)
+Status: Built · aabed6d · 2026-11-29 · source: user (decides D15/D16)
 - **Render free web service** (Frankfurt, next to the ClickHouse Cloud databases) from `render.yaml`; code on GitHub (private repo). Chosen over Tailscale Funnel so the demo doesn't depend on the laptop. Trade-off: the free service sleeps after 15 min idle (first visit waits ~1 min).
 - **Recordings in Postgres** (`STORAGE_DRIVER=postgres`, table `blob_chunks`, 1 MB chunks; range reads fetch only the chunks needed), because Render's free disk is wiped on restart. Dev uses the same driver so local and hosted see the same clips. Rejected for now: Cloudflare R2 (another account) and Render disks (paid).
 - **Login when hosted:** with `SMTP_URL` + `MAIL_FROM` the sign-in link is emailed (nodemailer; Brevo or a Gmail app password work without owning a domain). Without them, only the sample demo accounts get an on-screen link; everyone else gets "email sign-in isn't switched on yet". `ALLOW_SCREEN_LOGIN=1` is an explicit, unsafe escape hatch. The login page has one-click founder/tester demo buttons.
