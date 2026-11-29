@@ -2,6 +2,17 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D33 · Tester onboarding (/join, /invite), outbound sourcing, source attribution
+Status: Built (not deployed) · 2026-11-29 · source: user brief ("Betabase" onboarding), choices confirmed in chat
+- **Name stays Alpha** (D17 open); the brief's "Betabase" is not used. Extends the existing tester model: finishing onboarding fills `tester_profiles`, so testers enter the existing matching pool.
+- **Sign-in: existing email magic link (D27), not LinkedIn OAuth** (no LinkedIn developer app exists). The LinkedIn URL is a profile step: Tavily extract + Gemini pre-fill, every field editable, failure falls back to manual entry. LinkedIn usually serves a login wall, so expect the manual path often.
+- **Rewards copy uses Alpha credits paid by the founder** (D3), not a fixed "$50"; the consent step says the amount isn't fixed yet.
+- **Outbound email is a dry run unless `SOURCING_SEND_LIVE=true` and `SMTP_URL` are set.** Cold email to individuals without prior consent is generally unlawful in Germany (UWG §7), so the founder approves each person and takes the compliance call. Sent mail always carries how we found them, a one-click opt-out (also `List-Unsubscribe`), and at most one reminder after 3 days; an hourly tick (idempotent, `CRON_SECRET`) deletes non-responders' data after 14 days. Opt-out and deletion keep only a hash of the email so nobody is contacted twice. Emails must appear in the fetched page text, never guessed.
+- Tokens: `<candidate id>.<HMAC>` (invite, opt-out), nothing stored. Admin: shared password `ADMIN_PASSWORD`, signed cookie. Access control is in the API layer (every query scoped by user id), not Postgres RLS.
+- Added dependency: `nodemailer` (pinned) for SMTP. New env: `ADMIN_PASSWORD`, `CRON_SECRET`, `MAIL_FROM`, `SOURCING_SEND_LIVE`, `SMTP_URL` (in `.env.example`).
+- Gemini 3.x flash-lite rejects `thinkingBudget: 0` (400); onboarding calls use 256.
+- Open: hosting/deploy (D15). Not built: sending magic links through SMTP, reminder copy review, ClickHouse events for onboarding.
+
 ## D32 · Stages and A/B tests come from the SDK; setup page with sections; maximum budget
 Status: Built · 646853e · 2026-11-29 · source: user
 - **SDK first, like analytics.** The founder adds the script tag and calls `alpha.step('name')` at each milestone and `alpha.variant('key', ['A','B'], { goal })` for experiments. Alpha detects both on its own: the setup page shows "Waiting for the first event…", then each stage pops in (ordered by the average time since a user's first step, from ClickHouse) and is added with one click; each `alpha.variant()` appears as an A/B test with its analysis. A "Copy AI prompt" button lets Claude Code / Cursor add the SDK. Link-only founders keep AI-drafted stages verified on the recording.

@@ -11,6 +11,8 @@
     "seed": "node --env-file=../../.env.local scripts/seed.mjs",
     "seed:clear": "node --env-file=../../.env.local scripts/seed.mjs --clear",
     "changelog:add": "node --env-file=../../.env.local scripts/changelog-add.mjs",
+    "seed:onboarding": "node --env-file=../../.env.local scripts/seed-onboarding.mjs",
+    "seed:onboarding:clear": "node --env-file=../../.env.local scripts/seed-onboarding.mjs --clear",
     "seed:recordings": "node --env-file=../../.env.local scripts/seed-recordings.mjs"
   },
   "dependencies": {
