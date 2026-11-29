@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { consumeLoginToken, setSessionCookie } from "@/lib/auth";
+import { consumeLoginToken, setSessionCookie, safeNext } from "@/lib/auth";
 import { trackEvent } from "@/lib/ch";
 import { testerHash } from "@/lib/crypto";
 import { env } from "@/lib/env";
@@ -17,5 +17,8 @@ export async function GET(req: NextRequest) {
   let dest = res.next;
   if (res.isNew && res.user.role === "tester" && !dest.startsWith("/t/tests/")) dest = "/t/start";
   if (res.isNew && res.user.role === "founder" && dest === "/f") dest = "/f/tests/new";
-  return NextResponse.redirect(`${base}${dest}`);
+  // Defence in depth: the destination was checked when the link was made; check again and pin it to our origin.
+  dest = safeNext(dest, res.user.role === "founder" ? "/f" : "/t");
+  const target = new URL(dest, base);
+  return NextResponse.redirect(target.origin === new URL(base).origin ? target : new URL("/", base));
 }

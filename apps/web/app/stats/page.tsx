@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 const CHANNEL_NAMES: Record<string, string> = {
   direct: "Direct / unknown", reddit: "Reddit", "founder-referral": "Founder referrals", friends: "Friends",
   "tu-berlin-discord": "TU Berlin Discord", "uni-slack": "Uni Slack", "student-job-board": "Student job boards",
-  "berlin-founders-whatsapp": "Berlin founder WhatsApp", linkedin: "LinkedIn", x: "X / Twitter", hackathon: "Hackathon",
+  "berlin-founders-whatsapp": "Berlin founder WhatsApp", linkedin: "LinkedIn", x: "X / Twitter", hackathon: "Hackathon", "bbh-venue": "Big Berlin Hack (venue QR)",
 };
 const channelName = (c: string) => CHANNEL_NAMES[c] ?? c.replace(/[-_]+/g, " ").replace(/^\w/, (x) => x.toUpperCase());
 const fmtMin = (m: number | null) => (m === null ? "–" : m < 60 ? `${Math.round(m)} min` : m < 48 * 60 ? `${(m / 60).toFixed(1)} h` : `${Math.round(m / 1440)} d`);

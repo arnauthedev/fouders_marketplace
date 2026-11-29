@@ -3,6 +3,15 @@ import { useState } from "react";
 import { Button, Input, Label, TextField, Tabs } from "@heroui/react";
 import { useRouter } from "next/navigation";
 
+/** Only follow sign-in links to our own callback route (never an arbitrary URL from a response). */
+function ownLink(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  try {
+    const u = new URL(raw, window.location.origin);
+    return u.origin === window.location.origin && u.pathname === "/api/auth/callback" && /^\?token=[\w-]{10,100}$/.test(u.search) ? u.href : null;
+  } catch { return null; }
+}
+
 export function LoginForm({ role: initialRole, next }: { role: "founder" | "tester"; next: string }) {
   const [role, setRole] = useState(initialRole);
   const [email, setEmail] = useState("");
@@ -16,8 +25,9 @@ export function LoginForm({ role: initialRole, next }: { role: "founder" | "test
     if (!r) return setState({ status: "error", error: "The server didn't answer. If the site was asleep, wait a moment and try again." });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return setState({ status: "error", error: j.error ?? "Could not send the link" });
-    if (go && j.devLink) { window.location.href = j.devLink; return; }
-    setState({ status: "sent", link: j.devLink });
+    const safe = ownLink(j.devLink);
+    if (go && safe) { window.location.assign(safe); return; }
+    setState({ status: "sent", link: safe ?? undefined });
   }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
