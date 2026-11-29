@@ -29,3 +29,6 @@ recordings/
 
 # leftovers waiting for the user to delete
 _to_delete/
+
+# pnpm store (repo-local)
+.pnpm-store/
