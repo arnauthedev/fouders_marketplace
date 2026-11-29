@@ -36,3 +36,4 @@ _to_delete/
 
 # demo products are nested git repos (see demo/README.md)
 demo/*/
+.tools

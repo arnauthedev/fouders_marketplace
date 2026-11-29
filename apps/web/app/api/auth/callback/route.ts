@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     trackEvent({ test_id: "", source: "app", type: "signup", name: res.user.role, tester_id_hash: testerHash(res.user.id), props: { channel: res.user.channel } });
   }
   let dest = res.next;
-  if (res.isNew && res.user.role === "tester" && !dest.startsWith("/t/tests/")) dest = "/t/start";
+  if (res.isNew && res.user.role === "tester" && !dest.startsWith("/t/tests/") && !dest.startsWith("/join")) dest = "/t/start";
   if (res.isNew && res.user.role === "founder" && dest === "/f") dest = "/f/tests/new";
   return NextResponse.redirect(`${base}${dest}`);
 }

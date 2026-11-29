@@ -282,3 +282,79 @@ ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS why text NOT NULL DEFAULT ''
 ALTER TABLE improve_issues ADD COLUMN IF NOT EXISTS pr_url text;
 ALTER TABLE changelog ADD COLUMN IF NOT EXISTS is_sample boolean NOT NULL DEFAULT false;
 CREATE INDEX IF NOT EXISTS improve_stage ON improve_issues (product_id, stage);
+
+-- ===== Tester onboarding, attribution and outbound sourcing (D33) =====
+-- Access: every read/write is scoped by user_id in the API layer (single DB role, no RLS); admin tables are reachable only through /api/admin/*.
+CREATE TABLE IF NOT EXISTS tester_onboarding (
+  user_id        uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  status         text NOT NULL DEFAULT 'onboarding' CHECK (status IN ('invited','onboarding','waitlisted','active','opted_out')),
+  step           text NOT NULL DEFAULT 'profile' CHECK (step IN ('profile','confirm','tools','prefs','consent','sample','done')),
+  source         text NOT NULL DEFAULT 'direct',
+  linkedin_url   text NOT NULL DEFAULT '',
+  role           text NOT NULL DEFAULT '',
+  company        text NOT NULL DEFAULT '',
+  seniority      text NOT NULL DEFAULT '',
+  skills         text[] NOT NULL DEFAULT '{}',
+  domains        text[] NOT NULL DEFAULT '{}',
+  domain_focus   text NOT NULL DEFAULT '',
+  extraction     text NOT NULL DEFAULT 'none',          -- none | ok | failed (how the profile was pre-filled)
+  tools          text[] NOT NULL DEFAULT '{}',
+  pain_points    text[] NOT NULL DEFAULT '{}',
+  categories     text[] NOT NULL DEFAULT '{}',
+  hours_per_week int NOT NULL DEFAULT 2,
+  formats        text[] NOT NULL DEFAULT '{}',          -- interview | usability | sdk
+  timezone       text NOT NULL DEFAULT '',
+  invite_candidate_id uuid,
+  is_sample      boolean NOT NULL DEFAULT false,
+  created_at     timestamptz NOT NULL DEFAULT now(),
+  updated_at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS tester_onboarding_source ON tester_onboarding (source, status);
+
+CREATE TABLE IF NOT EXISTS tester_consents (
+  user_id      uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  type         text NOT NULL CHECK (type IN ('recording','confidentiality','data_sharing','rewards')),
+  accepted_at  timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, type)
+);
+
+CREATE TABLE IF NOT EXISTS tester_sample_tasks (
+  user_id       uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  response      text NOT NULL,
+  score         int CHECK (score BETWEEN 1 AND 5),      -- NULL when AI scoring failed; never blocks the tester
+  score_reason  text NOT NULL DEFAULT '',
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS sourcing_requests (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  product     text NOT NULL DEFAULT '',
+  prompt      text NOT NULL,
+  persona     jsonb NOT NULL DEFAULT '{}',              -- {summary, domain, topics[]}
+  queries     text[] NOT NULL DEFAULT '{}',
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS sourcing_candidates (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id    uuid NOT NULL REFERENCES sourcing_requests(id) ON DELETE CASCADE,
+  name          text NOT NULL DEFAULT '',
+  role          text NOT NULL DEFAULT '',
+  company       text NOT NULL DEFAULT '',
+  linkedin_url  text NOT NULL DEFAULT '',
+  email         text,
+  email_hash    text NOT NULL DEFAULT '',               -- survives deletion/opt-out so we never contact the same person again
+  fit_score     int NOT NULL DEFAULT 0,
+  fit_reason    text NOT NULL DEFAULT '',
+  found_via     text NOT NULL DEFAULT '',               -- the public page we found them on (shown in the email)
+  status        text NOT NULL DEFAULT 'found' CHECK (status IN ('found','approved','emailed','reminded','joined','opted_out','deleted')),
+  invite_token_hash text UNIQUE,
+  draft_subject text NOT NULL DEFAULT '',
+  draft_body    text NOT NULL DEFAULT '',
+  emailed_at    timestamptz,
+  reminded_at   timestamptz,
+  user_id       uuid REFERENCES users(id) ON DELETE SET NULL,
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sourcing_candidates_status ON sourcing_candidates (status, emailed_at);
+CREATE INDEX IF NOT EXISTS sourcing_candidates_email_hash ON sourcing_candidates (email_hash);

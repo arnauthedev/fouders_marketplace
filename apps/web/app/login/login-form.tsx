@@ -3,9 +3,9 @@ import { useState } from "react";
 import { Button, Input, Label, TextField, Tabs } from "@heroui/react";
 import { useRouter } from "next/navigation";
 
-export function LoginForm({ role: initialRole, next }: { role: "founder" | "tester"; next: string }) {
+export function LoginForm({ role: initialRole, next, lockRole = false, defaultEmail = "", cta = "Send me a sign-in link" }: { role: "founder" | "tester"; next: string; lockRole?: boolean; defaultEmail?: string; cta?: string }) {
   const [role, setRole] = useState(initialRole);
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(defaultEmail);
   const [state, setState] = useState<{ status: "idle" | "sending" | "sent" | "error"; link?: string; error?: string }>({ status: "idle" });
   const router = useRouter();
 
@@ -20,19 +20,19 @@ export function LoginForm({ role: initialRole, next }: { role: "founder" | "test
 
   return (
     <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
-      <Tabs selectedKey={role} onSelectionChange={(k) => { setRole(k as "founder" | "tester"); router.replace(`/login?role=${k}${next ? `&next=${encodeURIComponent(next)}` : ""}`); }}>
+      {!lockRole && <Tabs selectedKey={role} onSelectionChange={(k) => { setRole(k as "founder" | "tester"); router.replace(`/login?role=${k}${next ? `&next=${encodeURIComponent(next)}` : ""}`); }}>
         <Tabs.ListContainer>
           <Tabs.List aria-label="I am a">
             <Tabs.Tab id="tester">Tester<Tabs.Indicator /></Tabs.Tab>
             <Tabs.Tab id="founder">Founder<Tabs.Indicator /></Tabs.Tab>
           </Tabs.List>
         </Tabs.ListContainer>
-      </Tabs>
+      </Tabs>}
       <TextField isRequired type="email" name="email" value={email} onChange={setEmail}>
         <Label>Email</Label>
         <Input placeholder="you@example.com" autoComplete="email" />
       </TextField>
-      <Button type="submit" fullWidth isPending={state.status === "sending"}>Send me a sign-in link</Button>
+      <Button type="submit" fullWidth isPending={state.status === "sending"}>{cta}</Button>
       {state.status === "error" && <p role="alert" className="m-0 text-[13px] text-rose-ink">{state.error}</p>}
       {state.status === "sent" && (
         <div className="rounded-xl bg-cobalt-tint p-3 text-[13px] text-ink">

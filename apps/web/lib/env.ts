@@ -26,6 +26,10 @@ export const env = {
   },
   get storageDriver() { return opt("STORAGE_DRIVER", "local"); },
   get smtpUrl() { return opt("SMTP_URL"); },
+  get mailFrom() { return opt("MAIL_FROM", "Alpha <hello@alpha.invalid>"); },
+  get adminPassword() { return opt("ADMIN_PASSWORD"); },
+  get cronSecret() { return opt("CRON_SECRET"); },
+  get sourcingLive() { return opt("SOURCING_SEND_LIVE") === "true"; },
   get githubToken() { return opt("GITHUB_TOKEN") || opt("GITHUB_APP_ID"); },
   get isProd() { return process.env.NODE_ENV === "production"; },
 };
