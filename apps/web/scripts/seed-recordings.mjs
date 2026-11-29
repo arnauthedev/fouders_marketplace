@@ -212,7 +212,7 @@ try {
     } else {
       if (!browser) {
         const ok = await fetch(NOTEFLOW).then((r) => r.ok).catch(() => false);
-        if (!ok) throw new Error(`Noteflow is not running at ${NOTEFLOW}. Start it: node demo/noteflow/server.mjs`);
+        if (!ok) { console.log(`skip ${c.who}: no clip yet and Noteflow isn't running at ${NOTEFLOW} (start it: node demo/noteflow/server.mjs)`); continue; }
         browser = await chromium.launch({ executablePath, args: ["--use-mock-keychain"] });
       }
       tl = await record(browser, c, sid);

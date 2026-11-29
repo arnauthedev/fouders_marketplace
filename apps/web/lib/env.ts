@@ -25,7 +25,8 @@ export const env = {
       database: opt("CLICKHOUSE_DATABASE", "alpha"),
     };
   },
-  get storageDriver() { return opt("STORAGE_DRIVER", "local"); },
+  // Hosted (production) defaults to Postgres: Render's free disk is wiped on restart (D33). Local dev can still use files.
+  get storageDriver() { return opt("STORAGE_DRIVER") || (process.env.NODE_ENV === "production" ? "postgres" : "local"); },
   get smtpUrl() { return opt("SMTP_URL"); },
   /** Brevo HTTP API key (xkeysib-…). Preferred on Render's free plan, which blocks SMTP ports 25/465/587. */
   get brevoApiKey() { return opt("BREVO_API_KEY"); },
