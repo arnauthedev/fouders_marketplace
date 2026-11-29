@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha (HeroUI) — create a test</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F5}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="min-height: 1400px; box-sizing: border-box; padding: 12px; background: #F4F4F5; font-family: Inter, sans-serif; color: #18181B; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<nav aria-label="Main" style="flex: 1 1 220px; max-width: 250px; box-sizing: border-box; background: #FAFAFA; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 18px 14px; display: flex; flex-direction: column; gap: 3px"><a href="HLanding.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 0 6px 16px; text-decoration: none; color: #18181B"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: #18181B; display: inline-flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; border-radius: 6px; background: #F5A524"></span></span><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.02em">alpha</span></a><label style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 11px; background: #F4F4F5; color: #71717A; margin-bottom: 12px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="flex: 1; font-size: 13px">Ask or search</span><kbd style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 2px 6px; background: #FFFFFF; border-radius: 6px">⌘K</kbd></label><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #71717A; padding: 4px 10px">NOTEFLOW</div><a href="HOverview.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Overview</a><a href="HCreate.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; background: #EBEBEC; color: #18181B; font-weight: 700">New test</a><a href="HSession.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Sessions<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">10</span></a><a href="HImprove.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Improve<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">14</span></a><a href="HPayouts.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Testers &amp; payouts<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">3</span></a><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #71717A; padding: 14px 10px 4px">WORKSPACE</div><a href="HDocs.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">SDK &amp; events</a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">GitHub</a><a href="HStats.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Public stats</a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Billing</a><div style="margin-top: auto; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 14px; display: flex; flex-direction: column; gap: 8px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: #FFF4DC; display: inline-flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg></span><div style="font-weight: 700">Re-test your fix</div><div style="font-size: 12.5px; color: #71717A; line-height: 1.45">10 fresh testers check if PDF import works now.</div><a href="HCreate.dc.html" style="height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #18181B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 700">Start re-test</a></div></nav>
+<div style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; overflow: hidden">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid #F4F4F5">
+<h1 style="margin: 0; font-size: 20px; font-weight: 800; flex: 1 1 200px">New test</h1>
+<ol aria-label="Progress" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 700">
+<li style="padding: 6px 10px; border-radius: 9px; background: #EAF0FF; color: #2D5BFF">1 Product ✓</li>
+<li style="padding: 6px 10px; border-radius: 9px; background: #EAF0FF; color: #2D5BFF">2 Testers ✓</li>
+<li style="padding: 6px 10px; border-radius: 9px; background: #18181B; color: #FFFFFF">3 Steps &amp; budget</li>
+<li style="padding: 6px 10px; border-radius: 9px; background: #F4F4F5; color: #71717A">4 Publish</li>
+</ol>
+</header>
+<div style="padding: 18px 22px 26px; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Product" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 16px 18px">
+<label for="url" style="font-size: 13px; font-weight: 700">Product link</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px">
+<input id="url" value="https://noteflow.app" style="flex: 1 1 300px; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid #E4E4E7; border-radius: 12px; font: 500 14px Inter, sans-serif; color: #18181B; background: #FAFAFA">
+<button style="height: 44px; padding: 0 16px; border: 1px solid #E4E4E7; border-radius: 12px; background: #FFFFFF; font: 700 13px Inter, sans-serif; cursor: pointer">Re-analyse</button>
+</div>
+<div style="display: flex; gap: 14px; margin-top: 14px; padding: 14px; border-radius: 14px; background: #FAFAFA">
+<span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 9px; background: #EAF0FF; display: inline-flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2D5BFF" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path></svg></span>
+<div style="flex: 1; min-width: 0"><div style="font-size: 14px; line-height: 1.55"><strong style="font-weight: 700">Noteflow turns lecture notes into flashcards.</strong> Closest alternatives: Quizlet and Anki. Users there complain about slow imports and weak sharing, so we'll check both.</div><div style="font-size: 12px; color: #71717A; margin-top: 6px">Read 6 pages and 3 competitor reviews · 20 s</div></div>
+</div>
+</section>
+<section aria-label="Steps" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 16px 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Steps testers must reach</h2><span style="font-size: 12.5px; color: #71717A">AI-suggested · edit anything</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 70px; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid #F4F4F5; border-radius: 13px; background: {{ s.bg }}">
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 12.5px; color: #71717A">{{ s.n }}</span>
+<div style="min-width: 0"><div style="font-weight: 700">{{ s.label }}</div><div style="font-size: 12px; color: #71717A; margin-top: 1px">{{ s.day }}</div></div>
+<span style="font-size: 11.5px; font-weight: 700; padding: 4px 8px; border-radius: 7px; background: {{ s.vBg }}; color: {{ s.vFg }}">{{ s.verify }}</span>
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; color: {{ s.crFg }}">{{ s.cr }}</span>
+</div>
+</sc-for>
+</div>
+<button style="margin-top: 10px; height: 38px; padding: 0 14px; border: 1px dashed #D4D4D8; border-radius: 11px; background: #FFFFFF; font: 700 13px Inter, sans-serif; color: #3F3F46; cursor: pointer">+ Add step</button>
+</section>
+<section aria-label="Budget" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Budget for 10 testers</h2><span style="font-size: 12.5px; color: #71717A">1 credit = €0.10 · you pay only for steps reached</span></div>
+<div role="group" aria-label="Budget cap" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ budgets }}" as="b" hint-placeholder-count="3">
+<button onClick="{{ b.pick }}" style="height: 68px; border-radius: 14px; border: {{ b.border }}; background: {{ b.bg }}; color: #18181B; cursor: pointer; font: 500 12.5px Inter, sans-serif"><span style="display: block; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 600">{{ b.eur }}</span><span style="display: block; color: #71717A; margin-top: 2px">{{ b.note }}</span></button>
+</sc-for>
+</div>
+<div role="group" aria-label="Reward type" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ rewards }}" as="r" hint-placeholder-count="3">
+<button onClick="{{ r.pick }}" style="height: 38px; padding: 0 14px; border-radius: 11px; border: {{ r.border }}; background: {{ r.bg }}; color: {{ r.fg }}; font: 700 13px Inter, sans-serif; cursor: pointer">{{ r.label }}</button>
+</sc-for>
+</div>
+<div style="font-size: 12.5px; color: {{ rewardNoteColor }}">{{ rewardNote }}</div>
+</section>
+</div>
+<aside style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Testers" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 16px 18px">
+<h2 style="margin: 0 0 10px; font-size: 15px; font-weight: 800">Who tests</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; font-weight: 700">
+<span style="padding: 6px 10px; border-radius: 9px; background: #F4F4F5">University students</span>
+<span style="padding: 6px 10px; border-radius: 9px; background: #F4F4F5">Laptop note-takers</span>
+<span style="padding: 6px 10px; border-radius: 9px; background: #F4F4F5">Germany · Spain</span>
+<span style="padding: 6px 10px; border-radius: 9px; background: #F4F4F5">EN · DE · ES</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px"><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600">38</span><span style="color: #71717A">matching testers available · avg insight 7.9</span></div>
+</section>
+<section aria-label="Tester preview" style="border-radius: 18px; background: #F4F4F5; border: 1px solid #E4E4E7; padding: 14px">
+<div style="font-size: 12px; color: #71717A; font-weight: 600; margin-bottom: 10px">What testers will see</div>
+<div style="background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #EAF0FF; color: #2D5BFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800">N</span><div style="flex: 1"><div style="font-weight: 800">Noteflow</div><div style="font-size: 12px; color: #71717A">Study app · Web</div></div><span style="padding: 5px 10px; border-radius: 999px; background: #FFF4DC; color: #9A5B00; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600">{{ upTo }}</span></div>
+<div style="font-size: 13px; color: #3F3F46">{{ offer }}</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 12.5px; color: #067647; font-weight: 600"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"></path></svg>Honesty check passed: time and earnings are realistic</div>
+</section>
+<section aria-label="Forecast" style="border-radius: 18px; background: #18181B; color: #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #A1A1AA"><span>Expected cost</span><span>Fills in</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 600">{{ expected }}</span><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 600">{{ fill }}</span></div>
+<div style="font-size: 12.5px; color: #A1A1AA">At most {{ max }} if everyone finishes everything. Plus €2 per finished tester after your free first test.</div>
+<a href="HOverview.dc.html" style="height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #F5A524; color: #1A1206; text-decoration: none; font-weight: 800">Publish test</a>
+</section>
+</aside>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { b: 1, r: 2 };
+  }
+  renderVals() {
+    const caps = [300, 640, 1000];
+    const per = caps[this.state.b] / 10;
+    const base = [['Sign up and onboarding', 'Day 1', 'SDK', 0.08], ['Import a lecture note', 'Day 1', 'Recording', 0.08], ['Make 10 flashcards', 'Day 1', 'SDK', 0.16], ['Come back and review cards', 'Day 2', 'SDK', 0.23], ['Feedback', 'Up to, by insight score', 'AI-scored', 0.33], ['First to find a new issue', 'Bonus', 'AI-checked', 0.12]];
+    const vc = { SDK: ['#EAF0FF', '#2D5BFF'], Recording: ['#F4F4F5', '#3F3F46'], 'AI-scored': ['#F4F4F5', '#3F3F46'], 'AI-checked': ['#F4F4F5', '#3F3F46'] };
+    const eur = (c) => '€' + (c / 10).toFixed(2).replace('.00', '');
+    const rw = [['Cash, paid by you', 'Testers redeem credits as cash you send directly.'], ['Noteflow Pro perks', 'Perks-only tests fill about 3× slower. Consider adding cash.'], ['Tester chooses', 'Testers pick cash or Pro. Fills fastest.']];
+    const r = this.state.r;
+    return {
+      steps: base.map((s, i) => ({ n: String(i + 1).padStart(2, '0'), label: s[0], day: s[1], verify: s[2], vBg: vc[s[2]][0], vFg: vc[s[2]][1], cr: Math.round(per * s[3]) + ' cr', crFg: i >= 4 ? '#9A5B00' : '#18181B', bg: i >= 4 ? '#FFFCF4' : '#FFFFFF' })),
+      budgets: caps.map((c, i) => ({ eur: eur(c), note: i === 0 ? 'fills slowly' : i === 1 ? 'recommended' : 'fastest, best testers', border: i === this.state.b ? '2px solid #18181B' : '1px solid #E4E4E7', bg: i === this.state.b ? '#FAFAFA' : '#FFFFFF', pick: () => this.setState({ b: i }) })),
+      rewards: rw.map((x, i) => ({ label: x[0], border: i === r ? '1px solid #18181B' : '1px solid #E4E4E7', bg: i === r ? '#18181B' : '#FFFFFF', fg: i === r ? '#FFFFFF' : '#18181B', pick: () => this.setState({ r: i }) })),
+      rewardNote: rw[r][1],
+      rewardNoteColor: r === 1 ? '#B4232B' : '#71717A',
+      upTo: 'up to ' + eur(per),
+      offer: '6 steps over 2 days · about 40 min · ' + ['cash', 'Noteflow Pro', 'cash or Pro'][r],
+      expected: eur(Math.round(caps[this.state.b] * 0.62)),
+      max: eur(caps[this.state.b]),
+      fill: ['~20 h', '~6 h', '~2 h'][this.state.b] + (r === 1 ? ' ×3' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

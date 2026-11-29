@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha (HeroUI) tester — home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F5}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="min-height: 1260px; background: #F4F4F5; color: #18181B; font-family: Inter, sans-serif">
+<header style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="display: flex; align-items: center; gap: 10px; flex: 1"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 11px; background: #18181B; display: inline-flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 6px; background: #F5A524"></span></span><a href="HLanding.dc.html" style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #18181B; text-decoration: none">alpha</a></div>
+<nav aria-label="Main" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4E4E7; font-size: 14px; font-weight: 700">
+<a href="HTHome.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #18181B; color: #FFFFFF; text-decoration: none">Discover</a>
+<a href="HTSession.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #71717A; text-decoration: none">My tests</a>
+<a href="HTRewards.dc.html" style="padding: 10px 16px; border-radius: 999px; color: #71717A; text-decoration: none">Rewards</a>
+</nav>
+<a href="HTRewards.dc.html" style="text-decoration: none; padding: 10px 14px; border-radius: 999px; background: #F5A524; color: #1A1206; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 700">142 cr · €14.20</a>
+</header>
+<main style="max-width: 1240px; margin: 0 auto; padding: 8px 24px 48px; display: flex; flex-direction: column; gap: 22px">
+<section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 2 1 420px; border-radius: 16px; background: #18181B; color: #FFFFFF; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<div>
+<div style="font-size: 14px; font-weight: 600; opacity: 0.85">Good evening, Aylin</div>
+<h1 style="margin: 6px 0 0; font-family: Inter, sans-serif; font-size: clamp(30px, 4vw, 46px); line-height: 1.02; font-weight: 800; letter-spacing: -0.025em">6 new tests match your skills today.</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="padding: 9px 14px; border-radius: 999px; background: #F5A524; color: #1A1206; font-size: 13px; font-weight: 800">Up to €41 this week</span>
+<span style="padding: 9px 14px; border-radius: 999px; border: 1px solid currentColor; font-size: 13px; font-weight: 700">Web · iPhone · Mac</span>
+</div>
+</div>
+<div style="flex: 1 1 260px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="grid-column: span 2; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 18px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #71717A"><span>Level 3 · Scout</span><span>340 / 500 XP</span></div>
+<div style="height: 10px; border-radius: 5px; background: #EAF0FF; margin-top: 10px"><div style="width: 68%; height: 10px; border-radius: 5px; background: #2D5BFF"></div></div>
+<div style="font-size: 13px; margin-top: 10px; font-weight: 600">Level 4 unlocks +10% on every test</div>
+</div>
+<div style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 18px"><div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700">4</div><div style="font-size: 13px; color: #71717A">day streak</div></div>
+<div style="border-radius: 16px; background: #FFF4DC; padding: 18px"><div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; color: #9A5B00">8.1</div><div style="font-size: 13px; color: #71717A">avg insight</div></div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: Inter, sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -0.01em">Recommended for you</h2>
+<div role="group" aria-label="Platform" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+<button onClick="{{ f.pick }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}; font: 700 13px Inter, sans-serif; cursor: pointer">{{ f.label }}</button>
+</sc-for>
+</div>
+</div>
+<section aria-label="Tests" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px">
+<sc-for list="{{ tests }}" as="t" hint-placeholder-count="4">
+<article style="border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center">
+<div aria-hidden="true" style="width: 48px; height: 48px; border-radius: 15px; background: #EAF0FF; color: #2D5BFF; display: flex; align-items: center; justify-content: center; font-family: Inter, sans-serif; font-size: 21px; font-weight: 800">{{ t.letter }}</div>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 800; font-size: 17px">{{ t.name }}</div><div style="font-size: 13px; color: #71717A">{{ t.kind }}</div></div>
+</div>
+<div style="font-size: 14px; line-height: 1.5; color: #18181B">{{ t.pitch }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #F4F4F5; border: 1px solid #E4E4E7; font-size: 12px; font-weight: 700">{{ t.platform }}</span><span style="padding: 5px 10px; border-radius: 999px; background: #F4F4F5; border: 1px solid #E4E4E7; font-size: 12px; font-weight: 700">{{ t.time }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 12px; border-top: 1px dashed #E4E4E7">
+<div><div style="font-size: 12px; color: #71717A">Earn up to</div><div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 700">{{ t.eur }}</div></div>
+<a href="HTTest.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; background: #18181B; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 800">Start</a>
+</div>
+<div style="font-size: 12px; color: #9A5B00; font-weight: 700">{{ t.why }}</div>
+</article>
+</sc-for>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 320px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 20px; display: flex; gap: 14px; align-items: center">
+<div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 18px; background: #F5A524; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1206" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg></div>
+<div style="flex: 1"><div style="font-weight: 800">Daily quest: find a brand-new issue</div><div style="font-size: 13px; color: #71717A; margin-top: 2px">+40 XP and the first-finder bonus</div></div>
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-weight: 700">0/1</span>
+</div>
+<div style="flex: 1 1 320px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 20px; display: flex; gap: 14px; align-items: center">
+<div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 18px; background: #EAF0FF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D5BFF" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4L19 6"></path></svg></div>
+<div style="flex: 1"><div style="font-weight: 800">€6.10 from Noteflow is on its way</div><div style="font-size: 13px; color: #71717A; margin-top: 2px">Founder confirmed your 5 steps</div></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { f: 0 };
+  }
+  renderVals() {
+    const all = [
+      { name: 'Edgeflow', letter: 'E', kind: 'Developer tool · CDN dashboard', pitch: 'Deploy a site to the edge and set up caching rules in under 10 minutes.', platform: 'Web', time: '30 min · 1 day', eur: '€7.20', why: 'You know dev tools', p: 'Web' },
+      { name: 'Liftly', letter: 'L', kind: 'Fitness · gym tracker', pitch: 'Log two workouts on different days and build your first plan.', platform: 'iPhone', time: '20 min · 2 days', eur: '€5.60', why: 'You train 3× a week', p: 'Phone' },
+      { name: 'Relay', letter: 'R', kind: 'Agentic CRM', pitch: 'Let the AI agent follow up with three leads and review what it wrote.', platform: 'Web · Mac', time: '40 min · 2 days', eur: '€9.00', why: 'Founder profile · +10% level bonus', p: 'Desktop' },
+      { name: 'Murmur', letter: 'M', kind: 'Chat app', pitch: 'Start a group, share a voice note and find an old message.', platform: 'Android · iPhone', time: '15 min · 2 days', eur: '€4.40', why: 'Only 2 spots left', p: 'Phone' },
+      { name: 'Prism', letter: 'P', kind: 'AI model playground', pitch: 'Compare two model answers and judge which is more accurate.', platform: 'Web', time: '25 min · 1 day', eur: '€6.80', why: 'Bug hunter · high scores', p: 'Web' },
+      { name: 'Noteflow', letter: 'N', kind: 'Study app', pitch: 'Turn a lecture note into flashcards and review them tomorrow.', platform: 'Web · iPhone', time: '40 min · 2 days', eur: '€6.40', why: 'Student at TU Berlin', p: 'Web' }
+    ];
+    const labels = ['All', 'Web', 'Phone', 'Desktop'];
+    const f = this.state.f;
+    return {
+      filters: labels.map((l, i) => ({ label: l, border: i === f ? '1px solid #18181B' : '1px solid #E4E4E7', bg: i === f ? '#18181B' : '#FFFFFF', fg: i === f ? '#FFFFFF' : '#18181B', pick: () => this.setState({ f: i }) })),
+      tests: f === 0 ? all : all.filter((t) => t.p === labels[f])
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha — tester feed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A5C}a:hover{color:#085C45}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #111111; background: #F7F7F4; overflow: hidden">
+<div style="padding: 18px 20px 8px; display: flex; justify-content: space-between; align-items: center">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #111111; text-decoration: none">alpha</a>
+<a href="Wallet.dc.html" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; background: #E4F3EE; color: #064B38; font-size: 13px; font-weight: 600; text-decoration: none">142 cr · €14.20</a>
+</div>
+<div style="padding: 0 20px; display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px">
+<span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E2DB">Student</span>
+<span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E2DB">Design eye</span>
+<span style="padding: 5px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E2E2DB">Finds bugs</span>
+<span style="padding: 5px 10px; border-radius: 999px; background: #ECE8FB; color: #2F1F7A; font-weight: 600">Avg insight 8.1</span>
+</div>
+<div style="flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; color: #3D4148; padding: 0 4px">Recommended for your skills · {{ pos }} of 3</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">{{ p.name }}</div><div style="font-size: 14px; color: #3D4148; margin-top: 2px">{{ p.pitch }}</div></div>
+<div style="text-align: right; flex: none"><div style="font-size: 12px; color: #3D4148">Earn up to</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #0B7A5C">{{ p.eur }}</div></div>
+</div>
+<div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden"><div style="background: #0B7A5C; width: {{ p.stepPct }}%"></div><div style="background: #5B3FD6; width: {{ p.fbPct }}%"></div><div style="background: #B9ACF0; width: {{ p.bonusPct }}%"></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<div style="display: flex; justify-content: space-between"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #0B7A5C"></span>Steps in the app</span><strong style="font-weight: 600">{{ p.steps }} cr</strong></div>
+<div style="display: flex; justify-content: space-between"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #5B3FD6"></span>Feedback, by insight score</span><strong style="font-weight: 600">up to {{ p.fb }} cr</strong></div>
+<div style="display: flex; justify-content: space-between"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #B9ACF0"></span>First to find a new issue</span><strong style="font-weight: 600">+{{ p.bonus }} cr</strong></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 12px; color: #3D4148">
+<div style="padding: 10px; border-radius: 12px; background: #F7F7F4">Time<br><strong style="font-size: 15px; color: #111111; font-weight: 600">{{ p.time }}</strong></div>
+<div style="padding: 10px; border-radius: 12px; background: #F7F7F4">Paid as<br><strong style="font-size: 15px; color: #111111; font-weight: 600">{{ p.paid }}</strong></div>
+</div>
+<div style="font-size: 13px; color: #2B2E33; line-height: 1.45">Why you: {{ p.why }}</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{ skip }}" style="flex: 1; min-height: 52px; border: 1px solid #CACAC2; border-radius: 14px; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif; cursor: pointer">Skip</button>
+<a href="Test.dc.html" style="flex: 2; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #0B7A5C; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Start testing</a>
+</div>
+</div>
+<nav aria-label="Sections" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E2E2DB; font-size: 12px; text-align: center">
+<a href="Feed.dc.html" style="padding: 12px 0 18px; color: #0B7A5C; font-weight: 600; text-decoration: none">Discover</a>
+<a href="Test.dc.html" style="padding: 12px 0 18px; color: #3D4148; text-decoration: none">My tests</a>
+<a href="Wallet.dc.html" style="padding: 12px 0 18px; color: #3D4148; text-decoration: none">Credits</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0 };
+  }
+  renderVals() {
+    const list = [
+      { name: 'Noteflow', pitch: 'Lecture notes into flashcards', steps: 35, fb: 21, bonus: 8, time: '40 min · 2 days', paid: 'Cash or Pro', why: 'you study at TU Berlin and your bug reports score high.' },
+      { name: 'Pantry', pitch: 'Cheap weekly meal plans', steps: 25, fb: 18, bonus: 5, time: '25 min · 2 days', paid: 'Cash', why: 'you cook on a budget and have a design eye.' },
+      { name: 'Tiny Tactics', pitch: 'A 3-minute strategy game', steps: 30, fb: 24, bonus: 10, time: '35 min · 2 days', paid: 'Steam key + cash', why: 'you finished 2 game tests with top scores.' }
+    ];
+    const i = this.state.i;
+    const p = list[i];
+    const tot = p.steps + p.fb + p.bonus;
+    return {
+      p: { ...p, eur: '€' + (tot / 10).toFixed(2), stepPct: Math.round(p.steps / tot * 100), fbPct: Math.round(p.fb / tot * 100), bonusPct: Math.round(p.bonus / tot * 100) },
+      pos: String(i + 1),
+      skip: () => this.setState({ i: (i + 1) % list.length })
+    };
+  }
+}
+</script>
+</body>
+</html>

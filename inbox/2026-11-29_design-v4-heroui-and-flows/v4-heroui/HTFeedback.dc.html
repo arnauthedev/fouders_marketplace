@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha (HeroUI) tester — voice feedback with live score</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 12px; background: #F4F4F5; color: #18181B; font-family: Inter, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center"><a href="HTSession.dc.html" style="font-size: 14px; font-weight: 600; color: #3F3F46; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center">← Noteflow</a>
+<div role="group" aria-label="Mode" style="display: flex; padding: 3px; border-radius: 11px; background: #F4F4F5; font-size: 12.5px; font-weight: 700"><span style="padding: 7px 12px; border-radius: 9px; background: #FFFFFF">Voice</span><span style="padding: 7px 12px; color: #71717A">Type</span></div></div>
+<section aria-label="Insight score" style="border-radius: 16px; background: #18181B; color: #FFFFFF; padding: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div><div style="font-size: 12.5px; color: #A1A1AA">Insight score</div><div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">{{ score }}<span style="font-size: 16px; color: #A1A1AA"> / 10</span></div></div>
+<div style="text-align: right"><div style="font-size: 12.5px; color: #A1A1AA">You'd earn</div><div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 24px; font-weight: 600; color: #F5A524">+{{ credits }} cr</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px">
+<sc-for list="{{ rubric }}" as="r" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 5px"><span style="height: 5px; border-radius: 3px; background: {{ r.bar }}"></span><span style="font-size: 11px; font-weight: 700; color: {{ r.fg }}">{{ r.label }}</span></div></sc-for>
+</div>
+</section>
+<section aria-label="Conversation" style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
+<div style="display: flex; justify-content: {{ m.align }}"><div style="max-width: 84%; padding: 10px 13px; border-radius: 16px; font-size: 14px; line-height: 1.45; background: {{ m.bg }}; color: {{ m.fg }}; border: {{ m.border }}">{{ m.text }}</div></div>
+</sc-for>
+<sc-if value="{{ first }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px 13px; border-radius: 14px; background: #FFF4DC; color: #5A3C00; font-size: 13px; line-height: 1.45"><strong style="font-weight: 800">You're the first to report this.</strong> Nobody else mentioned scanned PDFs: +8 bonus.</div>
+</sc-if>
+</section>
+<section aria-label="Answer" style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<sc-if value="{{ more }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ answer }}" aria-label="Hold to answer" style="width: 76px; height: 76px; border-radius: 38px; border: 8px solid #E8EDFF; background: #2D5BFF; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-sizing: content-box"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+<div style="font-size: 12.5px; color: #71717A">Tap to answer · voice by Gradium</div>
+</sc-if>
+<sc-if value="{{ finished }}" hint-placeholder-val="{{ false }}">
+<a href="HTRewards.dc.html" style="width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #F5A524; color: #1A1206; text-decoration: none; font-size: 16px; font-weight: 800">Send feedback · +{{ credits }} cr</a>
+<div style="font-size: 12px; color: #71717A; text-align: center">Scored on usefulness, never on whether you liked the app.</div>
+</sc-if>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 2 };
+  }
+  renderVals() {
+    const turns = [
+      ['What got in your way today?', 'The import didn’t work.'],
+      ['Which screen, and what did you see?', 'On Import, my PDF just kept spinning. No error at all.'],
+      ['Can you make it happen again?', 'Yes, with scanned PDFs over about ten pages. Text PDFs work.'],
+      ['What would have helped?', 'An error after a few seconds and a “paste text instead” button.']
+    ];
+    const scores = [0, 2.0, 4.5, 7.0, 8.5];
+    const st = this.state.step;
+    const msgs = [];
+    for (let i = 0; i <= Math.min(st, 3); i++) {
+      msgs.push({ text: turns[i][0], align: 'flex-start', bg: '#FFFFFF', fg: '#18181B', border: '1px solid #E4E4E7' });
+      if (i < st) msgs.push({ text: turns[i][1], align: 'flex-end', bg: '#2D5BFF', fg: '#FFFFFF', border: '1px solid #2D5BFF' });
+    }
+    if (st >= 4) msgs.push({ text: 'That’s specific, repeatable and actionable. Thank you!', align: 'flex-start', bg: '#FFFFFF', fg: '#18181B', border: '1px solid #E4E4E7' });
+    const score = scores[st];
+    const has = [st >= 2, st >= 3, st >= 3, st >= 4];
+    const bonus = st >= 3 ? 8 : 0;
+    return {
+      msgs: msgs.slice(-6),
+      score: score.toFixed(1),
+      credits: String(Math.round(score / 10 * 21) + bonus),
+      rubric: ['Specific', 'Repeatable', 'New', 'Actionable'].map((l, i) => ({ label: l, bar: has[i] ? '#F5A524' : 'rgba(255,255,255,0.18)', fg: has[i] ? '#FFFFFF' : '#A1A1AA' })),
+      first: st >= 3,
+      more: st < 4,
+      finished: st >= 4,
+      answer: () => this.setState({ step: Math.min(st + 1, 4) })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha — tester credits</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A5C}a:hover{color:#085C45}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #111111; background: #F7F7F4; overflow: hidden">
+<div style="padding: 18px 20px 10px; display: flex; justify-content: space-between; align-items: center">
+<a href="Feed.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #111111; text-decoration: none">alpha</a>
+<span style="font-size: 13px; color: #3D4148">Aylin S.</span>
+</div>
+<div style="margin: 0 16px; padding: 18px; border-radius: 16px; background: #0B7A5C; color: #FFFFFF">
+<div style="font-size: 13px; color: #CDEEE3">All credits earned</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700">142 cr · €14.20</div>
+<div style="font-size: 13px; color: #CDEEE3; margin-top: 4px">€8.10 received · €6.10 waiting</div>
+</div>
+<div style="flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FFFFFF; border: 2px solid #0B7A5C; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; font-size: 16px">Noteflow</span><span style="font-weight: 700">61 cr · €6.10</span></div>
+<div style="font-size: 13px; color: #3D4148">Steps 35 · insight 8.5/10 → 18 · first finder +8</div>
+<div role="group" aria-label="Redeem as" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="2">
+<button onClick="{{ o.pick }}" style="min-height: 56px; border-radius: 12px; border: {{ o.border }}; background: {{ o.bg }}; color: #111111; font: 400 13px Inter, sans-serif; cursor: pointer"><span style="display: block; font-weight: 600; font-size: 14px">{{ o.label }}</span><span style="display: block; color: #3D4148; margin-top: 2px">{{ o.note }}</span></button>
+</sc-for>
+</div>
+<div style="padding: 10px 12px; border-radius: 10px; background: #FFF4E5; color: #6B3D05; font-size: 13px; line-height: 1.45">{{ status }}</div>
+<button style="min-height: 44px; border: 1px solid #CACAC2; border-radius: 12px; background: #FFFFFF; color: #111111; font: 600 14px Inter, sans-serif; cursor: pointer">Remind Maya</button>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div><div style="font-weight: 600">Pantry</div><div style="font-size: 13px; color: #3D4148">44 cr · cash via PayPal</div></div>
+<span style="padding: 5px 10px; border-radius: 999px; background: #E4F3EE; color: #064B38; font-size: 12px; font-weight: 600">Paid €4.40</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div><div style="font-weight: 600">Tiny Tactics</div><div style="font-size: 13px; color: #3D4148">37 cr · Steam key + cash</div></div>
+<span style="padding: 5px 10px; border-radius: 999px; background: #E4F3EE; color: #064B38; font-size: 12px; font-weight: 600">Paid €3.70</span>
+</div>
+<div style="font-size: 12px; color: #3D4148; line-height: 1.45; padding: 0 4px">Founders pay you directly. Alpha only keeps the score, so your money never sits with us.</div>
+</div>
+<nav aria-label="Sections" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E2E2DB; font-size: 12px; text-align: center">
+<a href="Feed.dc.html" style="padding: 12px 0 18px; color: #3D4148; text-decoration: none">Discover</a>
+<a href="Test.dc.html" style="padding: 12px 0 18px; color: #3D4148; text-decoration: none">My tests</a>
+<a href="Wallet.dc.html" style="padding: 12px 0 18px; color: #0B7A5C; font-weight: 600; text-decoration: none">Credits</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { o: 0 };
+  }
+  renderVals() {
+    const list = [
+      { label: 'Cash €6.10', note: 'PayPal from Maya', status: 'Waiting for Maya to send €6.10 by PayPal. Founders usually pay within 24 h.' },
+      { label: '6 weeks of Pro', note: '10 cr = 1 week', status: 'Maya will send your Noteflow Pro code. Usually within 24 h.' }
+    ];
+    const o = this.state.o;
+    return {
+      opts: list.map((x, i) => ({ ...x, border: i === o ? '2px solid #0B7A5C' : '1px solid #CACAC2', bg: i === o ? '#F1F9F6' : '#FFFFFF', pick: () => this.setState({ o: i }) })),
+      status: list[o].status
+    };
+  }
+}
+</script>
+</body>
+</html>

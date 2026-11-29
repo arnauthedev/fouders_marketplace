@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha (HeroUI) — session replay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F5}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="min-height: 1300px; box-sizing: border-box; padding: 12px; background: #F4F4F5; font-family: Inter, sans-serif; color: #18181B; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<nav aria-label="Main" style="flex: 1 1 220px; max-width: 250px; box-sizing: border-box; background: #FAFAFA; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 18px 14px; display: flex; flex-direction: column; gap: 3px"><a href="HLanding.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 0 6px 16px; text-decoration: none; color: #18181B"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: #18181B; display: inline-flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; border-radius: 6px; background: #F5A524"></span></span><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.02em">alpha</span></a><label style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 11px; background: #F4F4F5; color: #71717A; margin-bottom: 12px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="flex: 1; font-size: 13px">Ask or search</span><kbd style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 2px 6px; background: #FFFFFF; border-radius: 6px">⌘K</kbd></label><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #71717A; padding: 4px 10px">NOTEFLOW</div><a href="HOverview.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Overview</a><a href="HCreate.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">New test</a><a href="HSession.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; background: #EBEBEC; color: #18181B; font-weight: 700">Sessions<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">10</span></a><a href="HImprove.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Improve<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">14</span></a><a href="HPayouts.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Testers &amp; payouts<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">3</span></a><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #71717A; padding: 14px 10px 4px">WORKSPACE</div><a href="HDocs.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">SDK &amp; events</a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">GitHub</a><a href="HStats.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Public stats</a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Billing</a><div style="margin-top: auto; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 14px; display: flex; flex-direction: column; gap: 8px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: #FFF4DC; display: inline-flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg></span><div style="font-weight: 700">Re-test your fix</div><div style="font-size: 12.5px; color: #71717A; line-height: 1.45">10 fresh testers check if PDF import works now.</div><a href="HCreate.dc.html" style="height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #18181B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 700">Start re-test</a></div></nav>
+<div style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; overflow: hidden">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 22px; border-bottom: 1px solid #F4F4F5">
+<a href="HOverview.dc.html" style="font-size: 13px; color: #71717A; text-decoration: none; font-weight: 600">Sessions</a><span style="color: #D4D4D8">/</span>
+<h1 style="margin: 0; font-size: 20px; font-weight: 800">Aylin S.</h1>
+<span style="padding: 4px 9px; border-radius: 8px; background: #EAF0FF; color: #2D5BFF; font-size: 12px; font-weight: 700">Insight 8.5</span>
+<span style="padding: 4px 9px; border-radius: 8px; background: #FDECEC; color: #B4232B; font-size: 12px; font-weight: 700">First finder</span>
+<span style="padding: 4px 9px; border-radius: 8px; background: #F4F4F5; color: #3F3F46; font-size: 12px; font-weight: 700">5/5 steps · 38 min · Web, Berlin</span>
+<div style="flex: 1"></div>
+<span style="padding: 8px 12px; border-radius: 11px; background: #FFF4DC; color: #9A5B00; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600">61 cr · €6.10</span>
+<a href="HPayouts.dc.html" style="height: 38px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 11px; background: #18181B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 700">Mark as paid</a>
+</header>
+<div style="padding: 18px 22px 26px; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 3 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Replay" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 14px">
+<div style="position: relative; height: 330px; border-radius: 14px; background: #18181B; overflow: hidden">
+<div style="position: absolute; inset: 22px 30px 54px; border-radius: 10px; background: #FAFAFA; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 8px; align-items: center"><span style="width: 90px; height: 10px; border-radius: 4px; background: #E4E4E7"></span><span style="flex: 1"></span><span style="width: 26px; height: 10px; border-radius: 4px; background: #E4E4E7"></span></div>
+<div style="height: 96px; border-radius: 10px; border: 2px dashed {{ frameBorder }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: {{ frameText }}">{{ frameLabel }}</div>
+<div style="height: 10px; width: 72%; border-radius: 4px; background: #E4E4E7"></div>
+<div style="height: 10px; width: 48%; border-radius: 4px; background: #E4E4E7"></div>
+</div>
+<span style="position: absolute; left: {{ cursorX }}%; top: 44%; width: 20px; height: 20px; border-radius: 10px; border: 2px solid #F5A524; background: rgba(245,165,36,0.25)"></span>
+<div style="position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: 12.5px">
+<button aria-label="Play" style="width: 32px; height: 32px; border-radius: 16px; border: 0; background: #FFFFFF; color: #18181B; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"></path></svg></button>
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums">{{ now }} / 38:12</span>
+<span style="flex: 1"></span>
+<span style="padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.12)">1.5×</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,0.12)">Skip idle</span>
+</div>
+</div>
+<div aria-label="Timeline" style="margin-top: 14px; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px 12px; align-items: center; font-size: 12px; color: #71717A">
+<span>Steps</span><div style="position: relative; height: 16px"><div style="position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: #F4F4F5"></div>
+<sc-for list="{{ stepMarks }}" as="m" hint-placeholder-count="5"><span style="position: absolute; left: {{ m.x }}%; top: 1px; width: 14px; height: 14px; border-radius: 7px; background: #2D5BFF; color: #FFFFFF; font-size: 9px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{ m.n }}</span></sc-for></div>
+<span>Struggle</span><div style="position: relative; height: 10px; border-radius: 3px; background: #F4F4F5"><span style="position: absolute; left: 31%; width: 4%; height: 10px; border-radius: 3px; background: #E5484D"></span><span style="position: absolute; left: 63%; width: 3%; height: 10px; border-radius: 3px; background: #E5484D"></span></div>
+<span>Voice</span><div aria-hidden="true" style="display: flex; gap: 2px; align-items: center; height: 22px">
+<sc-for list="{{ wave }}" as="w" hint-placeholder-count="60"><span style="flex: 1; height: {{ w }}%; border-radius: 1px; background: #D4DCFF"></span></sc-for>
+</div>
+<span>Moments</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ moments }}" as="m" hint-placeholder-count="4"><button onClick="{{ m.pick }}" style="height: 30px; padding: 0 10px; border-radius: 9px; border: {{ m.border }}; background: {{ m.bg }}; color: {{ m.fg }}; font: 700 12px Inter, sans-serif; cursor: pointer">{{ m.label }}</button></sc-for>
+</div>
+</div>
+</section>
+<section aria-label="Step verification" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; overflow: hidden">
+<div style="padding: 14px 18px; border-bottom: 1px solid #F4F4F5; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Step verification</h2><span style="font-size: 12.5px; color: #71717A">Recording checked by Gemini · events from your SDK</span></div>
+<div style="overflow-x: auto"><table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px">
+<thead><tr style="text-align: left; color: #71717A; font-size: 11.5px; letter-spacing: 0.05em; background: #FAFAFA"><th style="padding: 9px 18px; font-weight: 600">STEP</th><th style="padding: 9px 8px; font-weight: 600">AT</th><th style="padding: 9px 8px; font-weight: 600">VERIFIED BY</th><th style="padding: 9px 8px; font-weight: 600">EVIDENCE</th><th style="padding: 9px 18px 9px 8px; font-weight: 600; text-align: right">CREDITS</th></tr></thead>
+<tbody>
+<sc-for list="{{ checks }}" as="c" hint-placeholder-count="4"><tr style="border-top: 1px solid #F4F4F5"><td style="padding: 11px 18px; font-weight: 600">{{ c.step }}</td><td style="padding: 11px 8px; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums">{{ c.at }}</td><td style="padding: 11px 8px">{{ c.by }}</td><td style="padding: 11px 8px; color: #71717A">{{ c.ev }}</td><td style="padding: 11px 18px 11px 8px; text-align: right; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; color: #9A5B00">{{ c.cr }}</td></tr></sc-for>
+</tbody></table></div>
+</section>
+</div>
+<aside style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Transcript" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 14px 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Think-aloud</h2><span style="font-size: 12px; color: #71717A">German → English</span></div>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; background: {{ l.bg }}"><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; color: {{ l.tc }}">{{ l.t }}</span><span style="font-size: 13.5px; line-height: 1.45">{{ l.text }}<span style="display: block; font-size: 11.5px; font-weight: 700; color: {{ l.tagC }}; margin-top: 3px">{{ l.tag }}</span></span></div>
+</sc-for>
+</section>
+<section aria-label="Insight score" style="box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Feedback score</h2><div style="display: flex; align-items: center; gap: 6px"><button aria-label="Lower score" onClick="{{ down }}" style="width: 30px; height: 30px; border-radius: 9px; border: 1px solid #E4E4E7; background: #FFFFFF; cursor: pointer; font-weight: 800">−</button><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 600; min-width: 40px; text-align: center; color: #2D5BFF">{{ score }}</span><button aria-label="Raise score" onClick="{{ up }}" style="width: 30px; height: 30px; border-radius: 9px; border: 1px solid #E4E4E7; background: #FFFFFF; cursor: pointer; font-weight: 800">+</button></div></div>
+<sc-for list="{{ rubric }}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 34px; gap: 10px; align-items: center; font-size: 12.5px"><span style="color: #3F3F46">{{ r.label }}</span><div style="height: 6px; border-radius: 3px; background: #F4F4F5"><div style="height: 6px; border-radius: 3px; background: #2D5BFF; width: {{ r.pct }}%"></div></div><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; text-align: right">{{ r.v }}</span></div>
+</sc-for>
+<div style="font-size: 12px; color: #71717A; line-height: 1.5">{{ adjustNote }}</div>
+</section>
+</aside>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { m: 1, adj: 0 };
+  }
+  renderVals() {
+    const ms = [
+      { label: '04:10 · onboarding done', now: '04:10', frame: 'Welcome · account created', fb: '#2D5BFF', ft: '#2D5BFF', x: 30, line: 0 },
+      { label: '12:31 · import stuck', now: '12:31', frame: 'Import PDF · spinning 41 s', fb: '#E5484D', ft: '#B4232B', x: 50, line: 2 },
+      { label: '18:40 · cards made', now: '18:40', frame: '12 flashcards created', fb: '#2D5BFF', ft: '#2D5BFF', x: 62, line: 3 },
+      { label: '24:15 · share hunt', now: '24:15', frame: 'Menu open · no share option', fb: '#E5484D', ft: '#B4232B', x: 82, line: 4 }
+    ];
+    const m = this.state.m;
+    const cur = ms[m];
+    const raw = [
+      ['04:02', 'Okay, account done. That was quick.', ''],
+      ['12:02', 'Uploading my thermodynamics lecture, the PDF…', ''],
+      ['12:31', 'Still spinning. No error. I’ll paste the text instead.', 'Struggle · 41 s idle · 3 rage clicks'],
+      ['18:40', 'Oh nice, the cards are actually good.', 'Step 3 verified'],
+      ['24:15', 'I want to send these to my study group. Where’s share? Menu… no.', 'Struggle · searched 3 menus'],
+      ['31:02', 'I’d pay for this if I could share decks.', 'Willingness to pay']
+    ];
+    const tagColor = (t) => t.startsWith('Struggle') ? '#B4232B' : t.startsWith('Step') ? '#2D5BFF' : '#9A5B00';
+    const base = 8.5, score = Math.max(0, Math.min(10, base + this.state.adj));
+    const wave = [];
+    for (let i = 0; i < 60; i++) wave.push(String(20 + Math.round(Math.abs(Math.sin(i * 1.7) * 60 + Math.sin(i * 0.4) * 20))));
+    return {
+      now: cur.now, frameLabel: cur.frame, frameBorder: cur.fb, frameText: cur.ft, cursorX: String(cur.x),
+      moments: ms.map((x, i) => ({ label: x.label, border: i === m ? '1px solid #18181B' : '1px solid #E4E4E7', bg: i === m ? '#18181B' : '#FFFFFF', fg: i === m ? '#FFFFFF' : (x.fb === '#E5484D' ? '#B4232B' : '#18181B'), pick: () => this.setState({ m: i }) })),
+      stepMarks: [{ n: '1', x: 10 }, { n: '2', x: 36 }, { n: '3', x: 48 }, { n: '4', x: 70 }, { n: '5', x: 94 }],
+      wave,
+      lines: raw.map((r, i) => ({ t: r[0], text: r[1], tag: r[2], tagC: tagColor(r[2]), bg: i === cur.line ? '#F4F6FF' : 'transparent', tc: i === cur.line ? '#2D5BFF' : '#71717A' })),
+      checks: [
+        { step: 'Sign up and onboarding', at: '04:10', by: 'SDK event', ev: 'signup_completed', cr: '+5' },
+        { step: 'Import a lecture note', at: '12:58', by: 'Recording · Gemini', ev: 'Pasted text, 1,240 words', cr: '+5' },
+        { step: 'Make 10 flashcards', at: '18:40', by: 'SDK event', ev: 'cards_created = 12', cr: '+10' },
+        { step: 'Come back on day 2', at: 'Day 2', by: 'SDK event', ev: 'review_session · 9 min', cr: '+15' }
+      ],
+      score: score.toFixed(1),
+      up: () => this.setState({ adj: this.state.adj + 0.5 }),
+      down: () => this.setState({ adj: this.state.adj - 0.5 }),
+      rubric: [{ label: 'Specific', v: '2.5', pct: 100 }, { label: 'Reproducible', v: '2.5', pct: 100 }, { label: 'New', v: '2.0', pct: 80 }, { label: 'Actionable', v: '1.5', pct: 60 }],
+      adjustNote: this.state.adj === 0 ? 'AI score from four public rules. Adjust if it got something wrong; Aylin sees your reason.' : 'Adjusted by you. Aylin will see the change and your reason before payout.'
+    };
+  }
+}
+</script>
+</body>
+</html>

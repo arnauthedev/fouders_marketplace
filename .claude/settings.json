@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(brew:*)",
+      "Bash(sudo:*)",
+      "Bash(npm install -g:*)",
+      "Bash(npm i -g:*)",
+      "Bash(pnpm add -g:*)",
+      "Bash(yarn global:*)",
+      "Bash(corepack:*)",
+      "Bash(pipx:*)",
+      "Bash(curl:* | sh)",
+      "Bash(curl:* | bash)",
+      "Bash(wget:* | sh)",
+      "Bash(cloudflared:*)",
+      "Bash(ngrok:*)",
+      "Bash(tailscale funnel:*)",
+      "Bash(tailscale serve:*)",
+      "Bash(git push:*)",
+      "Bash(vercel:*)",
+      "Bash(gcloud:*)"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in inbox/*/; do [ -f \"$d/note.md\" ] || continue; grep -q 'intent: *build-later' \"$d/note.md\" && continue; echo \"Inbox item waiting: $d\"; done 2>/dev/null; true"
+          }
+        ]
+      }
+    ]
+  }
+}

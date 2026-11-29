@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha (HeroUI) tester — rewards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F4F5; color: #18181B; font-family: Inter, sans-serif; overflow: hidden">
+<div style="flex: 1; padding: 18px 18px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.03em">Rewards</h1><span style="font-size: 13px; color: #71717A; font-weight: 600">Aylin S.</span></div>
+<section aria-label="Balance" style="border-radius: 16px; background: #18181B; color: #FFFFFF; padding: 16px">
+<div style="font-size: 12.5px; color: #A1A1AA">All credits earned</div>
+<div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 600; letter-spacing: -0.03em">142 cr <span style="font-size: 17px; color: #F5A524">€14.20</span></div>
+<div style="display: flex; gap: 6px; margin-top: 10px; height: 8px"><span style="flex: 81; border-radius: 4px; background: #F5A524"></span><span style="flex: 61; border-radius: 4px; background: rgba(245,165,36,0.35)"></span></div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #A1A1AA; margin-top: 6px"><span>€8.10 received</span><span>€6.10 on its way</span></div>
+</section>
+<section aria-label="Level" style="border-radius: 18px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 14px; display: flex; gap: 14px; align-items: center">
+<svg role="img" aria-label="Level 3, 68% to level 4" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="23" fill="none" stroke="#F4F4F5" stroke-width="6"></circle><circle cx="28" cy="28" r="23" fill="none" stroke="#2D5BFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="68 100" pathLength="100" transform="rotate(-90 28 28)"></circle><text x="28" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#18181B">3</text></svg>
+<div style="flex: 1"><div style="font-weight: 800">Scout · 340 / 500 XP</div><div style="font-size: 12.5px; color: #71717A; margin-top: 2px">Level 4: +10% on every test and early access to new drops</div></div>
+</section>
+<section aria-label="Streak" style="border-radius: 18px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 12px 14px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 800">4-day streak</span><span style="color: #71717A">this week</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; text-align: center; font-size: 11px; color: #71717A; font-weight: 600">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><div style="display: flex; flex-direction: column; gap: 4px; align-items: center"><span style="width: 30px; height: 30px; border-radius: 10px; background: {{ d.bg }}; border: {{ d.border }}"></span>{{ d.l }}</div></sc-for>
+</div>
+</section>
+<section aria-label="By test" style="display: flex; flex-direction: column; gap: 8px">
+<div style="background: #FFFFFF; border: 2px solid #F5A524; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 800">Noteflow</span><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-weight: 600">61 cr · €6.10</span></div>
+<div role="group" aria-label="Redeem as" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ opts }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" style="height: 40px; border-radius: 11px; border: {{ o.border }}; background: {{ o.bg }}; color: {{ o.fg }}; font: 700 13px Inter, sans-serif; cursor: pointer">{{ o.label }}</button></sc-for>
+</div>
+<div style="font-size: 12.5px; color: #71717A">{{ status }}</div>
+</div>
+<div style="background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center"><div><div style="font-weight: 700">Pantry · Tiny Tactics</div><div style="font-size: 12px; color: #71717A">44 + 37 cr · PayPal, Steam key</div></div><span style="padding: 4px 9px; border-radius: 8px; background: #ECFDF3; color: #067647; font-size: 12px; font-weight: 700">Paid €8.10</span></div>
+</section>
+</div>
+<nav aria-label="Sections" style="margin: 10px 14px 14px; padding: 5px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E4E7; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; font-size: 12.5px; font-weight: 700">
+<a href="HTHome.dc.html" style="padding: 11px 0; border-radius: 12px; color: #71717A; text-decoration: none">Discover</a>
+<a href="HTSession.dc.html" style="padding: 11px 0; border-radius: 12px; color: #71717A; text-decoration: none">My tests</a>
+<a href="HTRewards.dc.html" style="padding: 11px 0; border-radius: 12px; background: #18181B; color: #FFFFFF; text-decoration: none">Rewards</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { o: 0 };
+  }
+  renderVals() {
+    const days = [['M', 1], ['T', 1], ['W', 1], ['T', 1], ['F', 0], ['S', 0], ['S', 0]];
+    const list = [['Cash · €6.10', 'Waiting for Maya to send €6.10 by PayPal. Founders usually pay within 24 h.'], ['6 weeks of Pro', 'Maya will send your Noteflow Pro code within 24 h.']];
+    const o = this.state.o;
+    return {
+      days: days.map((d, i) => ({ l: d[0], bg: d[1] ? '#F5A524' : (i === 4 ? '#FFFFFF' : '#F4F4F5'), border: i === 4 ? '2px dashed #F5A524' : '1px solid transparent' })),
+      opts: list.map((x, i) => ({ label: x[0], border: i === o ? '1px solid #18181B' : '1px solid #E4E4E7', bg: i === o ? '#18181B' : '#FFFFFF', fg: i === o ? '#FFFFFF' : '#18181B', pick: () => this.setState({ o: i }) })),
+      status: list[o][1]
+    };
+  }
+}
+</script>
+</body>
+</html>

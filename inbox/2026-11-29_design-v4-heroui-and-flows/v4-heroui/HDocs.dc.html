@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha (HeroUI) docs — quickstart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="min-height: 1200px; background: #FFFFFF; color: #18181B; font-family: Inter, sans-serif; font-size: 14.5px">
+<header style="height: 60px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 18px; border-bottom: 1px solid #E4E4E7">
+<a href="HLanding.dc.html" style="display: flex; align-items: center; gap: 9px; color: #18181B; text-decoration: none"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 8px; background: #18181B; display: inline-flex; align-items: center; justify-content: center"><span style="width: 9px; height: 9px; border-radius: 5px; background: #F5A524"></span></span><span style="font-size: 18px; font-weight: 800">alpha</span><span style="font-size: 14px; color: #71717A; font-weight: 600">docs</span></a>
+<label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 10px; background: #F4F4F5; color: #71717A; font-size: 13px; flex: 0 1 320px"><span style="flex: 1">Search docs</span><kbd style="font-family: 'Geist Mono', monospace; font-size: 11px; padding: 2px 6px; background: #FFFFFF; border-radius: 6px">⌘K</kbd></label>
+<div style="flex: 1"></div>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; padding: 4px 8px; border-radius: 7px; border: 1px solid #E4E4E7; color: #3F3F46">v1 · 2026-11</span>
+<a href="HOverview.dc.html" style="height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 10px; background: #18181B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 700">Dashboard</a>
+</header>
+<div style="display: flex; flex-wrap: wrap">
+<nav aria-label="Docs" style="flex: 1 1 220px; max-width: 250px; box-sizing: border-box; padding: 22px 16px; border-right: 1px solid #F4F4F5; display: flex; flex-direction: column; gap: 2px; font-size: 13.5px">
+<sc-for list="{{ nav }}" as="g" hint-placeholder-count="3">
+<div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: #71717A; padding: 12px 10px 6px">{{ g.title }}</div>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4"><a href="#" style="padding: 7px 10px; border-radius: 8px; text-decoration: none; background: {{ it.bg }}; color: {{ it.fg }}; font-weight: {{ it.w }}">{{ it.label }}</a></sc-for>
+</sc-for>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap">
+<article style="flex: 1 1 460px; min-width: 0; box-sizing: border-box; padding: 34px 36px 48px; max-width: 700px">
+<div style="font-size: 13px; color: #2D5BFF; font-weight: 700">Getting started</div>
+<h1 style="margin: 8px 0 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em">Verify every step in three lines</h1>
+<p style="margin: 14px 0 0; line-height: 1.7; color: #3F3F46">Without the SDK, Alpha verifies steps from each tester's recording. Add the SDK and steps are confirmed the moment they happen, you get funnels and bot filtering, and testers get their credits instantly.</p>
+<sc-for list="{{ sections }}" as="s" hint-placeholder-count="3">
+<section style="margin-top: 30px; padding-top: 24px; border-top: 1px solid #F4F4F5">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EAF0FF; color: #2D5BFF; font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">{{ s.n }}</span><h2 style="margin: 0; font-size: 19px; font-weight: 800">{{ s.title }}</h2></div>
+<p style="margin: 10px 0 0; line-height: 1.7; color: #3F3F46">{{ s.body }}</p>
+<pre style="margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #FAFAFA; border: 1px solid #F4F4F5; font-family: 'Geist Mono', monospace; font-size: 13px; color: #18181B; white-space: pre-wrap">{{ s.code }}</pre>
+</section>
+</sc-for>
+<section style="margin-top: 30px; padding-top: 24px; border-top: 1px solid #F4F4F5">
+<h2 style="margin: 0; font-size: 19px; font-weight: 800">alpha.step(name, props?)</h2>
+<div style="margin-top: 12px; border: 1px solid #E4E4E7; border-radius: 12px; overflow: hidden">
+<sc-for list="{{ params }}" as="p" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; padding: 12px 14px; border-top: 1px solid #F4F4F5">
+<div><code style="font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 600">{{ p.name }}</code><div style="font-size: 12px; color: #71717A; margin-top: 2px">{{ p.type }}</div></div>
+<div style="font-size: 13.5px; line-height: 1.55; color: #3F3F46">{{ p.desc }}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px; margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: #FFF4DC; color: #5A3C00; font-size: 13.5px; line-height: 1.55"><strong style="font-weight: 800; flex: none">Privacy</strong><span>The SDK never sends keystrokes, form values or screen content. Only step names, page views, errors and the props you pass.</span></div>
+</section>
+</article>
+<aside aria-label="Code" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: 34px 28px 48px 8px">
+<div style="border-radius: 16px; background: #18181B; overflow: hidden">
+<div role="tablist" aria-label="Language" style="display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid #27272A">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><button role="tab" onClick="{{ l.pick }}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: {{ l.bg }}; color: {{ l.fg }}; font: 600 12.5px Inter, sans-serif; cursor: pointer">{{ l.label }}</button></sc-for>
+<div style="flex: 1"></div><button style="height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #3F3F46; background: transparent; color: #A1A1AA; font: 600 12px Inter, sans-serif; cursor: pointer">Copy</button>
+</div>
+<pre style="margin: 0; padding: 18px; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.75; color: #E7EAF6; white-space: pre-wrap">{{ code }}</pre>
+</div>
+<div style="margin-top: 14px; border-radius: 16px; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); overflow: hidden">
+<div style="padding: 10px 14px; background: #FAFAFA; border-bottom: 1px solid #F4F4F5; font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between"><span>Webhook · step.verified</span><span style="font-family: 'Geist Mono', monospace; color: #067647">200</span></div>
+<pre style="margin: 0; padding: 14px; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #18181B; white-space: pre-wrap">{
+  "type": "step.verified",
+  "test_id": "tst_noteflow_2",
+  "tester": "tsr_aylin",
+  "step": "made_flashcards",
+  "verified_by": "sdk",
+  "credits": 10,
+  "at": "2026-11-29T18:40:12Z"
+}</pre>
+</div>
+</aside>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { l: 0 };
+  }
+  renderVals() {
+    const item = (label, on) => ({ label, bg: on ? '#EAF0FF' : 'transparent', fg: on ? '#2D5BFF' : '#3F3F46', w: on ? '700' : '500' });
+    const codes = [
+      "import { alpha } from '@alpha/sdk'\n\nalpha.init({ key: 'pk_live_…' })\n\n// when a tester reaches a step\nalpha.step('imported_note', { words: 1240 })\nalpha.step('made_flashcards', { count: 12 })\n\n// optional: tag the A/B variant\nalpha.variant('share_button', 'B')",
+      "import { AlphaProvider, useAlpha } from '@alpha/react'\n\n<AlphaProvider apiKey=\"pk_live_…\">\n  <App />\n</AlphaProvider>\n\nconst { step } = useAlpha()\nstep('made_flashcards', { count: 12 })",
+      "curl https://api.alpha.dev/v1/steps \\\n  -H \"Authorization: Bearer sk_live_…\" \\\n  -d test=tst_noteflow_2 \\\n  -d tester=tsr_aylin \\\n  -d step=made_flashcards"
+    ];
+    const l = this.state.l;
+    return {
+      nav: [
+        { title: 'GETTING STARTED', items: [item('Quickstart', true), item('How verification works', false), item('Recording & privacy', false)] },
+        { title: 'API REFERENCE', items: [item('Tests', false), item('Steps', false), item('Events', false), item('Sessions', false), item('Issues', false), item('Webhooks', false)] },
+        { title: 'GUIDES', items: [item('A/B experiments', false), item('GitHub fix drafts', false), item('Paying testers', false)] }
+      ],
+      sections: [
+        { n: '1', title: 'Install', body: 'One small package, no dependencies. Works in any web app; mobile SDKs are next.', code: 'npm install @alpha/sdk' },
+        { n: '2', title: 'Initialise with your public key', body: 'Find it in Dashboard → SDK & events. Public keys can only send steps for your own tests.', code: "alpha.init({ key: 'pk_live_…' })" },
+        { n: '3', title: 'Mark the steps you defined', body: 'Use the same step names as in your test. Alpha links each event to the tester’s session and locks their credits.', code: "alpha.step('made_flashcards', { count: 12 })" }
+      ],
+      params: [
+        { name: 'name', type: 'string · required', desc: 'The step id from your test, e.g. made_flashcards.' },
+        { name: 'props', type: 'object · optional', desc: 'Numbers or short strings that help verify the step, like a count. Never personal data.' },
+        { name: 'returns', type: 'Promise<StepResult>', desc: 'verified, credits awarded, and whether this was the tester’s first time reaching the step.' }
+      ],
+      langs: ['JavaScript', 'React', 'cURL'].map((x, i) => ({ label: x, bg: i === l ? '#2D5BFF' : 'transparent', fg: i === l ? '#FFFFFF' : '#A1A1AA', pick: () => this.setState({ l: i }) })),
+      code: codes[l]
+    };
+  }
+}
+</script>
+</body>
+</html>

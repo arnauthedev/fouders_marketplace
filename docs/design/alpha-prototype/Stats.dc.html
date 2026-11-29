@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha — live stats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#0B7A5C}a:hover{color:#085C45}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F7F7F4; min-height: 1060px">
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #111111; text-decoration: none; flex: 1">alpha</a>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #3D4148"><span style="width: 8px; height: 8px; border-radius: 4px; background: #0B7A5C"></span>Updating live · example numbers</span>
+</header>
+<main style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">Built in public, since Saturday 16:00</h1>
+<section aria-label="Totals" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #0B7A5C; color: #FFFFFF; border-radius: 16px; padding: 18px"><div style="font-size: 14px; color: #CDEEE3">Tests completed</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; margin-top: 4px">23</div><div style="font-size: 13px; color: #CDEEE3">a tester reached every step and gave feedback</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 18px"><div style="font-size: 14px; color: #3D4148">Founders</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; margin-top: 4px">9</div><div style="font-size: 13px; color: #3D4148">6 came from other founders</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 18px"><div style="font-size: 14px; color: #3D4148">Testers</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; margin-top: 4px">41</div><div style="font-size: 13px; color: #3D4148">31 we had never met</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 18px"><div style="font-size: 14px; color: #3D4148">Paid to testers directly</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; margin-top: 4px">€118</div><div style="font-size: 13px; color: #3D4148">average insight score 7.6 / 10</div></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="People by channel" style="flex: 3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 16px; font-size: 18px; font-weight: 600">Where people came from</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px">
+<sc-for list="{{ channels }}" as="c" hint-placeholder-count="6">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 500">{{ c.name }}</span><span style="color: #3D4148">{{ c.founders }} founders · {{ c.testers }} testers</span></div>
+<div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #EEEEE8; margin-top: 6px"><div style="background: #111111; width: {{ c.fw }}%"></div><div style="background: #0B7A5C; width: {{ c.tw }}%"></div></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 18px; margin-top: 16px; font-size: 13px; color: #3D4148"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #111111"></span>Founders</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #0B7A5C"></span>Testers</span></div>
+</section>
+<section aria-label="What we changed" style="flex: 2 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 18px; font-weight: 600">What users told us, and what we changed</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.5">
+<div style="display: flex; gap: 12px"><span style="flex: none; font-size: 12px; color: #3D4148; width: 52px">Sat 22:10</span><span><strong style="font-weight: 600">Testers:</strong> “Why did I only get 9 credits for feedback?” → Showed the score breakdown and the AI coach tips before sending.</span></div>
+<div style="display: flex; gap: 12px"><span style="flex: none; font-size: 12px; color: #3D4148; width: 52px">Sun 01:30</span><span><strong style="font-weight: 600">Founders:</strong> “Paying €0.50 at a time is annoying.” → Credits now add up and are paid once per test. Average insight score went from 5.1 to 7.6.</span></div>
+<div style="display: flex; gap: 12px"><span style="flex: none; font-size: 12px; color: #3D4148; width: 52px">Sun 09:40</span><span><strong style="font-weight: 600">Founders:</strong> “The AI scored a rude but useful comment too low.” → Founders can now adjust scores, and testers see why.</span></div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const rows = [
+      ['Founder referrals', 6, 0],
+      ['r/SideProject + r/alphaandbetausers', 2, 9],
+      ['TU Berlin & HU student Discords', 0, 12],
+      ['Student job boards and uni Slack', 0, 14],
+      ['Berlin founder WhatsApp groups', 1, 3],
+      ['Friends', 0, 3]
+    ];
+    const max = 18;
+    return { channels: rows.map((r) => ({ name: r[0], founders: r[1], testers: r[2], fw: Math.round((r[1] / max) * 100), tw: Math.round((r[2] / max) * 100) })) };
+  }
+}
+</script>
+</body>
+</html>

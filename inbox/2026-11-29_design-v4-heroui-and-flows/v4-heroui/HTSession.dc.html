@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha (HeroUI) tester — live session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F5}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="min-height: 1060px; background: #F4F4F5; color: #18181B; font-family: Inter, sans-serif; font-size: 14px">
+<header style="position: relative; background: #18181B; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px">
+<a href="HTHome.dc.html" style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; text-decoration: none">alpha</a>
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.1); font-size: 13px; font-weight: 700"><span style="width: 9px; height: 9px; border-radius: 5px; background: {{ recDot }}"></span>{{ recLabel }}</span>
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; color: #A1A1AA">12:44</span>
+<span style="font-size: 13px; color: #A1A1AA">Testing Noteflow · tab + mic</span>
+<div style="flex: 1"></div>
+<span style="display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 14px; border-radius: 999px; background: #F5A524; color: #1A1206; font-weight: 800"><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 16px">{{ earned }} cr</span><span style="font-size: 12px">of 64</span></span>
+<button onClick="{{ toggleRec }}" style="height: 38px; padding: 0 14px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #FFFFFF; font: 700 13px Inter, sans-serif; cursor: pointer">{{ pauseLabel }}</button>
+</div>
+</header>
+<main style="max-width: 1240px; margin: 0 auto; padding: 22px 24px 40px; display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Current step" style="background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #2D5BFF">Step {{ stepNo }} of 5</span><span style="padding: 5px 10px; border-radius: 999px; background: #FFF4DC; color: #9A5B00; font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600">+{{ stepCr }} cr</span></div>
+<h1 style="margin: 10px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.025em">{{ stepTitle }}</h1>
+<p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3F3F46">{{ stepHelp }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px">
+<a href="https://noteflow.app" style="min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-radius: 14px; border: 1px solid #E4E4E7; color: #18181B; text-decoration: none; font-weight: 700">Open Noteflow ↗</a>
+<button onClick="{{ markDone }}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: {{ doneBg }}; color: {{ doneFg }}; font: 800 14px Inter, sans-serif; cursor: pointer">{{ doneLabel }}</button>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 14px; border-radius: 14px; background: {{ checkBg }}">
+<span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ checkIcon }}" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path></svg></span>
+<div style="font-size: 13.5px; line-height: 1.5; color: #3F3F46">{{ checkText }}</div>
+</div>
+</section>
+<section aria-label="Think aloud" style="background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 18px 20px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Think aloud</h2><span style="font-size: 12.5px; color: #71717A">Speak naturally. German is fine.</span></div>
+<div aria-hidden="true" style="display: flex; gap: 3px; align-items: center; height: 44px; margin-top: 12px">
+<sc-for list="{{ wave }}" as="w" hint-placeholder-count="64"><span style="flex: 1; height: {{ w.h }}%; border-radius: 2px; background: {{ w.c }}"></span></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+<div style="font-size: 14px; color: #71717A"><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; margin-right: 8px">12:02</span>Uploading my thermodynamics lecture, the PDF…</div>
+<div style="font-size: 14px"><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; color: #2D5BFF; margin-right: 8px">12:31</span>Still spinning. No error. I'll paste the text instead<span style="color: #71717A">…</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; font-size: 12.5px; font-weight: 600; color: #3F3F46"><span style="padding: 6px 10px; border-radius: 9px; background: #F4F4F5">Tip: say what you expected to happen</span><span style="padding: 6px 10px; border-radius: 9px; background: #F4F4F5">Stuck for 30 s? Say why</span></div>
+</section>
+</div>
+<aside style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Steps" style="background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Your steps</h2><span style="font-size: 12.5px; color: #71717A">credits lock in when verified</span></div>
+<div style="height: 8px; border-radius: 4px; background: #F4F4F5; margin-top: 12px"><div style="height: 8px; border-radius: 4px; background: #F5A524; width: {{ pct }}%"></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 13px; background: {{ s.bg }}; border: {{ s.border }}">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 12px; background: {{ s.dotBg }}; color: {{ s.dotFg }}; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">{{ s.mark }}</span>
+<span style="flex: 1; font-weight: 600; color: {{ s.fg }}">{{ s.label }}</span>
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 12.5px; color: {{ s.crFg }}">{{ s.cr }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+<section aria-label="Privacy" style="background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #3F3F46; line-height: 1.5">
+<h2 style="margin: 0; font-size: 15px; font-weight: 800; color: #18181B">What's being recorded</h2>
+<div>✓ Only the Noteflow tab you shared, and your mic</div>
+<div>✓ Pause anytime; paused time is never sent</div>
+<div>✓ Only Maya (the founder) sees it. Delete it whenever you want.</div>
+</section>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cur: 1, phase: 'doing', rec: true };
+  }
+  renderVals() {
+    const data = [
+      { label: 'Sign up and onboarding', cr: 5, help: '' },
+      { label: 'Import one lecture note', cr: 5, help: 'Upload or paste any note from this week. If something goes wrong, say what you see. That is exactly what Maya wants to learn.' },
+      { label: 'Make 10 flashcards', cr: 10, help: 'Turn your note into flashcards. Skim them and say out loud whether they make sense.' },
+      { label: 'Come back tomorrow', cr: 15, help: 'Review your cards tomorrow. We will remind you at 18:00, your usual study time.' },
+      { label: 'Feedback', cr: 29, help: 'Tell us what got in your way. Up to 21 credits by insight score, plus 8 if you are first to find something.' }
+    ];
+    const { cur, phase, rec } = this.state;
+    const i = Math.min(cur, 4);
+    let earned = 0;
+    data.forEach((d, k) => { if ((k < cur && k < 4) || (k === i && phase === 'done' && k < 4)) earned += d.cr; });
+    const checks = {
+      doing: ['#F4F6FF', '#2D5BFF', 'When you finish, press “I did it”. The AI checks your recording to confirm. No screenshots needed.'],
+      checking: ['#F4F6FF', '#2D5BFF', 'Checking the last 2 minutes of your recording…'],
+      done: ['#ECFDF3', '#067647', i === 1 ? 'Verified from your recording: note imported (1,240 words, pasted text). +5 credits locked in.' : 'Verified: ' + data[i].label.toLowerCase() + '. +' + data[i].cr + ' credits locked in.']
+    };
+    const ck = checks[phase];
+    const wave = [];
+    for (let k = 0; k < 64; k++) { const h = 15 + Math.round(Math.abs(Math.sin(k * 0.9) * 55 + Math.cos(k * 0.33) * 25)); wave.push({ h: String(rec ? Math.min(h, 100) : 8), c: k > 52 ? '#2D5BFF' : '#D4DCFF' }); }
+    return {
+      recDot: rec ? '#E5484D' : '#A1A1AA', recLabel: rec ? 'Recording' : 'Paused', pauseLabel: rec ? 'Pause' : 'Resume', toggleRec: () => this.setState({ rec: !rec }),
+      earned: String(earned), stepNo: String(i + 1), stepCr: String(data[i].cr), stepTitle: data[i].label, stepHelp: data[i].help,
+      doneLabel: phase === 'checking' ? 'Checking…' : phase === 'done' ? 'Next step →' : 'I did it',
+      doneBg: phase === 'done' ? '#18181B' : '#F5A524', doneFg: phase === 'done' ? '#FFFFFF' : '#1A1206',
+      markDone: () => {
+        if (phase === 'doing') { this.setState({ phase: 'checking' }); setTimeout(() => this.setState({ phase: 'done' }), 1200); }
+        else if (phase === 'done') this.setState({ cur: Math.min(cur + 1, 4), phase: 'doing' });
+      },
+      checkBg: ck[0], checkIcon: ck[1], checkText: ck[2],
+      pct: String(Math.round(earned / 64 * 100)),
+      wave,
+      steps: data.map((d, k) => {
+        const done = k < cur && k < 4, active = k === i;
+        return { label: d.label, cr: done ? '+' + d.cr + ' ✓' : (k === 4 ? 'up to 29' : d.cr + ' cr'), mark: done ? '✓' : String(k + 1), bg: active ? '#FFFFFF' : '#FAFAFA', border: active ? '2px solid #18181B' : '1px solid #F4F4F5', dotBg: done ? '#F5A524' : active ? '#18181B' : '#E4E4E7', dotFg: done ? '#1A1206' : active ? '#FFFFFF' : '#71717A', fg: done ? '#71717A' : '#18181B', crFg: done ? '#9A5B00' : '#71717A' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

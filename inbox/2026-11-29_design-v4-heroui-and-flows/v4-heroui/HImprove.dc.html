@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha — improve</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F5}
+a{color:#2D5BFF}a:hover{color:#18181B}
+</style>
+</helmet>
+<div style="min-height: 1500px; box-sizing: border-box; padding: 12px; background: #F4F4F5; font-family: Inter, sans-serif; color: #18181B; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<nav aria-label="Main" style="flex: 1 1 220px; max-width: 250px; box-sizing: border-box; background: #FAFAFA; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; padding: 18px 14px; display: flex; flex-direction: column; gap: 3px"><a href="HLanding.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 0 6px 16px; text-decoration: none; color: #18181B"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: #18181B; display: inline-flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; border-radius: 6px; background: #F5A524"></span></span><span style="font-size: 19px; font-weight: 800; letter-spacing: -0.02em">alpha</span></a><label style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 11px; background: #F4F4F5; color: #71717A; margin-bottom: 12px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="flex: 1; font-size: 13px">Ask or search</span><kbd style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 2px 6px; background: #FFFFFF; border-radius: 6px">⌘K</kbd></label><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #71717A; padding: 4px 10px">NOTEFLOW</div><a href="HOverview.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Overview</a><a href="HCreate.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">New test</a><a href="HSession.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Sessions<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">10</span></a><a href="HImprove.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; background: #EBEBEC; color: #18181B; font-weight: 700">Improve<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">14</span></a><a href="HPayouts.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Testers &amp; payouts<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #FFFFFF; border: 1px solid #E4E4E7; color: #71717A">3</span></a><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #71717A; padding: 14px 10px 4px">WORKSPACE</div><a href="HDocs.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">SDK &amp; events</a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">GitHub</a><a href="HStats.dc.html" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Public stats</a><a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; text-decoration: none; color: #3F3F46; font-weight: 500">Billing</a><div style="margin-top: auto; border-radius: 18px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 14px; display: flex; flex-direction: column; gap: 8px"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 10px; background: #FFF4DC; display: inline-flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg></span><div style="font-weight: 700">Re-test your fix</div><div style="font-size: 12.5px; color: #71717A; line-height: 1.45">10 fresh testers check if PDF import works now.</div><a href="HCreate.dc.html" style="height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #18181B; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 700">Start re-test</a></div></nav>
+<div style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); border-radius: 16px; overflow: hidden">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid #F4F4F5">
+<h1 style="margin: 0; font-size: 20px; font-weight: 800">Improve</h1>
+<span style="font-size: 12.5px; color: #71717A; flex: 1 1 240px">From problem to verified fix: SDK analytics, AI fix drafts, re-tests.</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid #E4E4E7; font-size: 12.5px; font-weight: 600"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"></path></svg>noteflow/app · read-only</span>
+</header>
+<main style="padding: 18px 22px 26px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<section aria-label="SDK" style="flex: 1 1 280px; min-width: 0; border-radius: 16px; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 800">SDK events</h2><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #067647"><span style="width: 7px; height: 7px; border-radius: 4px; background: #12B76A"></span>Connected</span></div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between"><div><div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 600">1,284</div><div style="font-size: 12px; color: #71717A">events in the last hour</div></div><svg aria-hidden="true" width="120" height="36" viewBox="0 0 120 36"><polyline points="0,30 15,26 30,28 45,20 60,22 75,14 90,16 105,8 120,10" fill="none" stroke="#2D5BFF" stroke-width="2" stroke-linejoin="round"></polyline></svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px">
+<div style="display: flex; justify-content: space-between"><code style="font-family: 'JetBrains Mono', monospace">made_flashcards</code><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; color: #71717A">412</span></div>
+<div style="display: flex; justify-content: space-between"><code style="font-family: 'JetBrains Mono', monospace">imported_note</code><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; color: #71717A">388</span></div>
+<div style="display: flex; justify-content: space-between"><code style="font-family: 'JetBrains Mono', monospace">import_error</code><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; color: #B4232B">97</span></div>
+</div>
+<div style="font-size: 12px; color: #71717A; padding-top: 8px; border-top: 1px solid #F4F4F5">9% of traffic filtered as bots and excluded from every chart.</div>
+</section>
+<section aria-label="Real users vs testers" style="flex: 2 1 420px; min-width: 0; border-radius: 16px; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); padding: 16px 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Your real users vs Alpha testers</h2><div style="display: flex; gap: 14px; font-size: 12px; color: #71717A"><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #A9B9F7"></span>Real users (SDK, 7 days)</span><span style="display: inline-flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 3px; background: #2D5BFF"></span>Alpha testers</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px">
+<sc-for list="{{ compare }}" as="c" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 90px; gap: 12px; align-items: center; font-size: 12.5px">
+<span style="color: #3F3F46">{{ c.label }}</span>
+<div style="display: flex; flex-direction: column; gap: 3px"><div style="height: 8px; border-radius: 4px; background: #A9B9F7; width: {{ c.real }}%"></div><div style="height: 8px; border-radius: 4px; background: #2D5BFF; width: {{ c.test }}%"></div></div>
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; text-align: right">{{ c.real }}% · {{ c.test }}%</span>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 12.5px; color: #3F3F46; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #FAFAFA">Testers drop at import like your real users do (−26 vs −20 pts), so their feedback on import is representative.</div>
+</section>
+</div>
+<section aria-label="Fix pipeline" style="border-radius: 16px; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); padding: 16px 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px"><h2 style="margin: 0; font-size: 15px; font-weight: 800">Fix pipeline</h2><span style="font-size: 12.5px; color: #71717A">Select an issue to see the AI fix draft</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px">
+<sc-for list="{{ cols }}" as="col" hint-placeholder-count="5">
+<div style="border-radius: 14px; background: #FAFAFA; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #3F3F46; padding: 2px 4px"><span>{{ col.name }}</span><span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; color: #71717A">{{ col.n }}</span></div>
+<sc-for list="{{ col.cards }}" as="k" hint-placeholder-count="2">
+<button onClick="{{ k.pick }}" style="text-align: left; border-radius: 11px; border: {{ k.border }}; background: #FFFFFF; padding: 10px; cursor: pointer; font: 500 12.5px Inter, sans-serif; color: #18181B; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; color: #71717A">{{ k.id }}</span><span style="font-weight: 700; line-height: 1.35">{{ k.title }}</span><span style="font-size: 11.5px; color: {{ k.metaColor }}; font-weight: 600">{{ k.meta }}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+<section aria-label="Fix draft" style="border-radius: 16px; box-shadow: 0 0 0 1px rgba(24,24,27,0.05), 0 2px 12px rgba(24,24,27,0.06); padding: 18px; display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div><div style="font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; color: #71717A">{{ d.id }} · {{ d.sev }}</div><h2 style="margin: 4px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em">{{ d.title }}</h2></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3F3F46">{{ d.why }}</p>
+<div style="font-size: 12.5px; font-weight: 700; color: #71717A">AI fix plan</div>
+<ol style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.5">
+<sc-for list="{{ d.plan }}" as="p" hint-placeholder-count="3"><li>{{ p }}</li></sc-for>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px"><span style="padding: 5px 10px; border-radius: 8px; background: #EAF0FF; color: #2D5BFF; font-weight: 700">{{ d.impact }}</span><span style="padding: 5px 10px; border-radius: 8px; background: #F4F4F5; color: #3F3F46; font-weight: 700">{{ d.evidence }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+<button style="height: 40px; padding: 0 16px; border: 0; border-radius: 11px; background: #18181B; color: #FFFFFF; font: 700 13px Inter, sans-serif; cursor: pointer">{{ d.cta }}</button>
+<a href="HCreate.dc.html" style="height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 11px; border: 1px solid #E4E4E7; color: #18181B; text-decoration: none; font-size: 13px; font-weight: 700">Re-test after merge</a>
+</div>
+<div style="font-size: 12px; color: #71717A">Drafts only. Nothing is merged without you.</div>
+</div>
+<div style="flex: 3 1 420px; min-width: 0; border-radius: 14px; background: #18181B; overflow: hidden">
+<div style="padding: 10px 14px; border-bottom: 1px solid #27272A; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A1A1AA; display: flex; justify-content: space-between"><span>{{ d.file }}</span><span>{{ d.diffStat }}</span></div>
+<div style="padding: 10px 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.75">
+<sc-for list="{{ d.diff }}" as="l" hint-placeholder-count="10"><div style="padding: 0 14px; background: {{ l.bg }}; color: {{ l.fg }}; white-space: pre">{{ l.t }}</div></sc-for>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'ALP-12' };
+  }
+  renderVals() {
+    const details = {
+      'ALP-12': { id: 'ALP-12', sev: 'Blocker · 40% of testers', title: 'PDF import spins forever on scanned files', why: 'Scanned PDFs over 10 pages hit the 30 s OCR timeout, but the error is swallowed, so the spinner never stops. 97 import_error events in 7 days match the 4 recorded sessions.', plan: ['Surface the timeout as a visible error after 10 s', 'Offer “Paste text instead” in the same dialog', 'Process scanned PDFs page by page in the background'], impact: 'Est. +20 pts completion', evidence: '4 clips · 97 SDK errors', cta: 'Open draft PR on GitHub', file: 'src/import/upload.ts', diffStat: '+14 −3', diff: [
+        [' ', 'const result = await ocr(file, { timeout: 30_000 })'],
+        ['-', 'catch (e) { /* ignore */ }'],
+        ['+', 'catch (e) {'],
+        ['+', '  alpha.step(\'import_error\', { pages: file.pages })'],
+        ['+', '  showError(\'This PDF is taking too long.\', {'],
+        ['+', '    action: { label: \'Paste text instead\', onClick: openPaste }'],
+        ['+', '  })'],
+        ['+', '}'],
+        [' ', ''],
+        ['+', 'if (file.pages > 10) return importInPages(file)']
+      ] },
+      'ALP-9': { id: 'ALP-9', sev: 'Major · 57% of testers', title: 'Share button hidden behind the menu', why: 'Testers looked for sharing next to the deck title and in three menus before giving up. The A/B test shows version B (button next to the title) 74% likely better.', plan: ['Move Share next to the deck title', 'Add a copy-link shortcut', 'Keep the menu entry for discoverability'], impact: 'Unlocks €6/mo intent (4 of 7)', evidence: 'A/B · 6 vs 6 testers', cta: 'Open draft PR on GitHub', file: 'src/deck/Header.tsx', diffStat: '+6 −2', diff: [
+        [' ', '<DeckHeader title={deck.title}>'],
+        ['+', '  <Button variant="flat" onPress={share}>Share</Button>'],
+        [' ', '  <Menu>'],
+        ['-', '    <Menu.Item>More options</Menu.Item>'],
+        ['+', '    <Menu.Item onPress={share}>Share deck</Menu.Item>'],
+        [' ', '  </Menu>'],
+        [' ', '</DeckHeader>']
+      ] }
+    };
+    const sel = this.state.sel;
+    const card = (id, title, meta, mc) => ({ id, title, meta, metaColor: mc, border: id === sel ? '2px solid #18181B' : '1px solid #E4E4E7', pick: () => { if (details[id]) this.setState({ sel: id }); } });
+    const d = details[sel];
+    return {
+      compare: [{ label: 'Onboarding', real: 92, test: 100 }, { label: 'Import a note', real: 66, test: 60 }, { label: '10 flashcards', real: 58, test: 70 }, { label: 'Back on day 2', real: 41, test: 70 }],
+      cols: [
+        { name: 'Found', n: '6', cards: [card('ALP-14', 'No reminder to come back on day 2', '30% affected', '#71717A'), card('ALP-15', 'Pricing page not linked', '14% affected', '#71717A')] },
+        { name: 'Fix drafted', n: '3', cards: [card('ALP-12', 'PDF import spins forever', 'Blocker · draft ready', '#B4232B')] },
+        { name: 'PR open', n: '2', cards: [card('ALP-9', 'Share button hidden in menu', 'A/B: B 74% likely better', '#2D5BFF')] },
+        { name: 'Re-testing', n: '1', cards: [card('ALP-7', 'Flashcard answers too long', '6 of 10 testers done', '#9A5B00')] },
+        { name: 'Verified', n: '4', cards: [card('ALP-3', 'Sign-up email arrives late', 'Completion +12 pts', '#067647')] }
+      ],
+      d: { ...d, diff: d.diff.map((l) => ({ t: (l[0] === ' ' ? '  ' : l[0] + ' ') + l[1], bg: l[0] === '+' ? 'rgba(18,183,106,0.14)' : l[0] === '-' ? 'rgba(229,72,77,0.16)' : 'transparent', fg: l[0] === '+' ? '#A6F4C5' : l[0] === '-' ? '#FECDCA' : '#E7EAF6' })) }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha — guided test</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A5C}a:hover{color:#085C45}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #111111; background: #F7F7F4; overflow: hidden">
+<div style="padding: 18px 20px 6px; display: flex; justify-content: space-between; align-items: center">
+<a href="Feed.dc.html" style="font-size: 14px; color: #3D4148; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Back</a>
+<span style="font-size: 13px; color: #3D4148">Credits lock in as you go</span>
+</div>
+<div style="margin: 0 16px; padding: 16px; border-radius: 16px; background: #111111; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center">
+<div><div style="font-size: 13px; color: #C4C6CB">Testing Noteflow · earned so far</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; margin-top: 2px">{{ earned }} <span style="font-size: 16px; color: #8FE0C4; font-weight: 600">{{ earnedEur }}</span></div></div>
+<div style="text-align: right; font-size: 12px; color: #C4C6CB">Up to<br><strong style="font-size: 16px; color: #FFFFFF; font-weight: 600">64 cr</strong></div>
+</div>
+<div style="flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<div style="background: {{ s.bg }}; border: {{ s.border }}; border-radius: 14px; padding: 12px 14px">
+<div style="display: flex; gap: 12px; align-items: center">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: {{ s.dotBg }}; color: {{ s.dotFg }}">{{ s.mark }}</span>
+<span style="flex: 1; font-size: 15px; font-weight: 500">{{ s.label }}</span>
+<span style="font-size: 13px; font-weight: 600; color: {{ s.crFg }}">{{ s.cr }}</span>
+</div>
+<sc-if value="{{ s.active }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; line-height: 1.5; color: #2B2E33">{{ s.help }}</div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; min-height: 46px; border: 1px solid #CACAC2; border-radius: 12px; background: #FFFFFF; color: #111111; font: 600 14px Inter, sans-serif; cursor: pointer">Open Noteflow</button>
+<button onClick="{{ advance }}" style="flex: 1; min-height: 46px; border: 0; border-radius: 12px; background: #0B7A5C; color: #FFFFFF; font: 600 14px Inter, sans-serif; cursor: pointer">{{ s.cta }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ showCheck }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 14px; border-radius: 14px; background: #E4F3EE; color: #064B38; font-size: 13px; line-height: 1.5">{{ checkText }}</div>
+</sc-if>
+<a href="Feedback.dc.html" style="margin-top: auto; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #5B3FD6; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Give feedback · up to 21 cr</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cur: 1 };
+  }
+  renderVals() {
+    const cur = this.state.cur;
+    const data = [
+      { label: 'Sign up and onboarding', cr: 5, help: '', cta: '' },
+      { label: 'Import a lecture note', cr: 5, help: 'Upload any note from this week, then add a screenshot of it in Noteflow.', cta: 'Upload screenshot' },
+      { label: 'Make 10 flashcards', cr: 10, help: 'Tap “Make cards”. Noteflow tells us automatically when you are done.', cta: 'I made them' },
+      { label: 'Come back tomorrow', cr: 15, help: 'Review your cards tomorrow. We will remind you at 18:00, your usual study time.', cta: 'I reviewed them' }
+    ];
+    const checks = { 2: 'AI checked your screenshot: an imported note, 1,240 words. +5 credits locked in.', 3: 'Noteflow reported 12 flashcards. +10 credits locked in.', 4: 'Day 2: Noteflow saw you review 12 cards. +15 credits locked in.' };
+    let earned = 0;
+    data.forEach((d, i) => { if (i < cur) earned += d.cr; });
+    return {
+      earned: String(earned),
+      earnedEur: '€' + (earned / 10).toFixed(2),
+      steps: data.map((d, i) => {
+        const done = i < cur, active = i === cur;
+        return { ...d, active, cr: done ? '+' + d.cr + ' ✓' : d.cr + ' cr', crFg: done ? '#0B7A5C' : '#3D4148', mark: done ? '✓' : String(i + 1), bg: active ? '#FFFFFF' : '#F7F7F4', border: active ? '2px solid #0B7A5C' : '1px solid #E2E2DB', dotBg: done ? '#0B7A5C' : '#E4F3EE', dotFg: done ? '#FFFFFF' : '#064B38' };
+      }),
+      advance: () => this.setState({ cur: Math.min(cur + 1, 4) }),
+      showCheck: cur >= 2,
+      checkText: checks[Math.min(cur, 4)] || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

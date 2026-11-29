@@ -1,0 +1,31 @@
+# dependencies and builds
+node_modules/
+dist/
+build/
+.next/
+out/
+.turbo/
+coverage/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# caches and local data
+.cache/
+data/
+recordings/
+*.log
+.DS_Store
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# claude code
+.claude/settings.local.json
+
+# leftovers waiting for the user to delete
+_to_delete/

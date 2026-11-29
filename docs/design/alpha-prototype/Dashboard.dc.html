@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alpha — founder dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#0B7A5C}a:hover{color:#085C45}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #F7F7F4; min-height: 1360px">
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="Main.dc.html" style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #111111; text-decoration: none; flex: 1">alpha</a>
+<a href="FounderNew.dc.html" style="font-size: 14px; color: #3D4148; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">New test</a>
+<span style="font-size: 14px; color: #3D4148">Maya · Noteflow</span>
+</header>
+<main style="max-width: 1240px; margin: 0 auto; padding: 0 32px 56px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<div style="flex: 1 1 360px"><div style="font-size: 14px; color: #3D4148">Live for 19 h · 10 testers</div><h1 style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700">7 testers finished, 14 problems found</h1></div>
+</div>
+<section aria-label="Spend" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 16px"><div style="font-size: 13px; color: #3D4148">Credits earned so far</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; margin-top: 4px">398 <span style="font-size: 16px; color: #3D4148; font-weight: 500">of 640</span></div><div style="height: 8px; border-radius: 4px; background: #EEEEE8; margin-top: 8px"><div style="height: 8px; border-radius: 4px; background: #0B7A5C; width: 62%"></div></div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 16px"><div style="font-size: 13px; color: #3D4148">You owe testers</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; margin-top: 4px">{{ owedEur }}</div><div style="font-size: 13px; color: #3D4148; margin-top: 4px">{{ owedNote }}</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 16px"><div style="font-size: 13px; color: #3D4148">Time spent in your app</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; margin-top: 4px">4 h 52 min</div><div style="font-size: 13px; color: #3D4148; margin-top: 4px">42 min per tester on average</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 16px"><div style="font-size: 13px; color: #3D4148">Average insight score</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; margin-top: 4px; color: #5B3FD6">7.4 / 10</div><div style="font-size: 13px; color: #3D4148; margin-top: 4px">Costs you 2.1 credits per useful point</div></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Top problems" style="flex: 3 1 520px; min-width: 0; background: #111111; color: #FFFFFF; border-radius: 16px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; font-weight: 600">What to fix first</h2><span style="font-size: 13px; color: #C4C6CB">Merged from 7 testers' feedback</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px">
+<div style="padding: 14px 16px; border-radius: 12px; background: #1F2024"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600">PDF import fails without an error</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #FBE7DC; color: #7A2A0E; font-weight: 500">5 of 7 · blocks a step</span></div><div style="font-size: 14px; color: #D8D9DC; margin-top: 8px">Happens with scanned PDFs over 10 pages. First reported by Aylin S. with steps to reproduce (+8 bonus).</div></div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #1F2024"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600">Share button hidden behind the menu</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #FBE7DC; color: #7A2A0E; font-weight: 500">4 of 7</span></div><div style="font-size: 14px; color: #D8D9DC; margin-top: 8px">Students want to send cards to study groups. Suggested: a share button next to the title.</div></div>
+<div style="padding: 14px 16px; border-radius: 12px; background: #1F2024"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 600">Would pay €6/month if sharing works</span><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #E4F3EE; color: #064B38; font-weight: 500">4 of 7 · pricing</span></div><div style="font-size: 14px; color: #D8D9DC; margin-top: 8px">All four came back on day 2. Nobody who skipped day 2 would pay.</div></div>
+</div>
+</section>
+<section aria-label="Funnel" style="flex: 2 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 14px; font-size: 18px; font-weight: 600">Steps reached</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+<div><div style="display: flex; justify-content: space-between"><span>Onboarding</span><span style="font-weight: 600">10</span></div><div style="height: 10px; border-radius: 5px; background: #EEEEE8; margin-top: 5px"><div style="height: 10px; border-radius: 5px; background: #0B7A5C; width: 100%"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Imported a note</span><span style="font-weight: 600">8</span></div><div style="height: 10px; border-radius: 5px; background: #EEEEE8; margin-top: 5px"><div style="height: 10px; border-radius: 5px; background: #0B7A5C; width: 80%"></div></div><div style="font-size: 12px; color: #9A3412; margin-top: 3px">2 stopped at the PDF bug</div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Made 10 flashcards</span><span style="font-weight: 600">8</span></div><div style="height: 10px; border-radius: 5px; background: #EEEEE8; margin-top: 5px"><div style="height: 10px; border-radius: 5px; background: #0B7A5C; width: 80%"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Came back next day</span><span style="font-weight: 600">7</span></div><div style="height: 10px; border-radius: 5px; background: #EEEEE8; margin-top: 5px"><div style="height: 10px; border-radius: 5px; background: #0B7A5C; width: 70%"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Gave feedback</span><span style="font-weight: 600">7</span></div><div style="height: 10px; border-radius: 5px; background: #EEEEE8; margin-top: 5px"><div style="height: 10px; border-radius: 5px; background: #5B3FD6; width: 70%"></div></div></div>
+</div>
+</section>
+</div>
+<section aria-label="Testers and credits" style="background: #FFFFFF; border: 1px solid #E2E2DB; border-radius: 16px; overflow: hidden">
+<div style="padding: 16px 20px; border-bottom: 1px solid #E2E2DB; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Testers and credits</h2><span style="font-size: 13px; color: #3D4148">Adjust an insight score if the AI got it wrong. The tester sees why.</span></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #3D4148; font-size: 12px"><th style="padding: 10px 20px; font-weight: 500">Tester</th><th style="padding: 10px 8px; font-weight: 500">Steps</th><th style="padding: 10px 8px; font-weight: 500">Insight score</th><th style="padding: 10px 8px; font-weight: 500">Credits</th><th style="padding: 10px 8px; font-weight: 500">Redeems as</th><th style="padding: 10px 20px 10px 8px; font-weight: 500">Payment</th></tr></thead>
+<tbody>
+<sc-for list="{{ testers }}" as="t" hint-placeholder-count="4">
+<tr style="border-top: 1px solid #EEEEE8">
+<td style="padding: 12px 20px; font-weight: 500">{{ t.name }}</td>
+<td style="padding: 12px 8px">{{ t.steps }}</td>
+<td style="padding: 12px 8px"><span style="display: inline-flex; align-items: center; gap: 6px"><button aria-label="Lower score" onClick="{{ t.down }}" style="width: 32px; height: 32px; border: 1px solid #CACAC2; border-radius: 8px; background: #FFFFFF; cursor: pointer; font: 600 14px Inter, sans-serif">−</button><span style="min-width: 44px; text-align: center; font-weight: 600; color: #5B3FD6">{{ t.score }}</span><button aria-label="Raise score" onClick="{{ t.up }}" style="width: 32px; height: 32px; border: 1px solid #CACAC2; border-radius: 8px; background: #FFFFFF; cursor: pointer; font: 600 14px Inter, sans-serif">+</button></span></td>
+<td style="padding: 12px 8px; font-weight: 600">{{ t.credits }}</td>
+<td style="padding: 12px 8px; color: #3D4148">{{ t.method }}</td>
+<td style="padding: 12px 20px 12px 8px"><button onClick="{{ t.toggle }}" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: {{ t.payBorder }}; background: {{ t.payBg }}; color: {{ t.payFg }}; font: 500 13px Inter, sans-serif; cursor: pointer">{{ t.payLabel }}</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scores: [8.5, 7.0, 6.0, 3.5], paid: [false, true, false, false] };
+  }
+  renderVals() {
+    const base = [
+      { name: 'Aylin S.', steps: '5 of 5', fixed: 35, bonus: 8, method: 'Cash · PayPal' },
+      { name: 'Jonas K.', steps: '5 of 5', fixed: 35, bonus: 0, method: 'Noteflow Pro' },
+      { name: 'Tom R.', steps: '5 of 5', fixed: 35, bonus: 0, method: 'Cash · Revolut' },
+      { name: 'Lea M.', steps: '4 of 5', fixed: 20, bonus: 0, method: 'Cash · PayPal' }
+    ];
+    const sc = this.state.scores, pd = this.state.paid;
+    let owed = 0, open = 0;
+    const testers = base.map((b, i) => {
+      const fb = Math.round((sc[i] / 10) * 21);
+      const total = b.fixed + fb + b.bonus;
+      if (!pd[i]) { owed += total; open += 1; }
+      const set = (d) => { const n = sc.slice(); n[i] = Math.max(0, Math.min(10, n[i] + d)); this.setState({ scores: n }); };
+      return { name: b.name, steps: b.steps, method: b.method, score: sc[i].toFixed(1), credits: total + ' cr · €' + (total / 10).toFixed(2), up: () => set(1), down: () => set(-1), payLabel: pd[i] ? 'Paid' : 'Mark as paid', payBg: pd[i] ? '#E4F3EE' : '#0B7A5C', payFg: pd[i] ? '#064B38' : '#FFFFFF', payBorder: pd[i] ? '1px solid #BFE3D6' : '1px solid #0B7A5C', toggle: () => { const n = pd.slice(); n[i] = !n[i]; this.setState({ paid: n }); } };
+    });
+    return { testers, owedEur: '€' + (owed / 10).toFixed(2), owedNote: open + ' testers waiting · ' + owed + ' credits' };
+  }
+}
+</script>
+</body>
+</html>
