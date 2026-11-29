@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* Alpha · v4 HeroUI theme (docs/design/v4-heroui/README.md, D20).
+   Amber = money/credits only · Rose = problems/struggles only · Cobalt = insight, data, links · Green = success. */
+
+@layer theme {
+  :root {
+    --accent: #2d5bff;
+    --accent-foreground: #ffffff;
+    --background: #f4f4f5;
+    --foreground: #18181b;
+    --surface: #ffffff;
+    --surface-secondary: #fafafa;
+    --surface-tertiary: #f4f4f5;
+    --muted: #71717a;
+    --border: #e4e4e7;
+    --separator: #f4f4f5;
+    --success: #12b76a;
+    --warning: #f5a524;
+    --danger: #e5484d;
+    --link: #2d5bff;
+    --radius: 0.75rem;
+    --field-radius: 0.75rem;
+    --field-border: #e4e4e7;
+    --field-border-width: 1px;
+    --surface-shadow: 0 0 0 1px rgba(24, 24, 27, 0.05), 0 2px 12px rgba(24, 24, 27, 0.06);
+  }
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #18181b;
+  --color-ink-2: #3f3f46;
+  --color-mute: #71717a;
+  --color-faint: #a1a1aa;
+  --color-line: #e4e4e7;
+  --color-page: #f4f4f5;
+  --color-subtle: #fafafa;
+
+  --color-cobalt: #2d5bff;
+  --color-cobalt-tint: #eaf0ff;
+  --color-amber: #f5a524;
+  --color-amber-tint: #fff4dc;
+  --color-amber-ink: #9a5b00;
+  --color-amber-deep: #5a3c00;
+  --color-rose: #e5484d;
+  --color-rose-tint: #fdecec;
+  --color-rose-ink: #b4232b;
+  --color-green: #12b76a;
+  --color-green-ink: #067647;
+  --color-green-tint: #ecfdf3;
+
+  --shadow-card: 0 0 0 1px rgba(24, 24, 27, 0.05), 0 2px 12px rgba(24, 24, 27, 0.06);
+  --radius-card: 18px;
+}
+
+@layer components {
+  /* Primary buttons are dark, not accent. */
+  .button--primary {
+    --button-bg: #18181b;
+    --button-bg-hover: #27272a;
+    --button-bg-pressed: #3f3f46;
+    --button-fg: #ffffff;
+  }
+  .button {
+    @apply font-semibold;
+    border-radius: 12px;
+  }
+  .card {
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    border: none;
+  }
+  .chip {
+    border-radius: 999px;
+  }
+}
+
+html,
+body {
+  background: #f4f4f5;
+  color: #18181b;
+}
+body {
+  font-feature-settings: "cv11", "ss01";
+}
+.num,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: inherit;
+}
+.link {
+  color: #2d5bff;
+}
+.link:hover {
+  color: #18181b;
+}

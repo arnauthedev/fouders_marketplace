@@ -1,0 +1,38 @@
+// Server-side environment. Never import from client components.
+function opt(name: string, fallback = ""): string {
+  return process.env[name] ?? fallback;
+}
+function req(name: string): string {
+  const v = process.env[name];
+  if (!v) throw new Error(`Missing environment variable ${name} (see .env.example; real values live in .env.local)`);
+  return v;
+}
+
+export const env = {
+  get appUrl() { return opt("APP_URL", "http://127.0.0.1:3000").replace(/\/$/, ""); },
+  get sessionSecret() { return req("SESSION_SECRET"); },
+  get databaseUrl() { return req("DATABASE_URL"); },
+  get geminiKey() { return req("GEMINI_API_KEY"); },
+  get gradiumKey() { return req("GRADIUM_API_KEY"); },
+  get gradiumBase() { return opt("GRADIUM_BASE", "https://eu.api.gradium.ai/api"); },
+  get tavilyKey() { return req("TAVILY_API_KEY"); },
+  get clickhouse() {
+    return {
+      url: req("CLICKHOUSE_URL"),
+      username: req("CLICKHOUSE_USER"),
+      password: req("CLICKHOUSE_PASSWORD"),
+      database: opt("CLICKHOUSE_DATABASE", "alpha"),
+    };
+  },
+  get storageDriver() { return opt("STORAGE_DRIVER", "local"); },
+  get smtpUrl() { return opt("SMTP_URL"); },
+  get githubToken() { return opt("GITHUB_TOKEN") || opt("GITHUB_APP_ID"); },
+  get isProd() { return process.env.NODE_ENV === "production"; },
+};
+
+export const MODELS = {
+  get fast() { return opt("GEMINI_MODEL_FAST", "gemini-2.5-flash-lite"); },
+  get main() { return opt("GEMINI_MODEL", "gemini-2.5-flash"); },
+  get deep() { return opt("GEMINI_MODEL_DEEP", "gemini-2.5-pro"); },
+  get embed() { return opt("GEMINI_MODEL_EMBED", "gemini-embedding-001"); },
+};

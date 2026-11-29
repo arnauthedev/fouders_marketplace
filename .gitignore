@@ -32,3 +32,4 @@ _to_delete/
 
 # pnpm store (repo-local)
 .pnpm-store/
+*.tsbuildinfo
