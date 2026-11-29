@@ -41,6 +41,9 @@ importers:
       '@react-aria/utils':
         specifier: 3.34.1
         version: 3.34.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@svg-maps/world':
+        specifier: 2.0.0
+        version: 2.0.0
       next:
         specifier: 16.4.6
         version: 16.4.6(@types/node@22.15.30)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -93,6 +96,8 @@ importers:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+
+  packages/sdk: {}
 
 packages:
 
@@ -531,6 +536,9 @@ packages:
       '@adobe/react-spectrum': ^3.47.0
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
       react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+
+  '@svg-maps/world@2.0.0':
+    resolution: {integrity: sha512-VmYYnyygJ5Zhr48xPqukFBoq4aCBgVNIjBzqBnWKXSdHhrRK3pntdvbCa8lMsxwVCFzEw9a+smIMEGI2sC1xcQ==}
 
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
@@ -1377,6 +1385,8 @@ snapshots:
       '@swc/helpers': 0.5.24
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@svg-maps/world@2.0.0': {}
 
   '@swc/helpers@0.5.23':
     dependencies:

@@ -145,7 +145,7 @@ export async function testKpis(testId: string) {
       (SELECT COALESCE(sum(credits),0)::int FROM payouts WHERE test_id = $1 AND status = 'owed') AS owed,
       (SELECT count(*)::int FROM payouts WHERE test_id = $1 AND status = 'owed' AND credits > 0) AS owed_n,
       (SELECT COALESCE(sum(credits),0)::int FROM payouts WHERE test_id = $1 AND status = 'paid') AS paid,
-      (SELECT round(avg(LEAST(10, GREATEST(0, f.score + f.founder_adjustment))), 1)::text FROM feedback f JOIN sessions s ON s.id = f.session_id WHERE s.test_id = $1) AS avg_insight,
+      (SELECT round(avg(LEAST(10, GREATEST(0, f.score + f.founder_adjustment))), 1)::text FROM feedback f JOIN sessions s ON s.id = f.session_id WHERE s.test_id = $1 AND f.score IS NOT NULL) AS avg_insight,
       (SELECT count(*)::int FROM feedback f JOIN sessions s ON s.id = f.session_id WHERE s.test_id = $1) AS feedback_n,
       (SELECT COALESCE(sum(LEAST(EXTRACT(EPOCH FROM (COALESCE(finished_at, now()) - live_at)), 5400)),0)::int FROM sessions
          WHERE test_id = $1 AND live_at IS NOT NULL AND (finished_at IS NOT NULL OR live_at > now() - interval '3 hours')) AS seconds`,
@@ -200,4 +200,65 @@ export async function matchingTesterCount(filters: { devices?: string[]; languag
     [!!filters.general, filters.devices ?? [], filters.languages ?? [], (filters.countries ?? []).map((c) => c.toUpperCase())],
   );
   return { n: r?.n ?? 0, avgInsight: r?.avg ? Number(r.avg) : null };
+}
+
+/** Funnel ends that are not steps: joined → started → (steps) → gave feedback. */
+export async function funnelEnds(testId: string) {
+  return (await one<{ joined: number; started: number; feedback: number }>(
+    `SELECT count(*)::int AS joined, count(*) FILTER (WHERE live_at IS NOT NULL)::int AS started,
+            (SELECT count(*)::int FROM feedback f JOIN sessions s2 ON s2.id = f.session_id WHERE s2.test_id = $1) AS feedback
+     FROM sessions WHERE test_id = $1`,
+    [testId],
+  )) ?? { joined: 0, started: 0, feedback: 0 };
+}
+
+export type CountryStat = { country: string; n: number; finished: number; avg_insight: number | null };
+/** Testers per country with completion and insight (geography map). */
+export async function countryStats(testId: string): Promise<CountryStat[]> {
+  const rows = await q<{ country: string; n: number; finished: number; avg: string | null }>(
+    `SELECT COALESCE(NULLIF(s.country, ''), NULLIF(tp.country, ''), '··') AS country, count(*)::int AS n,
+            count(*) FILTER (WHERE s.status = 'done')::int AS finished,
+            round(avg(LEAST(10, GREATEST(0, f.score + f.founder_adjustment))) FILTER (WHERE f.score IS NOT NULL), 1)::text AS avg
+     FROM sessions s LEFT JOIN tester_profiles tp ON tp.user_id = s.tester_id LEFT JOIN feedback f ON f.session_id = s.id
+     WHERE s.test_id = $1 GROUP BY 1 ORDER BY n DESC`,
+    [testId],
+  );
+  return rows.map((r) => ({ country: r.country.toUpperCase(), n: r.n, finished: r.finished, avg_insight: r.avg == null ? null : Number(r.avg) }));
+}
+
+export type SessionMedia = { id: string; has_rec: boolean; struggles: { t: number; label: string; severity: number }[]; summary: string | null };
+/** Recording availability and struggle moments per session (Sessions tab player). */
+export async function sessionMedia(testId: string): Promise<Map<string, SessionMedia>> {
+  const rows = await q<{ id: string; has_rec: boolean; struggles: unknown; summary: string | null }>(
+    `SELECT id, (recording_key IS NOT NULL AND NOT recording_deleted) AS has_rec, analysis->'struggles' AS struggles, analysis->>'summary' AS summary
+     FROM sessions WHERE test_id = $1`,
+    [testId],
+  );
+  return new Map(rows.map((r) => [r.id, {
+    id: r.id, has_rec: r.has_rec, summary: r.summary,
+    struggles: (Array.isArray(r.struggles) ? r.struggles : [])
+      .filter((s): s is { t: number; label?: string; severity?: number } => !!s && typeof s === "object" && Number.isFinite(Number((s as { t?: unknown }).t)))
+      .map((s) => ({ t: Number(s.t), label: String(s.label ?? "Struggle").slice(0, 120), severity: Number(s.severity ?? 1) || 1 }))
+      .sort((a, b) => a.t - b.t),
+  }]));
+}
+
+/** Sessions started per day (Berlin), last 30 days. */
+export async function sessionsPerDay(testId: string) {
+  return q<{ day: string; n: number }>(
+    `SELECT to_char(date_trunc('day', started_at AT TIME ZONE 'Europe/Berlin'), 'YYYY-MM-DD') AS day, count(*)::int AS n
+     FROM sessions WHERE test_id = $1 AND started_at > now() - interval '30 days' GROUP BY 1 ORDER BY 1`,
+    [testId],
+  );
+}
+
+/** Insight scores bucketed 0–2, 2–4 … 8–10. */
+export async function insightDistribution(testId: string) {
+  const rows = await q<{ b: number; n: number }>(
+    `SELECT LEAST(4, floor(LEAST(10, GREATEST(0, f.score + f.founder_adjustment)) / 2))::int AS b, count(*)::int AS n
+     FROM feedback f JOIN sessions s ON s.id = f.session_id WHERE s.test_id = $1 AND f.score IS NOT NULL GROUP BY 1`,
+    [testId],
+  );
+  const m = new Map(rows.map((r) => [r.b, r.n]));
+  return ["0–2", "2–4", "4–6", "6–8", "8–10"].map((label, b) => ({ label, n: m.get(b) ?? 0 }));
 }

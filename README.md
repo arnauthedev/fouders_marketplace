@@ -13,6 +13,7 @@ pnpm install                     # dependencies into ./node_modules, store in ./
 pnpm check                       # readiness check: Gemini, Gradium, Tavily, ClickHouse, Postgres, recordings/
 pnpm --filter web db:migrate     # Postgres + ClickHouse schema (idempotent)
 pnpm --filter web seed           # sample data for the demo (all marked sample)
+pnpm --filter web seed:recordings  # sample screen clips of Noteflow (needs the demo running on :3100)
 pnpm dev                         # http://127.0.0.1:3300  (port 3000 is used by another project on this Mac)
 node demo/noteflow/server.mjs    # demo founder product on http://127.0.0.1:3100
 ```

@@ -79,17 +79,17 @@ const jonas = await upsertUser("jonas", "jonas@sample.alpha-demo.dev", "Jonas (s
 const lea = await upsertUser("lea", "lea@sample.alpha-demo.dev", "Lea (sample)", "founder", "reddit");
 
 const TESTERS = [
-  { key: "sam", name: "Sam (sample)", country: "DE", city: "Berlin", skills: ["finds-bugs", "design-eye"], interests: ["productivity", "fitness"], devices: ["desktop", "iphone"], languages: ["en", "de"], ch: "tu-berlin-discord", rep: 210, insight: 7.4, finished: 6 },
-  { key: "aylin", name: "Aylin (sample)", country: "DE", city: "Berlin", skills: ["finds-bugs", "copywriting"], interests: ["education", "productivity"], devices: ["desktop", "android"], languages: ["en", "de", "tr"], ch: "tu-berlin-discord", rep: 420, insight: 8.1, finished: 9 },
-  { key: "ben", name: "Ben (sample)", country: "GB", city: "London", skills: ["design-eye", "ux"], interests: ["productivity", "dev-tools"], devices: ["desktop", "mac"], languages: ["en"], ch: "reddit", rep: 160, insight: 7.0, finished: 4 },
-  { key: "chloe", name: "Chloé (sample)", country: "FR", city: "Paris", skills: ["copywriting", "ux"], interests: ["education"], devices: ["iphone", "desktop"], languages: ["fr", "en"], ch: "reddit", rep: 90, insight: 6.2, finished: 2 },
-  { key: "diego", name: "Diego (sample)", country: "ES", city: "Madrid", skills: ["finds-bugs"], interests: ["games", "productivity"], devices: ["android", "desktop"], languages: ["es", "en"], ch: "student-job-board", rep: 60, insight: 5.8, finished: 1 },
-  { key: "emma", name: "Emma (sample)", country: "NL", city: "Amsterdam", skills: ["design-eye"], interests: ["fitness", "education"], devices: ["iphone"], languages: ["en", "nl"], ch: "uni-slack", rep: 300, insight: 7.9, finished: 7 },
-  { key: "farid", name: "Farid (sample)", country: "DE", city: "Hamburg", skills: ["dev", "finds-bugs"], interests: ["dev-tools"], devices: ["desktop", "windows"], languages: ["de", "en"], ch: "student-job-board", rep: 45, insight: 5.1, finished: 1 },
-  { key: "greta", name: "Greta (sample)", country: "PL", city: "Kraków", skills: ["ux", "copywriting"], interests: ["education", "productivity"], devices: ["desktop", "android"], languages: ["pl", "en"], ch: "reddit", rep: 120, insight: 6.8, finished: 3 },
-  { key: "hugo", name: "Hugo (sample)", country: "PT", city: "Lisbon", skills: ["design-eye"], interests: ["games"], devices: ["iphone", "mac"], languages: ["pt", "en"], ch: "friends", rep: 20, insight: 4.9, finished: 0 },
-  { key: "ines", name: "Inès (sample)", country: "DE", city: "Berlin", skills: ["finds-bugs", "ux"], interests: ["productivity"], devices: ["desktop", "iphone"], languages: ["de", "en", "fr"], ch: "tu-berlin-discord", rep: 250, insight: 7.6, finished: 5 },
-  { key: "jan", name: "Jan (sample)", country: "DE", city: "Munich", skills: ["dev"], interests: ["fitness", "dev-tools"], devices: ["android", "desktop"], languages: ["de", "en"], ch: "uni-slack", rep: 75, insight: 6.0, finished: 2 },
+  { key: "sam", name: "Sam (sample)", country: "DE", city: "Berlin", skills: ["Bug hunter", "Design eye"], interests: ["Productivity", "Health"], devices: ["desktop", "iphone"], languages: ["en", "de"], ch: "tu-berlin-discord", rep: 210, insight: 7.4, finished: 6 },
+  { key: "aylin", name: "Aylin (sample)", country: "DE", city: "Berlin", skills: ["Bug hunter", "Clear writer"], interests: ["Study", "Productivity"], devices: ["desktop", "android"], languages: ["en", "de", "tr"], ch: "tu-berlin-discord", rep: 420, insight: 8.1, finished: 9 },
+  { key: "ben", name: "Ben (sample)", country: "GB", city: "London", skills: ["Design eye", "Student"], interests: ["Productivity", "Dev tools"], devices: ["desktop", "mac"], languages: ["en"], ch: "reddit", rep: 160, insight: 7.0, finished: 4 },
+  { key: "chloe", name: "Chloé (sample)", country: "FR", city: "Paris", skills: ["Clear writer", "Student"], interests: ["Study"], devices: ["iphone", "desktop"], languages: ["fr", "en"], ch: "reddit", rep: 90, insight: 6.2, finished: 2 },
+  { key: "diego", name: "Diego (sample)", country: "ES", city: "Madrid", skills: ["Bug hunter"], interests: ["Games", "Productivity"], devices: ["android", "desktop"], languages: ["es", "en"], ch: "student-job-board", rep: 60, insight: 5.8, finished: 1 },
+  { key: "emma", name: "Emma (sample)", country: "NL", city: "Amsterdam", skills: ["Design eye"], interests: ["Health", "Study"], devices: ["iphone"], languages: ["en", "nl"], ch: "uni-slack", rep: 300, insight: 7.9, finished: 7 },
+  { key: "farid", name: "Farid (sample)", country: "DE", city: "Hamburg", skills: ["Developer", "Bug hunter"], interests: ["Dev tools"], devices: ["desktop", "windows"], languages: ["de", "en"], ch: "student-job-board", rep: 45, insight: 5.1, finished: 1 },
+  { key: "greta", name: "Greta (sample)", country: "PL", city: "Kraków", skills: ["Student", "Clear writer"], interests: ["Study", "Productivity"], devices: ["desktop", "android"], languages: ["pl", "en"], ch: "reddit", rep: 120, insight: 6.8, finished: 3 },
+  { key: "hugo", name: "Hugo (sample)", country: "PT", city: "Lisbon", skills: ["Design eye"], interests: ["Games"], devices: ["iphone", "mac"], languages: ["pt", "en"], ch: "friends", rep: 20, insight: 4.9, finished: 0 },
+  { key: "ines", name: "Inès (sample)", country: "DE", city: "Berlin", skills: ["Bug hunter", "Student"], interests: ["Productivity"], devices: ["desktop", "iphone"], languages: ["de", "en", "fr"], ch: "tu-berlin-discord", rep: 250, insight: 7.6, finished: 5 },
+  { key: "jan", name: "Jan (sample)", country: "DE", city: "Munich", skills: ["Developer"], interests: ["Health", "Dev tools"], devices: ["android", "desktop"], languages: ["de", "en"], ch: "uni-slack", rep: 75, insight: 6.0, finished: 2 },
 ];
 const tester = {};
 for (const t of TESTERS) {
@@ -278,7 +278,8 @@ const countryOf = Object.fromEntries(TESTERS.map((t) => [t.key, t.country]));
 for (const s of NF_SESSIONS) {
   const id = uid(`session:noteflow:${s.who}`);
   sessionIds[s.who] = id;
-  const start = now - s.daysAgo * DAY - (2 + Math.floor(rnd() * 8)) * HOUR;
+  // Students test after class: 17:00–23:00 Berlin (16–22 UTC), never in the future.
+  const start = Math.min(now - HOUR, Math.floor((now - s.daysAgo * DAY) / DAY) * DAY + (16 + Math.floor(rnd() * 6)) * HOUR + Math.floor(rnd() * 50) * 60_000);
   const finished = s.status === "done" ? start + DAY + 3 * HOUR : null;
   const analysis = {
     summary: s.struggles.length ? `Struggled ${s.struggles.length}× — ${s.struggles[0][1].toLowerCase()}.` : "No struggle moments detected.",

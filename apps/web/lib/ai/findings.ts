@@ -114,3 +114,57 @@ export async function askResults(testId: string, question: string): Promise<stri
     ],
   });
 }
+
+/** Ask tab: answer plus, when useful, one chart. The model only names a dataset id; the numbers come from our own queries. */
+export async function askWithChart(testId: string, question: string, history: { role: "user" | "assistant"; text: string }[]) {
+  const { testDatasets, DATASET_HELP } = await import("../test-datasets");
+  const [g, ds, transcripts] = await Promise.all([
+    gather(testId),
+    testDatasets(testId),
+    q<{ name: string; transcript: unknown }>(
+      `SELECT u.name, s.transcript FROM sessions s JOIN users u ON u.id = s.tester_id WHERE s.test_id = $1 AND jsonb_array_length(s.transcript) > 0 LIMIT 20`,
+      [testId],
+    ),
+  ]);
+  if (!g.test) throw new Error("Test not found");
+  const ids = Object.keys(DATASET_HELP) as (keyof typeof DATASET_HELP)[];
+  const Schema = z.object({
+    answer: clip(1400),
+    chart: z.string().nullable().default(null).transform((c) => (c && (ids as string[]).includes(c) ? (c as keyof typeof DATASET_HELP) : null)),
+    chart_title: clip(80).nullable().default(null),
+  });
+  // Compact numbers the model can quote (the same data the chart will show).
+  const numbers = {
+    funnel: ds.funnel.stages.map((s) => ({ stage: s.label, reached: s.n, stuck: s.struggled ?? 0 })),
+    countries: ds.countries.rows,
+    skills: ds.skills.items, devices: ds.devices.items, issues: ds.issues.items,
+    insight_scores: ds.insight_scores.items, sessions_per_day: ds.sessions_per_day.items,
+    // Labelled non-empty cells only (a raw grid gets misread).
+    sessions_by_weekday_and_time_berlin: ds.activity_heatmap.grid.flatMap((row, d) => row.map((n, h) => ({ day: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][d], time: `${h * 3}:00–${h * 3 + 3}:00`, sessions: n }))).filter((c) => c.sessions > 0),
+  };
+  const r = await generateJson({
+    model: MODELS.main,
+    thinkingBudget: 256,
+    maxOutputTokens: 3000,
+    timeoutMs: 45_000,
+    temperature: 0.2,
+    schema: Schema,
+    system:
+      "You answer a founder's questions about one user test, like an analyst in a chat. Use only the data provided. " +
+      "Be concrete: counts, percentages and short quotes with the tester's first name. If the data can't answer, say so and suggest what to ask testers next time. " +
+      "Plain text, at most 140 words, no markdown headings. " +
+      `If a chart would help, set chart to exactly one of: ${ids.map((i) => `${i} (${DATASET_HELP[i]})`).join("; ")}. Otherwise chart = null. ` +
+      "chart_title: a short title that states the takeaway (e.g. 'Most testers stop at Import'). Return JSON {answer, chart, chart_title}.",
+    parts: [
+      fence("conversation_so_far", history, 4000),
+      fence("question", question, 500),
+      fence("test", { title: g.test.title, goals: g.test.learning_goals }, 2000),
+      fence("numbers", numbers, 12_000),
+      fence("issues", g.issues, 6000),
+      fence("feedback", g.feedback.map((f) => ({ score: f.score, text: f.text, interview: f.voice_transcript })), 14_000),
+      fence("think_aloud", transcripts, 10_000),
+    ],
+  });
+  const chart = r.chart ? { ...ds[r.chart], title: r.chart_title || ds[r.chart].title } : null;
+  return { answer: r.answer, chart };
+}

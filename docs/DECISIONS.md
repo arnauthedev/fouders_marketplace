@@ -2,6 +2,19 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D31 · Founder test page in four tabs, interactive charts, Ask AI with charts
+Status: Built · COMMIT · 2026-11-29 · source: user
+The test overview mixed KPIs, AI findings (twice), a fake video thumbnail, tester mix, sessions and issue status on one page. Now four tabs (`?tab=`):
+- **Overview**: spent/finished/time/insight KPIs, a real funnel (joined → started → each step → feedback, drop-off and "stuck" per stage), when-they-test heatmap, a geography choropleth (Europe/World, coloured by testers), tester mix by skills and devices as bar lists, test info.
+- **AI analysis**: what the AI found (+ run a new analysis), the moment to watch **playing in place**, ranked problems with "Watch the moment" clips in place, the fix pipeline (link to Improve, where the full issue view lives).
+- **Sessions**: list with filters (recording, got stuck, unpaid) and a player beside it with jump-to-struggle chips.
+- **Ask AI**: chat with follow-ups. Gemini answers only from this test's data and may pick **one dataset id** from a fixed list (funnel, countries, countries_by_insight, heatmap, skills, devices, issues, struggles per step, insight scores, sessions per day); the server fills the chart from its own queries, so the model never produces chart numbers or code. Question and history are fenced.
+- Every chart shows exact values on hover **and keyboard focus**, and has a Table view. No chart library: hand-made with the dataviz rules (one hue for one series, rose only for drop-off/struggles).
+- World map: `@svg-maps/world` (CC BY 4.0) simplified to 199 KB by `scripts/build-world-map.mjs` → `lib/geo/world.json`.
+- Sample clips: `pnpm --filter web seed:recordings` records the real Noteflow demo acting out each sample tester's story (scanned-PDF spinner, hunting for Share, long answers on iPhone) and moves their struggle/transcript/issue times onto the clip. SDK stubbed while recording, files private in `recordings/`.
+- Fixed while building: averages per country counted testers without feedback as 0 (`GREATEST(0, NULL)` is 0 in Postgres); sample skills used ids instead of the profile labels; sample sessions now happen in the evening.
+- Rejected: a donut for devices (testers pick several devices, so it is not part of a whole); letting the model write chart specs (untrusted output driving rendering).
+
 ## D30 · Choices made while building (code-agent, 2026-11-29)
 Status: Built · 71b6205…68b9e6a
 - Founder audience filters are enforced on the server when a tester joins, not only in the feed (D13).
