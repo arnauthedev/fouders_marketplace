@@ -2,6 +2,12 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D35 · 30-second tester demo at /demo
+Status: Built · 2026-11-29 · source: user
+- A public, simulated tester flow for pitching: value prop with a one-tap role, a match card ("why you"), exactly 3 guided taps in a mock invoicing app (Folio), one-tap feedback with a simulated AI score, then the reward (10+15+15 step credits + up to 20 feedback credits at 1 credit = €0.10, status "pending founder review, founder pays directly").
+- Deliberately self-contained: no sign-in, no database, no AI calls, so it cannot fail on stage. It is labelled "Demo · simulated test" and nothing is stored. "Join for real" leads to `/join?src=demo` so demo visitors show up in `/admin/stats`.
+- The real flows are untouched: `/join` onboarding (D33) and invited tests (D34).
+
 ## D34 · Founder voice brief, push matching engine, invites, ratings
 Status: Built (not deployed) · 2026-11-29 · source: user brief, architecture confirmed in chat
 - **Extends the existing tables instead of a parallel set.** A brief lives in `test_briefs` (not `tests`, whose NOT NULL columns need a product and steps). At launch the real `tests` row is created (`matching_mode = 'invite'`, hidden from the discovery feed, join route refuses it) with 3 generic steps and the reward split 60% steps / 40% feedback pool. An accepted match creates the existing `sessions` row, so recording, Gemini feedback scoring, credits and the founder session views keep working. New: `test_briefs`, `test_matches`, `tester_ratings`, `engine_runs`, plus `quality`, `paused`, `embedding` on `tester_onboarding`.
