@@ -7,11 +7,12 @@ import type { SessionUser } from "@/lib/auth";
 /** Founder app shell (v4): white sidebar card on a zinc page, content card on the right. */
 export async function FounderShell({ user, title, actions, children }: { user: SessionUser; title: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode }) {
   const [counts, product, latest] = await Promise.all([
-    one<{ sessions: number; improve: number; owed: number }>(
+    one<{ sessions: number; improve: number; owed: number; ab: number }>(
       `SELECT
         (SELECT count(*)::int FROM sessions s JOIN tests t ON t.id = s.test_id WHERE t.founder_id = $1) AS sessions,
         (SELECT count(*)::int FROM improve_issues i JOIN products p ON p.id = i.product_id WHERE p.founder_id = $1 AND i.stage <> 'verified') AS improve,
-        (SELECT count(*)::int FROM payouts pa JOIN tests t ON t.id = pa.test_id WHERE t.founder_id = $1 AND pa.status = 'owed' AND pa.credits > 0) AS owed`,
+        (SELECT count(*)::int FROM payouts pa JOIN tests t ON t.id = pa.test_id WHERE t.founder_id = $1 AND pa.status = 'owed' AND pa.credits > 0) AS owed,
+        (SELECT count(*)::int FROM experiments e JOIN products p ON p.id = e.product_id WHERE p.founder_id = $1 AND e.status = 'running') AS ab`,
       [user.id],
     ),
     one<{ name: string }>("SELECT name FROM products WHERE founder_id = $1 ORDER BY created_at DESC LIMIT 1", [user.id]),
@@ -25,10 +26,13 @@ export async function FounderShell({ user, title, actions, children }: { user: S
         <nav aria-label="Main" className="flex max-w-full flex-[1_1_220px] flex-col gap-[3px] rounded-[16px] bg-subtle px-3.5 py-[18px] shadow-card md:max-w-[250px]">
           <div className="px-1.5 pb-4"><Brand href="/f" /></div>
           <div className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-mute">{product?.name ?? "Your product"}</div>
-          <SideLink href={overviewHref} match="^/f(/tests/(?!new)[^/]+)?$">Overview</SideLink>
-          <SideLink href="/f/tests/new" match="^/f/tests/new">New test</SideLink>
+          <Link href="/f/tests/new" className="mx-1 mb-2 flex h-[38px] items-center justify-center gap-1.5 rounded-[11px] bg-ink text-[13px] font-bold text-white no-underline hover:bg-ink-2">+ New stage test</Link>
+          <div className="px-2.5 pb-1 pt-1 text-[11px] font-bold uppercase tracking-[0.08em] text-mute">Testing</div>
+          <SideLink href={overviewHref} match="^/f(/tests/(?!new)[^/]+)?$">Stage tests</SideLink>
+          <SideLink href="/f/ab" match="^/f/ab" badge={counts?.ab}>A/B tests</SideLink>
+          <SideLink href="/f/improve" match="^/f/improve" badge={counts?.improve}>Auto-improve</SideLink>
+          <div className="px-2.5 pb-1 pt-3.5 text-[11px] font-bold uppercase tracking-[0.08em] text-mute">People</div>
           <SideLink href="/f/sessions" match="^/f/sessions" badge={counts?.sessions}>Sessions</SideLink>
-          <SideLink href="/f/improve" match="^/f/improve" badge={counts?.improve}>Improve</SideLink>
           <SideLink href="/f/payouts" match="^/f/payouts" badge={counts?.owed}>Testers &amp; payouts</SideLink>
           <div className="px-2.5 pb-1 pt-3.5 text-[11px] font-bold uppercase tracking-[0.08em] text-mute">Workspace</div>
           <SideLink href="/docs">SDK &amp; events</SideLink>
@@ -38,7 +42,7 @@ export async function FounderShell({ user, title, actions, children }: { user: S
           <div className="mt-auto hidden flex-col gap-2 rounded-[18px] border border-line bg-white p-3.5 md:flex">
             <div className="font-bold">Re-test your fix</div>
             <div className="text-[12.5px] leading-snug text-mute">Fresh testers check whether a fix really worked.</div>
-            <Link href="/f/improve" className="flex h-[38px] items-center justify-center rounded-[10px] bg-ink text-[13px] font-bold text-white no-underline">Open Improve</Link>
+            <Link href="/f/improve" className="flex h-[38px] items-center justify-center rounded-[10px] bg-ink text-[13px] font-bold text-white no-underline">Open Auto-improve</Link>
           </div>
         </nav>
         <div className="min-w-0 flex-[999_1_640px] overflow-hidden rounded-[16px] bg-white shadow-card">

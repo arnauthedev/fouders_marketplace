@@ -3,7 +3,6 @@ import { requirePageUser } from "@/lib/auth";
 import { FounderShell } from "@/components/founder-shell";
 import { Empty, Panel, SampleBadge, timeAgo } from "@/components/ui";
 import { eventHealth, experiments, founderProducts, funnelCompare, lastImproveAnalysis, pipeline, productTestIds, STAGES, type ImproveIssue } from "@/lib/improve-data";
-import { abResults, type AbResults } from "@/lib/ab";
 import { maybeNightly } from "@/lib/improve-trigger";
 import { isAnalysisRunning } from "@/lib/ai/improve";
 import { resolveRepo } from "@/lib/repo";
@@ -12,7 +11,7 @@ import { env } from "@/lib/env";
 import { isUuid } from "@/lib/http";
 import { DraftActions, RunAnalysis } from "./improve-actions";
 
-export const metadata = { title: "Improve" };
+export const metadata = { title: "Auto-improve" };
 export const dynamic = "force-dynamic";
 
 const SEV = { 4: "Blocker", 3: "Major", 2: "Minor", 1: "Cosmetic" } as Record<number, string>;
@@ -24,7 +23,7 @@ export default async function ImprovePage({ searchParams }: { searchParams: Prom
   const products = await founderProducts(user.id);
   if (!products.length) {
     return (
-      <FounderShell user={user} title="Improve">
+      <FounderShell user={user} title="Auto-improve">
         <Empty title="No product yet">Create your first test and Alpha registers your product. <Link className="link" href="/f/tests/new">New test</Link></Empty>
       </FounderShell>
     );
@@ -40,7 +39,6 @@ export default async function ImprovePage({ searchParams }: { searchParams: Prom
     pipeline(product.id),
     lastImproveAnalysis(product.id),
   ]);
-  const ab: AbResults[] = (await Promise.all(exps.map((e) => abResults(product.id, e.key).catch(() => null)))).filter((x): x is AbResults => !!x);
   const repo = resolveRepo(product.repo_path);
   const selected: ImproveIssue | undefined =
     (sp.issue && isUuid(sp.issue) ? issues.find((i) => i.id === sp.issue) : undefined) ??
@@ -51,7 +49,7 @@ export default async function ImprovePage({ searchParams }: { searchParams: Prom
   return (
     <FounderShell
       user={user}
-      title="Improve"
+      title="Auto-improve"
       actions={
         <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full bg-page px-3 font-mono text-[12px] text-ink-2">
           {repo ? `${product.repo_path} · read-only` : "no code connected"}
@@ -158,52 +156,12 @@ export default async function ImprovePage({ searchParams }: { searchParams: Prom
         </section>
       </div>
 
-      {/* A/B tests */}
-      {ab.length > 0 && (
-        <section aria-label="A/B tests" className="rounded-[16px] p-[16px_18px] shadow-card">
-          <div className="mb-3 flex items-baseline justify-between">
-            <h2 className="m-0 text-[15px] font-extrabold">A/B tests</h2>
-            <span className="text-[12.5px] text-mute">Bayesian · winner at 95%</span>
-          </div>
-          <div className="flex flex-col gap-4">
-            {ab.map((x) => (
-              <div key={x.key} className="grid gap-3 md:grid-cols-2">
-                {(["real", "testers"] as const).map((aud) => {
-                  const r = x[aud];
-                  const v = r.verdict;
-                  return (
-                    <div key={aud} className="rounded-[14px] bg-subtle p-3.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <code className="font-mono text-[12.5px] font-semibold">{x.key}</code>
-                        <span className="text-[12px] text-mute">{aud === "real" ? "Real users" : "Alpha testers"}{x.goal ? ` · goal ${x.goal}` : ""}</span>
-                      </div>
-                      <div className="mt-2 flex flex-col gap-1.5">
-                        {r.variants.map((s) => (
-                          <div key={s.variant} className="grid grid-cols-[22px_minmax(0,1fr)_120px] items-center gap-2 text-[12.5px]">
-                            <span className="font-bold">{s.variant}</span>
-                            <div className="h-2 overflow-hidden rounded bg-white"><div className="h-full rounded bg-cobalt" style={{ width: `${Math.round(s.rate * 100)}%` }} /></div>
-                            <span className="num text-right text-ink-2">{s.converted}/{s.exposed} · {Math.round(s.rate * 100)}%</span>
-                          </div>
-                        ))}
-                      </div>
-                      {v.status === "no_data" ? (
-                        <div className="mt-2 text-[12.5px] text-mute">No exposures yet.</div>
-                      ) : (
-                        <div className="mt-2 flex flex-wrap items-center gap-2 text-[12.5px]">
-                          <span className={`rounded-full px-2.5 py-0.5 font-bold ${v.status === "keep_running" ? "bg-cobalt-tint text-cobalt" : "bg-green-tint text-green-ink"}`}>
-                            {Math.round(v.probBetter * 100)}% likely {v.challenger} is better
-                          </span>
-                          <span className="num text-ink-2">expected lift {v.expectedLift >= 0 ? "+" : ""}{Math.round(v.expectedLift * 100)}%</span>
-                          <span className="w-full text-mute">{v.recommendation}</span>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </section>
+      {exps.length > 0 && (
+        <Link href={`/f/ab?product=${product.id}`} className="flex items-center gap-3 rounded-[16px] bg-subtle px-4 py-3 text-[13.5px] no-underline hover:bg-page">
+          <span className="font-bold">{exps.length} A/B {exps.length === 1 ? "test" : "tests"} running</span>
+          <span className="flex-1 text-mute">Results feed into the analysis below.</span>
+          <span className="link font-semibold">Open A/B tests →</span>
+        </Link>
       )}
 
       {/* Pipeline */}

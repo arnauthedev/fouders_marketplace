@@ -14,7 +14,7 @@ export const CORS_HEADERS: Record<string, string> = {
   "access-control-max-age": "86400",
 };
 
-export const SDK_KEY_RE = /^pk_[A-Za-z0-9_]{4,80}$/;
+export const SDK_KEY_RE = /^pk_[A-Za-z0-9_-]{4,80}$/; // randomToken() is base64url, so keys can contain "-"
 
 export type SdkProduct = { id: string; founder_id: string; is_sample: boolean; latest_test_id: string | null };
 

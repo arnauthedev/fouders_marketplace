@@ -57,9 +57,10 @@ export async function POST(req: NextRequest) {
       : [];
 
     const rows: EventRow[] = [];
-    for (const e of data.events) {
+    for (const [i, e] of data.events.entries()) {
       // Clamp client timestamps to the last 24 h / no future, so a site can't backfill or forge history.
-      const t = e.ts ? Date.parse(e.ts) : now;
+      // Events without ts keep their batch order (1 ms apart), so detected stages come out in the order they happened.
+      const t = e.ts ? Date.parse(e.ts) : now - (data.events.length - i);
       const ts = new Date(Math.min(now, Math.max(now - 86_400_000, Number.isFinite(t) ? t : now))).toISOString();
       const base = {
         ts, test_id: testId, session_id: session?.id ?? "", tester_id_hash: uhash, source: "sdk" as const,

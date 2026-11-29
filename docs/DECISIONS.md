@@ -2,6 +2,16 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D32 · Stages and A/B tests come from the SDK; setup page with sections; maximum budget
+Status: Built · COMMIT · 2026-11-29 · source: user
+- **SDK first, like analytics.** The founder adds the script tag and calls `alpha.step('name')` at each milestone and `alpha.variant('key', ['A','B'], { goal })` for experiments. Alpha detects both on its own: the setup page shows "Waiting for the first event…", then each stage pops in (ordered by the average time since a user's first step, from ClickHouse) and is added with one click; each `alpha.variant()` appears as an A/B test with its analysis. A "Copy AI prompt" button lets Claude Code / Cursor add the SDK. Link-only founders keep AI-drafted stages verified on the recording.
+- **"Analyse with AI" is now optional ("Draft with AI").** The product link registers the product immediately (`POST /api/f/products`), so the SDK key exists before any test.
+- **Setup page** (new test and the test's Settings tab): sections Product · Stages · Testers · Budget & rewards · Review, one at a time, with a save bar (Save draft / Publish, or Save changes with an unsaved-changes marker and Discard). Live tests can be edited; stages a tester already reached can't be removed, spots can't go below testers already in.
+- **Maximum budget** is an input (€). If rewards × testers exceed it: "Fit rewards", "Lower to N testers" or "Raise maximum". Fit rounds down and gives the remainder to the feedback pool so the budget is used exactly. Publishing still refuses a test whose rewards can't be paid within the maximum.
+- **Navigation:** Testing → Stage tests · A/B tests (own page, interactive variant bars + Bayesian meter; "Collecting data" until 10 people per variant) · Auto-improve (was Improve). People → Sessions · Testers & payouts.
+- Fixed: SDK keys are base64url but the ingest/variant check only allowed `[A-Za-z0-9_]`, so new products' SDKs were rejected; events in one batch without timestamps now keep their order.
+- Drafts are new: `tests.status = 'draft'` is not shown to testers; a draft opens on its Settings tab.
+
 ## D31 · Founder test page in four tabs, interactive charts, Ask AI with charts
 Status: Built · 334e6e0 · 2026-11-29 · source: user
 The test overview mixed KPIs, AI findings (twice), a fake video thumbnail, tester mix, sessions and issue status on one page. Now four tabs (`?tab=`):

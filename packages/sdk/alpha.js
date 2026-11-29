@@ -186,7 +186,7 @@
 
     init: function (opts) {
       opts = opts || {};
-      if (!opts.key || !/^pk_[A-Za-z0-9_]{4,80}$/.test(opts.key)) { console.warn("[alpha] init: missing or invalid key"); return alpha; }
+      if (!opts.key || !/^pk_[A-Za-z0-9_-]{4,80}$/.test(opts.key)) { console.warn("[alpha] init: missing or invalid key"); return alpha; }
       state.key = opts.key;
       state.endpoint = (opts.endpoint || defaultEndpoint()).replace(/\/$/, "");
       testerSession();

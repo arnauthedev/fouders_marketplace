@@ -16,6 +16,8 @@ import { FunnelViz, GeoMap, HeatmapViz, MeterList } from "../../_founder/viz";
 import { InlineClip } from "../../_founder/clip";
 import { AutoRefresh, RunFindings, RaiseOffer, TestStatus, CopyLink } from "../../_founder/widgets";
 import { IssueList, SessionsBrowser, AskChat, type IssueItem } from "./tab-widgets";
+import { TestEditor } from "../_editor/test-editor";
+import { editorInitial } from "../_editor/load";
 
 export const metadata = { title: "Overview" };
 
@@ -24,6 +26,7 @@ const TABS = [
   ["ai", "AI analysis"],
   ["sessions", "Sessions"],
   ["ask", "Ask AI"],
+  ["settings", "Settings"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -43,11 +46,12 @@ function greeting() {
 export default async function TestPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string; s?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
-  const tab: Tab = (TABS.find(([k]) => k === sp.tab)?.[0] ?? "overview") as Tab;
+  let tab: Tab = (TABS.find(([k]) => k === sp.tab)?.[0] ?? "overview") as Tab;
   if (!isUuid(id)) notFound();
   const user = await requirePageUser("founder", `/f/tests/${id}${tab === "overview" ? "" : `?tab=${tab}`}`);
   const test = await ownedTest(user.id, id);
   if (!test) notFound();
+  if (!sp.tab && test.status === "draft") tab = "settings"; // drafts open where you finish them
   const [tests, kpis, counts] = await Promise.all([
     founderTests(user.id), testKpis(id),
     one<{ sessions: number; issues: number }>("SELECT (SELECT count(*)::int FROM sessions WHERE test_id = $1) AS sessions, (SELECT count(*)::int FROM issues WHERE test_id = $1) AS issues", [id]),
@@ -76,7 +80,7 @@ export default async function TestPage({ params, searchParams }: { params: Promi
         {test.is_sample && <SampleBadge />}
         <div className="flex-1" />
         <TestStatus testId={id} status={test.status} />
-        <Link href="/f/tests/new" className="inline-flex h-10 items-center rounded-xl bg-ink px-4 text-[13.5px] font-bold text-white no-underline">+ New test</Link>
+        <Link href="/f/tests/new" className="inline-flex h-10 items-center rounded-xl bg-ink px-4 text-[13.5px] font-bold text-white no-underline">+ New stage test</Link>
       </div>
 
       {slow && (
@@ -105,6 +109,7 @@ export default async function TestPage({ params, searchParams }: { params: Promi
       {tab === "ai" && <AiTab test={test} joined={k.joined} />}
       {tab === "sessions" && <SessionsTab founderId={user.id} testId={id} stepsTotal={steps.length} initial={sp.s} />}
       {tab === "ask" && <AskChat testId={id} />}
+      {tab === "settings" && <TestEditor mode="edit" testId={id} status={test.status} sessions={k.joined} initial={await editorInitial(test)} />}
     </FounderShell>
   );
 }

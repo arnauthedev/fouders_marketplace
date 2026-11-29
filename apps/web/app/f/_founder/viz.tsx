@@ -330,3 +330,60 @@ function ColumnInner({ items, unit, note }: { items: { label: string; n: number 
     </ChartFrame>
   );
 }
+
+// ---------------------------------------------------------------- A/B: conversion per variant + probability meter
+export type VariantRow = { variant: string; exposed: number; converted: number; rate: number };
+export function VariantBars({ rows, goal, control }: { rows: VariantRow[]; goal: string | null; control: string }) {
+  return <TipLayer><VariantInner rows={rows} goal={goal} control={control} /></TipLayer>;
+}
+function VariantInner({ rows, goal, control }: { rows: VariantRow[]; goal: string | null; control: string }) {
+  const mark = useMark();
+  const top = Math.max(0.01, ...rows.map((r) => r.rate));
+  const base = rows.find((r) => r.variant === control) ?? rows[0];
+  const table = <Table head={["Variant", "Saw it", `Reached ${goal ?? "goal"}`, "Conversion"]} rows={rows.map((r) => [r.variant, r.exposed, r.converted, `${(r.rate * 100).toFixed(1)}%`])} />;
+  return (
+    <ChartFrame table={table} note={goal ? <>Goal: <code className="font-mono text-[11.5px]">{goal}</code></> : "No goal set"}>
+      <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+        {rows.map((r) => {
+          const lift = base && r !== base && base.rate > 0 ? (r.rate - base.rate) / base.rate : null;
+          return (
+            <li key={r.variant} {...mark(`Variant ${r.variant}`, [
+              { label: "Conversion", value: `${(r.rate * 100).toFixed(1)}%`, tone: "cobalt" },
+              { label: "Reached the goal", value: `${r.converted} of ${r.exposed}` },
+              ...(lift !== null ? [{ label: `vs ${base.variant}`, value: `${lift >= 0 ? "+" : ""}${Math.round(lift * 100)}%`, tone: lift >= 0 ? ("green" as const) : ("rose" as const) }] : []),
+            ])} className="grid cursor-default grid-cols-[26px_1fr_92px] items-center gap-2.5 rounded-lg px-1 py-1 outline-none hover:bg-page focus-visible:ring-2 focus-visible:ring-ink">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-page text-[12px] font-extrabold">{r.variant}</span>
+              <span className="h-3 overflow-hidden rounded-full bg-page"><span className="block h-full rounded-full bg-cobalt" style={{ width: `${(r.rate / top) * 100}%`, opacity: r === base ? 0.55 : 1 }} /></span>
+              <span className="num text-right text-[12.5px]"><b>{(r.rate * 100).toFixed(1)}%</b> <span className="text-mute">{r.converted}/{r.exposed}</span></span>
+            </li>
+          );
+        })}
+      </ul>
+    </ChartFrame>
+  );
+}
+
+/** P(challenger better), with the 95% decision line. */
+export function ProbabilityMeter({ prob, challenger, control }: { prob: number; challenger: string; control: string }) {
+  return <TipLayer><ProbInner prob={prob} challenger={challenger} control={control} /></TipLayer>;
+}
+function ProbInner({ prob, challenger, control }: { prob: number; challenger: string; control: string }) {
+  const mark = useMark();
+  const p = Math.round(prob * 100);
+  const decided = prob >= 0.95 || prob <= 0.05;
+  return (
+    <div {...mark("Bayesian result", [
+      { label: `${challenger} better than ${control}`, value: `${p}%`, tone: "cobalt" },
+      { label: `${control} better than ${challenger}`, value: `${100 - p}%` },
+      { label: "Decision at", value: "95%" },
+    ])} className="cursor-default rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ink">
+      <div className="mb-1 flex justify-between text-[11.5px] text-mute"><span>{control} better</span><span>{challenger} better</span></div>
+      <div className="relative h-3 rounded-full bg-page">
+        <span className={`absolute inset-y-0 left-0 rounded-full ${decided ? "bg-green" : "bg-cobalt"}`} style={{ width: `${p}%` }} />
+        <span className="absolute -top-1 h-5 w-0.5 bg-ink" style={{ left: "95%" }} aria-hidden />
+        <span className="absolute -top-1 h-5 w-0.5 bg-ink/40" style={{ left: "5%" }} aria-hidden />
+      </div>
+      <div className="num mt-1 text-right text-[11px] text-faint">decision lines at 5% and 95%</div>
+    </div>
+  );
+}
