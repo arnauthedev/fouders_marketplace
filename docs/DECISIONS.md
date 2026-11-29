@@ -3,7 +3,7 @@
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
 ## D31 · Founder test page in four tabs, interactive charts, Ask AI with charts
-Status: Built · COMMIT · 2026-11-29 · source: user
+Status: Built · 334e6e0 · 2026-11-29 · source: user
 The test overview mixed KPIs, AI findings (twice), a fake video thumbnail, tester mix, sessions and issue status on one page. Now four tabs (`?tab=`):
 - **Overview**: spent/finished/time/insight KPIs, a real funnel (joined → started → each step → feedback, drop-off and "stuck" per stage), when-they-test heatmap, a geography choropleth (Europe/World, coloured by testers), tester mix by skills and devices as bar lists, test info.
 - **AI analysis**: what the AI found (+ run a new analysis), the moment to watch **playing in place**, ranked problems with "Watch the moment" clips in place, the fix pipeline (link to Improve, where the full issue view lives).
