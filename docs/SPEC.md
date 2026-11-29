@@ -1,6 +1,6 @@
 # Alpha — product spec
 
-Status: v1, written from the research chat on 2026-11-29. Reasons for each choice are in `DECISIONS.md` (Dn references).
+Status: v2, 2026-11-29. Reasons for each choice are in `DECISIONS.md` (Dn references). **Screens, routes and flows: `FLOWS.md` (wins over this file where they differ). Design: v4 HeroUI (D20).** §14 holds the final scope agreed on 2026-11-29 (D21–D26), which supersedes older text above where they differ.
 
 ## 1. What it is
 
@@ -151,7 +151,11 @@ Each feedback item is scored by Gemini against four public rules, 0–2.5 each:
 - `feedback` (id, session_id, text, voice_transcript, rubric {specific, reproducible, new, actionable}, score, credits, founder_adjustment, adjustment_reason, ai_text_flag)
 - `issues` (id, test_id, title, severity, count, quotes[], recording_moments[], first_finder_session_id, public_known bool, suggested_fix)
 - `payouts` (test_id, tester_id, credits, method cash|perk, status owed|paid, marked_paid_at)
-- `experiments` (id, test_id, variant_a_url, variant_b_url, split, result)
+- `experiments` (id, product_id, key, variants[], goal_step, status) — SDK A/B (D22); exposures/conversions live in ClickHouse
+- `products` (id, founder_id, name, url, sdk_key, repo_path, subscription) — a founder's registered product (D21, D23)
+- `improve_issues` (id, product_id, title, kind ui|ux|code, stage found|drafted|pr_open|retesting|verified, evidence, fix_plan, diff)
+- `payout_details` (tester_id, encrypted blob: paypal, revolut, iban, shipping address, perk email; preferred method per reward type) (D26)
+- ClickHouse `match_scores` (ts, test_id, tester_id_hash, score, similarity, insight, reliability, fresh_eyes, diversity, reasons) (D24)
 - ClickHouse `events` (ts, test_id, session_id, tester_id_hash, source sdk|session|app, type, name, props JSON, user_agent, bot_score)
 
 ## 10. Architecture (proposal, decision open: D15)
@@ -169,7 +173,7 @@ Each feedback item is scored by Gemini against four public rules, 0–2.5 each:
 
 - Free: first test, up to 10 testers.
 - Fee: per completed tester now; later a percentage of credits once payouts run through a licensed payment partner.
-- Founder Pro (about €29–49/month): SDK analytics, A/B tests, fix-and-re-test, code suggestions, investor report.
+- Continuous improvement subscription (D23, €49/month per product, sample price): SDK analytics, A/B tests, continuous AI analysis, fix-and-re-test, code suggestions, investor report.
 - Roadmap: investor-paid product signals (with founder consent); a second marketplace of freelancers who fix the problems testers find; products that prove retention graduate to Freecash campaigns or Almedia Link.
 
 ## 12. Out of scope this weekend
@@ -184,3 +188,14 @@ Each feedback item is scored by Gemini against four public rules, 0–2.5 each:
 - Real founders and testers outside the hackathon, the matches they made, and **how many people came from each channel**.
 - What first users told us and what we changed (kept as a log, shown on the live stats page).
 - A short pitch: market, how we got both sides, how we make money, what's next.
+
+## 14. Final scope (2026-11-29, D21–D26)
+
+New screens since v1 (see FLOWS.md): **HImprove** (fix pipeline: Found → Fix drafted → PR open → Re-testing → Verified; AI fix plan + diff; draft PRs via read-only GitHub, disabled until a token is set), **HTFeed** (visual discover feed with mixed card sizes and filters), **HTTest** (test page with join options and the three consents).
+
+- **D21 · Two ways to verify steps.** Link only: Gemini video understanding of the screen + voice recording. SDK: `alpha.step('step_id', props?)` verifies automatically, recording is fallback and evidence. Steps in HCreate are matched to SDK event names. Live ClickHouse analytics in HOverview/HSession.
+- **D22 · A/B via the SDK.** `await alpha.variant('share_button', ['A','B'])`, goal = a step id. Server-side sticky 50/50 (hash of user id + key). Exposure/conversion → ClickHouse. Testers and real users shown separately. Bayesian beta-binomial: P(B better) + expected lift; winner at P ≥ 95%, else "keep running" with the sample needed. In HImprove.
+- **D23 · Continuous improvement subscription.** Free: one AI analysis per test. €49/month per product: analysis after every N new sessions (default 5), nightly, after each `release`. Gemini combines recordings, transcripts, funnels, A/B results and read-only code → issues with fix plan and diff in HImprove. Alpha never pushes or merges. Code access: a local repo path now (demo app), GitHub later.
+- **D24 · Matching engine.** Hard filters (device, platform, language, country, time, spots) → fit score (embeddings similarity + past insight + reliability + fresh eyes + diversity, weights in config). "Why you're matched" for testers; tester mix for founders; scores in ClickHouse for HStats.
+- **D25 · Demo product Noteflow** in `demo/noteflow/` with 5 SDK steps, one A/B test and two real problems (scanned-PDF import spins forever; Share hidden in the menu in variant A).
+- **D26 · Payout details, no card numbers.** PayPal/Revolut handle, IBAN, shipping address, perk email; preferred method per reward type; visible only to founders who owe that tester; encrypted at rest; never logged.
