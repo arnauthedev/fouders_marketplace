@@ -49,3 +49,13 @@ server.on("upgrade", async (req, socket, head) => {
 });
 
 server.listen(port, hostname, () => console.log(`> Alpha ready on http://${hostname}:${port} (${dev ? "dev" : "production"})`));
+
+// Daily sourcing job (D33): one reminder after 3 days, delete non-responders' data after 14 days. Idempotent, so an hourly tick is safe.
+if (process.env.CRON_SECRET) {
+  const tick = () =>
+    fetch(`http://${hostname}:${port}/api/cron/sourcing`, { method: "POST", headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } })
+      .then((r) => r.json()).then((j) => (j.reminded || j.deleted) && console.log("[cron] sourcing", j))
+      .catch((e) => console.error("[cron] sourcing failed:", e?.message ?? e));
+  setTimeout(tick, 60_000).unref();
+  setInterval(tick, 60 * 60 * 1000).unref();
+}

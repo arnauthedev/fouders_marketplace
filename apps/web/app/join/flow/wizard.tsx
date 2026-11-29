@@ -71,7 +71,7 @@ function SampleShot() {
   );
 }
 
-export function Wizard({ initial, email }: { initial: WizardState; email: string }) {
+export function Wizard({ initial, email, invite }: { initial: WizardState; email: string; invite: { product: string; summary: string; domain: string } | null }) {
   const router = useRouter();
   const [v, setV] = useState(initial);
   const [step, setStep] = useState<Step>(initial.step);
@@ -150,6 +150,11 @@ export function Wizard({ initial, email }: { initial: WizardState; email: string
           <div className="mt-1 text-[12.5px] text-mute">{TITLES[step]} · signed in as {email}</div>
         </div>
 
+        {invite && (
+          <div className="rounded-xl bg-cobalt-tint px-4 py-3 text-[13.5px]">
+            <b>Invited to test {invite.product}.</b> {invite.summary} We've pre-filled what we found about you and skipped the questions the founder already answered.
+          </div>
+        )}
         <section className="flex flex-col gap-5 rounded-[18px] bg-white p-5 shadow-card sm:p-6">
           {step === "profile" && (
             <>
@@ -191,7 +196,7 @@ export function Wizard({ initial, email }: { initial: WizardState; email: string
                 <dt className="text-mute">Skills</dt><dd className="m-0 font-semibold">{v.skills.join(", ") || "-"}</dd>
               </dl>
               <Field label="Your role" value={v.role} onChange={(x) => set("role", x)} />
-              <Field label="Domain focus" value={v.domain_focus} onChange={(x) => set("domain_focus", x)} placeholder="e.g. payments for freelancers, clinical software, developer tooling" description="The area you know best. Optional, but it gets you matched sooner." />
+              {invite?.domain ? <p className="m-0 text-[14px]"><b>Domain focus:</b> {invite.domain} <span className="text-mute">(from the founder's request)</span></p> : <Field label="Domain focus" value={v.domain_focus} onChange={(x) => set("domain_focus", x)} placeholder="e.g. payments for freelancers, clinical software, developer tooling" description="The area you know best. Optional, but it gets you matched sooner." />}
             </>
           )}
 

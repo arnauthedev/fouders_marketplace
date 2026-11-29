@@ -18,6 +18,7 @@ export const POST = route(async (req) => {
   if (ob.status === "waitlisted") return json({ redirect: "/waitlist" });
   if (ob.status === "opted_out") throw new HttpError(403, "You opted out of Alpha");
   if (stepRank(step) > stepRank(ob.step)) throw new HttpError(409, "Finish the earlier steps first");
+  await q("UPDATE tester_onboarding SET status = 'onboarding' WHERE user_id = $1 AND status = 'invited'", [user.id]);
   const advance = async (to: Step) => {
     if (stepRank(to) > stepRank(ob.step)) await q("UPDATE tester_onboarding SET step = $2, updated_at = now() WHERE user_id = $1", [user.id, to]);
   };
