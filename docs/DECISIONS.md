@@ -3,7 +3,7 @@
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
 ## D32 · Stages and A/B tests come from the SDK; setup page with sections; maximum budget
-Status: Built · COMMIT · 2026-11-29 · source: user
+Status: Built · 646853e · 2026-11-29 · source: user
 - **SDK first, like analytics.** The founder adds the script tag and calls `alpha.step('name')` at each milestone and `alpha.variant('key', ['A','B'], { goal })` for experiments. Alpha detects both on its own: the setup page shows "Waiting for the first event…", then each stage pops in (ordered by the average time since a user's first step, from ClickHouse) and is added with one click; each `alpha.variant()` appears as an A/B test with its analysis. A "Copy AI prompt" button lets Claude Code / Cursor add the SDK. Link-only founders keep AI-drafted stages verified on the recording.
 - **"Analyse with AI" is now optional ("Draft with AI").** The product link registers the product immediately (`POST /api/f/products`), so the SDK key exists before any test.
 - **Setup page** (new test and the test's Settings tab): sections Product · Stages · Testers · Budget & rewards · Review, one at a time, with a save bar (Save draft / Publish, or Save changes with an unsaved-changes marker and Discard). Live tests can be edited; stages a tester already reached can't be removed, spots can't go below testers already in.
