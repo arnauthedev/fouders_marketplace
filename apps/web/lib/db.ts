@@ -5,7 +5,7 @@ import pg from "pg";
 const g = globalThis as unknown as { __alphaPool?: pg.Pool };
 export const pool: pg.Pool =
   g.__alphaPool ??
-  (g.__alphaPool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 8, idleTimeoutMillis: 30_000 })); // connects on first query, so builds need no secrets
+  (g.__alphaPool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 8, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 10_000, query_timeout: 60_000 })); // connects on first query (builds need no secrets); fails after 10 s instead of hanging if the DB is unreachable
 
 /** Parameterized query only. Never interpolate values into `text`. */
 export async function q<T = Record<string, unknown>>(text: string, params: unknown[] = []): Promise<T[]> {

@@ -11,7 +11,9 @@ export function LoginForm({ role: initialRole, next }: { role: "founder" | "test
 
   async function send(addr: string, as: "founder" | "tester", go = false) {
     setState({ status: "sending" });
-    const r = await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: addr, role: as, next: next || undefined }) });
+    const r = await fetch("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: addr, role: as, next: next || undefined }), signal: AbortSignal.timeout(45_000) })
+      .catch(() => null);
+    if (!r) return setState({ status: "error", error: "The server didn't answer. If the site was asleep, wait a moment and try again." });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) return setState({ status: "error", error: j.error ?? "Could not send the link" });
     if (go && j.devLink) { window.location.href = j.devLink; return; }
