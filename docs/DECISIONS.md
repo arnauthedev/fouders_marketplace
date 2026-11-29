@@ -2,6 +2,44 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D27 · Login: email magic link, link shown on screen until a mail provider is set
+Status: Accepted · 2026-11-29 · source: code-agent (safe default)
+Why: FLOWS.md asks for email magic links, but there is no mail provider key. The server creates a single-use, 15-minute token (stored hashed). If `SMTP_URL` is set the link is emailed; otherwise (local tonight) the link is shown on screen after "Send link". Sessions are HttpOnly, SameSite=Lax cookies signed with `SESSION_SECRET`. Vonage 2FA is added on top later (D18).
+Alternatives: passwords (discarded: more to secure, slower sign-up); OAuth (discarded: needs app registration tonight).
+
+## D26 · Tester payout details, no card numbers
+Status: Accepted · 2026-11-29 · source: chat
+Why: Alpha never holds money (D3) and must never collect card numbers. The tester profile holds payout details (PayPal or Revolut handle, IBAN, shipping address for merch, email for perk codes) and a preferred method per reward type. The founder sees the chosen method in HPayouts, pays outside Alpha and marks as paid; the tester sees waiting → received. Details are visible only to founders the tester has an owed reward with, encrypted at rest (AES-256-GCM, key derived from `SESSION_SECRET`) and never logged.
+
+## D25 · Demo founder product: Noteflow
+Status: Accepted · 2026-11-29 · source: chat
+Why: the demo needs a real product with real, findable problems. `demo/noteflow/` is a small web app that uses the SDK for 5 steps (signed_up, imported_note, made_flashcards, reviewed_day2, interview_done) and one A/B test (`share_button`: A = Share in menu, B = Share next to title). It contains two real problems: scanned-PDF import that spins forever (swallowed timeout error) and the Share button hidden in the menu (variant A). The continuous analysis reads its code locally to draft fixes. Kept as its own nested git repo (ignored by the outer repo via `demo/*/`), see `demo/README.md`. Seeded demo data is marked as sample everywhere.
+
+## D24 · Matching engine
+Status: Accepted · 2026-11-29 · source: chat
+Why: explainable matching. Hard filters (device, platform, language, country, time available, spots left), then a fit score with weights in config: skill/interest similarity (Gemini embeddings of tester profile vs product brief) + past insight scores + reliability (finished tests) + fresh-eyes bonus (new to the category) + diversity bonus. Testers see "why you're matched" (HTFeed/HTTest); founders see their tester mix (HOverview). Scores and reasons go to ClickHouse `match_scores` so HStats shows matching live.
+
+## D23 · Continuous improvement subscription (business model)
+Status: Accepted · 2026-11-29 · source: chat
+Why: recurring revenue tied to the value founders want (keep improving). Free: one AI analysis per test. Subscription (€49/month per product, sample price): continuous analysis after every N new sessions (default 5), nightly, and after each deploy (SDK `release`). Gemini combines recordings, transcripts, SDK funnels, A/B results and the code (read-only) into UI, UX and code suggestions with evidence; each becomes an issue in the HImprove pipeline with a fix plan and diff. Alpha never pushes or merges. Code access: a local repo path (the demo app) now, GitHub later. Replaces the "€29–49 Pro" range in D5.
+
+## D22 · A/B testing through the SDK
+Status: Accepted · 2026-11-29 · source: chat
+Why: `const v = await alpha.variant('share_button', ['A','B'])`; the founder renders each version; goal = a step id. Server-side 50/50 assignment, sticky per user (hash of user id + experiment key). Exposure and conversion events go to ClickHouse. Applies to testers and the founder's real users (shown separately). Evaluation: Bayesian beta-binomial, "probability B is better" + expected lift; winner at P ≥ 95%, else "keep running" with the sample needed. Shown in HImprove. Supersedes the two-URL split in D10.
+
+## D21 · Two ways to verify steps
+Status: Accepted · 2026-11-29 · source: chat
+Why: link only → steps verified from the tester's screen + voice recording by Gemini video understanding. SDK → `alpha.step('step_id', props?)` verifies automatically; the recording is fallback and evidence. Steps defined in HCreate are matched to SDK event names. Founders get live ClickHouse analytics (funnel, drop-off, geography, time of day), AI insights and recordings (HOverview, HSession). Refines D7.
+
+## D20 · Design: v4 HeroUI
+Status: Accepted · 2026-11-29 · source: chat
+Why: professional, consistent, real components with theme override. Screens and flows in `docs/FLOWS.md`, exports in `docs/design/v4-heroui/`.
+Alternatives: v3 custom (replaced by D20); dark multi-colour v2 (discarded: too many colours); Linear-style dark (discarded: user chose light).
+
+## D19 · Recordings are stored on local disk behind a storage module
+Status: Accepted · 2026-11-29 · source: chat
+Why: no cloud bucket tonight. Recordings go to the gitignored `recordings/` folder through one storage interface (`put`, `getStream`, `signedUrl`, `delete`) with a local driver now and an S3-compatible driver later, chosen by env var. Nothing else touches file paths. Served only to the test's founder and the tester who made them, never by a public static path. Small: low resolution, ~1 fps screen plus audio. For analysis the file is uploaded to the Gemini Files API (temporary) and Gemini's results are stored in Postgres. `RECORDINGS_BUCKET` and `AWS_*` stay empty until a cloud driver is needed.
+
 ## D18 · Vonage verification is built last
 Status: Accepted · 2026-11-29 · source: chat
 Why: the user wants all other features first and Vonage (phone verification + 2FA) as the final step, so time isn't spent on it early.
@@ -14,10 +52,15 @@ Question: keep "alpha" as the public name or choose a final brand? (Working name
 ## D16 · The product must be live on a public link
 Status: Accepted · 2026-11-29 · source: chat
 Why: the judges need a link to the live product used by real people. Development stays on 127.0.0.1; deployment is the one planned exception to "local first".
+Update 2026-11-29: still required, but set up tomorrow morning, not tonight.
 
-## D15 · Stack and hosting
-Status: Open
-Question: proposed web framework with server routes on Node 22 (e.g. Next.js + TypeScript), a transactional DB (Postgres, e.g. Supabase or Cloud SQL, or SQLite for speed), ClickHouse Cloud for events, private object storage for recordings, and hosting on Vercel or Google Cloud Run (Cloud Run fits Gemini/Google credits). Decide at build start.
+## D15 · Stack and hosting: develop locally tonight, decide hosting tomorrow morning
+Status: Accepted (partly) · 2026-11-29 · source: chat
+- Tonight the app runs only on the Mac, on 127.0.0.1. Nothing is exposed to the internet tonight: no tunnels, no Funnel, no deploys.
+- Stack (code-agent, at build start): Next.js 16 (App Router) + TypeScript on Node 22, HeroUI v3 + Tailwind v4 (D20), pnpm workspace with a repo-local store. Postgres through `pg` with parameterized SQL only (no ORM, fewer dependencies to audit), schema in `apps/web/db/schema.sql`. Gemini via REST (`@google/genai` not needed). Input validation with zod.
+- App data: Postgres on ClickHouse Cloud (AWS Frankfurt), `DATABASE_URL` in `.env.local`. Events: ClickHouse Cloud (`CLICKHOUSE_*` in `.env.local`). Secrets live in `.env.local`, not `.env`.
+- **Open:** tomorrow morning the user chooses between (a) running on the Mac and exposing it with Tailscale Funnel (fixed public URL, free; Cloudflare quick tunnel as backup) or (b) a hosted service.
+- Discarded for now: AWS S3 and Fly.io (no AWS account, user wants free and existing accounts), Cloudflare Workers as the host (bundle-size and CPU limits risky for Next.js with voice streaming; R2 needs a card), Render free (disk wiped on restart, so local recordings would be lost; sleeps after 15 min).
 
 ## D14 · Use all six partner technologies
 Status: Accepted · 2026-11-29 · source: chat
