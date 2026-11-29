@@ -2,6 +2,10 @@
 
 Newest first. Status: **Open** (with the question), **Accepted** (why + alternatives), **Discarded** (reason), **Built** (with commit).
 
+## D28 · Dev server on port 3300
+Status: Accepted · 2026-11-29 · source: code-agent
+Why: port 3000 on this Mac is held by another project's Next server (outside this folder, left untouched). `pnpm dev` runs Alpha on 127.0.0.1:3300 and overrides APP_URL for that port; `.env.local` keeps its own value. Revisit when hosting is chosen (D15).
+
 ## D27 · Login: email magic link, link shown on screen until a mail provider is set
 Status: Accepted · 2026-11-29 · source: code-agent (safe default)
 Why: FLOWS.md asks for email magic links, but there is no mail provider key. The server creates a single-use, 15-minute token (stored hashed). If `SMTP_URL` is set the link is emailed; otherwise (local tonight) the link is shown on screen after "Send link". Sessions are HttpOnly, SameSite=Lax cookies signed with `SESSION_SECRET`. Vonage 2FA is added on top later (D18).

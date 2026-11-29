@@ -36,17 +36,9 @@ Judging (Almedia): real use (real people on both sides, matches, channels), the 
 - Apps: VS Code, Google Chrome, Firefox, OBS, Android Studio, Tailscale
 - VPN note: Tailscale, Mullvad, NordVPN and LetsVPN are installed; macOS runs one VPN at a time.
 
-## Target layout (proposal, adjust when the stack is decided: D15)
+## Layout (stack decided: D15)
 
-```
-apps/web/          the product: landing, founder app, tester app, live stats, API routes
-packages/sdk/      the one-line JS snippet founders embed (events → ingest API → ClickHouse)
-packages/shared/   types, credit maths, scoring rubric, validation schemas
-services/ai/       Gemini prompts and agents (matching, scoring, merging, verification, fixes)
-infra/clickhouse/  table definitions and queries
-docs/              spec, plan, decisions, research, design
-inbox/             handoffs from the research chat
-```
+Next.js 16 + HeroUI v3 in `apps/web` (lib/ holds what was planned as packages/shared and services/ai), the SDK in `packages/sdk`, ClickHouse DDL in `infra/clickhouse`, the demo product in `demo/noteflow` (own git repo). See `README.md` for the full tree and how to run it. Dev server: `pnpm dev` on 127.0.0.1:3300.
 
 ## First-time setup
 
